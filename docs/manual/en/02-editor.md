@@ -597,12 +597,13 @@ script without the grid doesn't fetch plans.
 What the last statement cost:
 
 - the times: prepare, until the first row, and total;
-- rows fetched and affected, fetches, page reads and writes;
+- rows fetched and affected, and the page fetches, reads and writes done by the tab's connection;
 - the reads per table, indexed and non-indexed; a table read without an index is marked "⚠ sequential read (no
   index)".
 
-The reads per table come from the server's monitoring tables; if they can't be read, the list says "(no data)". A
-script without the grid doesn't fetch statistics.
+The fetches, the page reads and writes and the reads per table come from the server's monitoring tables. If they
+can't be read, the statement runs anyway: the tab says "no data" and warns that they couldn't be read. A script
+without the grid doesn't fetch statistics.
 
 ### History
 

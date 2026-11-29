@@ -6,4 +6,7 @@
   <ItemGroup>
     <ProjectReference Include="..\FbStudio.Core\FbStudio.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="FbStudio.Firebird.Tests" />
+  </ItemGroup>
 </Project>

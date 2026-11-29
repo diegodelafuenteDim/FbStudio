@@ -4834,6 +4834,9 @@ Arrastrar al editor      Escribir el nombre de la tabla, el objeto o la columna 
   <data name="StatsCounts" xml:space="preserve">
     <value>Filas leídas: {0:N0} · afectadas: {1} · fetches: {2:N0} · lecturas de página: {3:N0} · escrituras: {4:N0}</value>
   </data>
+  <data name="StatsCountsNoTotals" xml:space="preserve">
+    <value>Filas leídas: {0:N0} · afectadas: {1} · fetches, lecturas de página y escrituras: sin datos</value>
+  </data>
   <data name="StatsDeeperIn" xml:space="preserve">
     <value>Más profundo en {0}</value>
   </data>
@@ -4944,6 +4947,9 @@ Arrastrar al editor      Escribir el nombre de la tabla, el objeto o la columna 
   </data>
   <data name="StatsSequentialRead" xml:space="preserve">
     <value>   ⚠ lectura secuencial (sin índice)</value>
+  </data>
+  <data name="StatsServerMissing" xml:space="preserve">
+    <value>⚠ No se pudieron leer las estadísticas del servidor (tablas de monitoreo); la sentencia corrió igual.</value>
   </data>
   <data name="StatsSweep" xml:space="preserve">
     <value>Sweep automático</value>

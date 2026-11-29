@@ -6,6 +6,23 @@ What changed in each version of FbStudio, in English and in Spanish. The section
 Qué cambió en cada versión de FbStudio, en inglés y en español. La sección de cada versión también aparece en su
 [página de descarga](https://github.com/diegodelafuenteDim/FbStudio/releases) y en FbStudio, en Ayuda → Novedades.
 
+## [0.5.1] - 2026-11-29
+
+### English
+
+- Running with the grid (F9) no longer fails on a server that has been up for a long time. The totals in Statistics
+  (fetches, page reads and writes) overflowed past 2,147 million and the statement didn't run; now they are read in
+  64 bits from the monitoring tables, and they are those of the tab's connection (on SuperServer they used to include
+  the other connections). If the server's statistics can't be read, the statement runs anyway and Statistics says so.
+
+### Español
+
+- Ejecutar con grilla (F9) ya no falla en un servidor que lleva mucho tiempo sin reiniciarse. Los totales de
+  Estadísticas (fetches, lecturas y escrituras de página) se desbordaban pasados los 2.147 millones y la sentencia no
+  corría; ahora se leen en 64 bits de las tablas de monitoreo, y son los de la conexión de la pestaña (en SuperServer
+  incluían los de las demás conexiones). Si no se pueden leer las estadísticas del servidor, la sentencia corre igual y
+  Estadísticas lo avisa.
+
 ## [0.5.0] - 2026-11-07
 
 ### English

@@ -44,6 +44,17 @@ public enum ScriptUndo
 /// </summary>
 public sealed class QuerySession(ConnectionProfile profile, string password) : IAsyncDisposable
 {
+    /// <summary>
+    /// Fetches, lecturas y escrituras de página de la conexión de la pestaña, en 64 bits (D-124). Salen de la misma foto
+    /// de MON$ que el detalle por tabla: no suma carga al servidor.
+    /// </summary>
+    private const string IoStatsSql = """
+        SELECT io.MON$PAGE_FETCHES, io.MON$PAGE_READS, io.MON$PAGE_WRITES
+        FROM MON$ATTACHMENTS a
+        JOIN MON$IO_STATS io ON io.MON$STAT_ID = a.MON$STAT_ID
+        WHERE a.MON$ATTACHMENT_ID = @att
+        """;
+
     private const string TableStatsSql = """
         SELECT TRIM(ts.MON$TABLE_NAME), rs.MON$RECORD_IDX_READS, rs.MON$RECORD_SEQ_READS
         FROM MON$TABLE_STATS ts
@@ -237,11 +248,16 @@ public sealed class QuerySession(ConnectionProfile profile, string password) : I
 
             if (before is not null)
             {
+                // Las estadísticas nunca tumban la ejecución: si no se pudieron leer, quedan sin datos (D-124).
                 var after = await SnapshotAsync(CancellationToken.None);
-                outcome.Reads = Diff(before, after);
-                outcome.Fetches = after.Fetches - before.Fetches;
-                outcome.PageReads = after.Reads - before.Reads;
-                outcome.PageWrites = after.Writes - before.Writes;
+                if (before.TablesRead && after.TablesRead) outcome.Reads = Diff(before, after);
+                if (before.Totals is { } b && after.Totals is { } a)
+                {
+                    outcome.Fetches = a.Fetches - b.Fetches;
+                    outcome.PageReads = a.Reads - b.Reads;
+                    outcome.PageWrites = a.Writes - b.Writes;
+                }
+                outcome.ServerStatsMissing = outcome.Fetches is null || !(before.TablesRead && after.TablesRead);
             }
         }
         catch (Exception ex) when (IsCancellation(ex, ct))
@@ -481,16 +497,31 @@ public sealed class QuerySession(ConnectionProfile profile, string password) : I
         finally { _gate.Release(); }
     }
 
-    private sealed record Counters(Dictionary<string, long> Seq, Dictionary<string, long> Idx, long Fetches, long Reads, long Writes);
+    /// <summary>Totales de la conexión de la pestaña desde que se abrió (BIGINT de MON$IO_STATS).</summary>
+    internal sealed record IoTotals(long Fetches, long Reads, long Writes);
+
+    /// <param name="TablesRead">Se pudo leer el detalle por tabla.</param>
+    /// <param name="Totals">null si no se pudieron leer los totales.</param>
+    private sealed record Counters(Dictionary<string, long> Seq, Dictionary<string, long> Idx, bool TablesRead, IoTotals? Totals);
 
     /// <summary>
-    /// FbDatabaseInfo da solo totales de la conexión; el detalle por tabla sale de MON$TABLE_STATS, leído desde
-    /// una conexión lateral (así no choca con la transacción abierta del editor).
+    /// Para las pruebas: reemplaza la lectura de los totales (simular un servidor con contadores de más de 32 bits, o
+    /// uno que falla al darlos). null = se leen de MON$IO_STATS.
+    /// </summary>
+    internal Func<IoTotals?>? TotalsForTests { get; set; }
+
+    /// <summary>
+    /// Totales y detalle por tabla de la conexión de la pestaña, leídos desde una conexión lateral (así no choca con la
+    /// transacción abierta del editor) en una sola foto de MON$. Nunca falla (salvo que cancelen): lo que no se puede
+    /// leer queda sin datos (D-124). Antes los totales salían de FbDatabaseInfo, que en FirebirdClient 10.3.4 los
+    /// convierte a Int32 y da OverflowException cuando el servidor ya contó más de 2.147 millones.
     /// </summary>
     private async Task<Counters> SnapshotAsync(CancellationToken ct)
     {
         var seq = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
         var idx = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+        var tablesRead = false;
+        IoTotals? totals = null;
         try
         {
             if (_monitor is null)
@@ -500,23 +531,46 @@ public sealed class QuerySession(ConnectionProfile profile, string password) : I
                 _monitor = monitor;
             }
             await using var tx = await _monitor.BeginTransactionAsync(Transactions.Snapshot, ct);
-            await using var cmd = new FbCommand(TableStatsSql, _monitor, tx);
-            cmd.Parameters.Add("@att", _attachmentId);
-            await using var reader = await cmd.ExecuteReaderAsync(ct);
-            while (await reader.ReadAsync(ct))
+            try
             {
-                idx[reader.GetString(0)] = reader.GetInt64(1);
-                seq[reader.GetString(0)] = reader.GetInt64(2);
+                if (TotalsForTests is { } fake)
+                {
+                    totals = fake();
+                }
+                else
+                {
+                    await using var io = new FbCommand(IoStatsSql, _monitor, tx);
+                    io.Parameters.Add("@att", _attachmentId);
+                    await using var r = await io.ExecuteReaderAsync(ct);
+                    if (await r.ReadAsync(ct))
+                        totals = new IoTotals(Convert.ToInt64(r.GetValue(0)), Convert.ToInt64(r.GetValue(1)), Convert.ToInt64(r.GetValue(2)));
+                }
+            }
+            catch (Exception ex) when (!IsCancellation(ex, ct)) { totals = null; }
+
+            await using (var cmd = new FbCommand(TableStatsSql, _monitor, tx))
+            {
+                cmd.Parameters.Add("@att", _attachmentId);
+                await using var reader = await cmd.ExecuteReaderAsync(ct);
+                while (await reader.ReadAsync(ct))
+                {
+                    idx[reader.GetString(0)] = reader.GetInt64(1);
+                    seq[reader.GetString(0)] = reader.GetInt64(2);
+                }
+                tablesRead = true;
             }
             await tx.CommitAsync(ct);
         }
-        catch (FbException) { /* sin MON$ (FB < 3) o sin permiso: queda sin detalle por tabla */ }
-
-        var info = new FbDatabaseInfo(_connection!);
-        return new Counters(seq, idx,
-            await info.GetFetchesAsync(ct),
-            await info.GetReadsAsync(ct),
-            await info.GetWritesAsync(ct));
+        catch (Exception ex) when (!IsCancellation(ex, ct))
+        {
+            // Sin permiso, o la conexión lateral se cortó: se vuelve a abrir la próxima vez.
+            if (_monitor is { } broken)
+            {
+                _monitor = null;
+                try { await broken.DisposeAsync(); } catch (Exception) { }
+            }
+        }
+        return new Counters(seq, idx, tablesRead, totals);
     }
 
     private static List<TableReads> Diff(Counters before, Counters after) =>

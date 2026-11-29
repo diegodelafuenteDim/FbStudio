@@ -596,12 +596,13 @@ sin grilla no pide planes.
 Lo que costó la última sentencia:
 
 - los tiempos: preparar, hasta la primera fila y el total;
-- filas leídas y afectadas, fetches, lecturas de página y escrituras;
+- filas leídas y afectadas, y los fetches, lecturas y escrituras de página que hizo la conexión de la pestaña;
 - las lecturas por tabla, indexadas y no indexadas; una tabla leída sin índice lleva «⚠ lectura secuencial (sin
   índice)».
 
-Las lecturas por tabla salen de las tablas de monitoreo del servidor; si no se pueden leer, la lista dice «(sin datos)».
-Un script sin grilla no pide estadísticas.
+Los fetches, las lecturas y escrituras de página y las lecturas por tabla salen de las tablas de monitoreo del servidor.
+Si no se pueden leer, la sentencia corre igual: la pestaña dice «sin datos» y avisa que no se pudieron leer. Un script
+sin grilla no pide estadísticas.
 
 ### Historial
 

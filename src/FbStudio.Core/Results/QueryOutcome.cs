@@ -28,9 +28,13 @@ public sealed class QueryOutcome
     /// <summary>Desde que se pidió cancelar hasta que el lector dejó de entregar filas.</summary>
     public TimeSpan? CancelLatency { get; set; }
     public IReadOnlyList<TableReads> Reads { get; set; } = [];
-    public long Fetches { get; set; }
-    public long PageReads { get; set; }
-    public long PageWrites { get; set; }
+    /// <summary>Fetches de página de la conexión durante la ejecución; null si no se midió o no se pudo leer (D-124).</summary>
+    public long? Fetches { get; set; }
+    public long? PageReads { get; set; }
+    public long? PageWrites { get; set; }
+
+    /// <summary>Se pidieron las estadísticas al servidor y no se pudieron leer (todas o parte): la sentencia corrió igual.</summary>
+    public bool ServerStatsMissing { get; set; }
     /// <summary>La ejecución dejó (o usó) una transacción de escritura abierta que hay que confirmar o deshacer.</summary>
     public bool TransactionOpen { get; set; }
     public string? Error { get; set; }

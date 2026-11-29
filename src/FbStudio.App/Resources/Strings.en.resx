@@ -4834,6 +4834,9 @@ Drag to the editor       Write the name of the table, object or column where it 
   <data name="StatsCounts" xml:space="preserve">
     <value>Rows fetched: {0:N0} · affected: {1} · fetches: {2:N0} · page reads: {3:N0} · writes: {4:N0}</value>
   </data>
+  <data name="StatsCountsNoTotals" xml:space="preserve">
+    <value>Rows fetched: {0:N0} · affected: {1} · fetches, page reads and writes: no data</value>
+  </data>
   <data name="StatsDeeperIn" xml:space="preserve">
     <value>Deeper in {0}</value>
   </data>
@@ -4944,6 +4947,9 @@ Drag to the editor       Write the name of the table, object or column where it 
   </data>
   <data name="StatsSequentialRead" xml:space="preserve">
     <value>   ⚠ sequential read (no index)</value>
+  </data>
+  <data name="StatsServerMissing" xml:space="preserve">
+    <value>⚠ The server's statistics (monitoring tables) couldn't be read; the statement ran anyway.</value>
   </data>
   <data name="StatsSweep" xml:space="preserve">
     <value>Automatic sweep</value>

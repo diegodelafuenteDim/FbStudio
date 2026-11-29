@@ -1676,11 +1676,16 @@ public partial class EditorTabViewModel : ObservableObject, IAsyncDisposable
         }
     }
 
-    private static string FormatStats(QueryOutcome o)
+    internal static string FormatStats(QueryOutcome o)
     {
         var sb = new StringBuilder();
         sb.AppendLine(string.Format(Strings.StatsTimes, o.PrepareTime.TotalMilliseconds, o.FirstRowTime?.TotalMilliseconds, o.TotalTime.TotalSeconds));
-        sb.AppendLine(string.Format(Strings.StatsCounts, o.RowsFetched, o.RecordsAffected >= 0 ? o.RecordsAffected.ToString("N0") : "-", o.Fetches, o.PageReads, o.PageWrites));
+        var affected = o.RecordsAffected >= 0 ? o.RecordsAffected.ToString("N0") : "-";
+        sb.AppendLine(o.Fetches is { } fetches
+            ? string.Format(Strings.StatsCounts, o.RowsFetched, affected, fetches, o.PageReads ?? 0, o.PageWrites ?? 0)
+            : string.Format(Strings.StatsCountsNoTotals, o.RowsFetched, affected));
+        // Sin las estadísticas del servidor la sentencia corrió igual; se avisa por qué faltan los números (D-124).
+        if (o.ServerStatsMissing) sb.AppendLine(Strings.StatsServerMissing);
         if (o.CancelLatency is TimeSpan lat) sb.AppendLine(string.Format(Strings.StatsCancelLatency, lat.TotalMilliseconds));
         sb.AppendLine();
         sb.AppendLine(Strings.StatsReadsByTable);
