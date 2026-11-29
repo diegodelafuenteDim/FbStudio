@@ -85,7 +85,7 @@ Priority: optional
 Architecture: amd64
 Maintainer: Diego de la Fuente <52840662+diegodelafuenteDim@users.noreply.github.com>
 Installed-Size: $(du -sk "$pkg" | cut -f1)
-Depends: libc6, libgcc-s1, libstdc++6, zlib1g, libicu76 | libicu74 | libicu72 | libicu71 | libicu70 | libicu67 | libicu66, libfontconfig1, libx11-6, libice6, libsm6
+Depends: libc6, libgcc-s1, libstdc++6, zlib1g, libicu78 | libicu77 | libicu76 | libicu74 | libicu72 | libicu71 | libicu70 | libicu67 | libicu66, libfontconfig1, libx11-6, libice6, libsm6
 Recommends: libsecret-tools, gnome-keyring | kwalletmanager
 Homepage: https://github.com/diegodelafuenteDim/FbStudio
 Description: IDE and administration tool for Firebird databases

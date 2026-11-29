@@ -14,6 +14,7 @@ Qué cambió en cada versión de FbStudio, en inglés y en español. La sección
   (fetches, page reads and writes) overflowed past 2,147 million and the statement didn't run; now they are read in
   64 bits from the monitoring tables, and they are those of the tab's connection (on SuperServer they used to include
   the other connections). If the server's statistics can't be read, the statement runs anyway and Statistics says so.
+- Linux: the .deb package also installs on Ubuntu 26.04 (it accepts libicu78).
 
 ### Español
 
@@ -22,6 +23,7 @@ Qué cambió en cada versión de FbStudio, en inglés y en español. La sección
   corría; ahora se leen en 64 bits de las tablas de monitoreo, y son los de la conexión de la pestaña (en SuperServer
   incluían los de las demás conexiones). Si no se pueden leer las estadísticas del servidor, la sentencia corre igual y
   Estadísticas lo avisa.
+- Linux: el paquete .deb también se instala en Ubuntu 26.04 (acepta libicu78).
 
 ## [0.5.0] - 2026-11-07
 
