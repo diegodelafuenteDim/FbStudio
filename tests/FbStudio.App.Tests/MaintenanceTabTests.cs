@@ -1,10 +1,13 @@
 using Avalonia.Headless;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Core.Profiles;
-using FbStudio.Firebird;
-using FbStudio.Firebird.Tests;
+using DbStudio.Core.Profiles;
+using DbStudio.Firebird;
+using DbStudio.Firebird.Tests;
+using DbStudio.Firebird.Ui.ViewModels;
+using DbStudio.Firebird.Ui.Views;
+using DbStudio.Ui;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
 using FirebirdSql.Data.FirebirdClient;
 
 namespace FbStudio.App.Tests;
@@ -189,7 +192,7 @@ public sealed class MaintenanceTabTests(FirebirdFixture fb, HeadlessFixture ui) 
         finally
         {
             await DropAsync(Empty);
-            await ExecAsync("DROP TABLE UI_MANT_CHICA");
+            await TestDdl.DropAsync(fb, "TABLE", "UI_MANT_CHICA");
         }
     }, CancellationToken.None);
 

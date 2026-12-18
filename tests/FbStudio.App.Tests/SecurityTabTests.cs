@@ -2,11 +2,14 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Core.Profiles;
-using FbStudio.Core.Security;
-using FbStudio.Firebird.Tests;
+using DbStudio.Core.Profiles;
+using DbStudio.Core.Security;
+using DbStudio.Firebird.Tests;
+using DbStudio.Firebird.Ui.ViewModels;
+using DbStudio.Firebird.Ui.Views;
+using DbStudio.Ui;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
 
 namespace FbStudio.App.Tests;
 
@@ -128,7 +131,7 @@ public sealed class SecurityTabTests(FirebirdFixture fb, HeadlessFixture ui) : I
         Assert.Contains(tab.Grantees, g => g.Name == user && g.Detail == "no está en el servidor");
 
         // Se deja la base como estaba: otras pruebas cuentan sus objetos y sus permisos.
-        await FbStudio.Firebird.SecurityManager.ExecuteAsync(vm.Profiles.Single(), fb.Password,
+        await DbStudio.Firebird.SecurityManager.ExecuteAsync(vm.Profiles.Single(), fb.Password,
             [new SecurityStatement($"REVOKE ALL ON ALL FROM {user}"), new SecurityStatement("REVOKE SELECT ON V_TURNOS FROM ROLE R_LECTURA")]);
         w.Close();
         await vm.DisposeAsync();

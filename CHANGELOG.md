@@ -6,6 +6,28 @@ What changed in each version of FbStudio, in English and in Spanish. The section
 Qué cambió en cada versión de FbStudio, en inglés y en español. La sección de cada versión también aparece en su
 [página de descarga](https://github.com/diegodelafuenteDim/FbStudio/releases) y en FbStudio, en Ayuda → Novedades.
 
+## [0.6.0] - 2026-12-24
+
+### English
+
+- Tree: right-click a procedure › "Execute procedure…" builds the call in a new query on that database and runs it
+  right away: `SELECT * FROM` if the procedure returns rows with `SUSPEND`, `EXECUTE PROCEDURE` if not. It asks for the
+  input parameters and goes through the usual safety net (on production, `EXECUTE PROCEDURE` asks for confirmation).
+  If you cancel, the call stays in the tab.
+- Tree: "Generate SQL › SELECT * FROM …" on a procedure without `SUSPEND` builds an `EXECUTE PROCEDURE`, because
+  Firebird rejects a SELECT on it.
+- Updated: Avalonia 12.1.6 and Microsoft.Data.Sqlite 11.0.0.
+
+### Español
+
+- Árbol: clic derecho en un procedimiento › «Ejecutar procedimiento…» arma la llamada en una consulta nueva de esa base
+  y la ejecuta en el acto: `SELECT * FROM` si el procedimiento devuelve filas con `SUSPEND`, `EXECUTE PROCEDURE` si no.
+  Pide los parámetros de entrada y pasa por la red de seguridad de siempre (en producción, `EXECUTE PROCEDURE` pide
+  confirmación). Si cancelás, la llamada queda en la pestaña.
+- Árbol: «Generar SQL › SELECT * FROM …» de un procedimiento sin `SUSPEND` arma un `EXECUTE PROCEDURE`, porque
+  Firebird rechaza un SELECT sobre él.
+- Actualizados: Avalonia 12.1.6 y Microsoft.Data.Sqlite 11.0.0.
+
 ## [0.5.1] - 2026-11-29
 
 ### English

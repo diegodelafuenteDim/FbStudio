@@ -156,6 +156,8 @@ solo con el SELECT. No tienen importar, comparar datos ni datos de prueba.
 ### Procedimientos y funciones
 
 - **Abrir (editar, compilar y dependencias)**.
+- **Ejecutar procedimiento…** (solo en los procedimientos): la llamada en una consulta nueva, ejecutada en el acto (ver
+  [Ejecutar un procedimiento](05-tree.md#ejecutar-un-procedimiento)).
 - **Generar SQL**: la llamada con sus parámetros (ver [Generar SQL](05-tree.md#generar-sql)).
 - **Permisos…**, **Escribir el nombre en la consulta** y **Copiar el nombre**.
 
@@ -210,8 +212,8 @@ WHERE /* sin clave primaria: completar la condición */
 ```
 
 En los procedimientos y las funciones, cada parámetro de entrada va como `:NOMBRE`; los de una función externa (UDF),
-que no tienen nombre, van como `?`. **SELECT * FROM …** es para los procedimientos que devuelven filas: si el
-procedimiento no devuelve nada, arma un `EXECUTE PROCEDURE` igual.
+que no tienen nombre, van como `?`. **SELECT * FROM …** es para los procedimientos que devuelven filas con `SUSPEND`:
+si el procedimiento no tiene `SUSPEND` o no devuelve nada, arma un `EXECUTE PROCEDURE` igual.
 
 ```
 SELECT *
@@ -219,6 +221,31 @@ FROM TURNOS_LIBRES(:DESDE, :HASTA)
 ```
 
 Si el objeto se borró después de cargar el árbol, FbStudio avisa: recargá los metadatos.
+
+### Ejecutar un procedimiento
+
+**Ejecutar procedimiento…** arma la misma llamada que **Generar SQL**, la deja en una consulta nueva de esa base y la
+ejecuta en el acto, como `F9`:
+
+- Si el procedimiento devuelve filas con `SUSPEND`, arma `SELECT * FROM`; si no, `EXECUTE PROCEDURE`. FbStudio lo sabe
+  por lo que guarda Firebird de cada procedimiento: no hace falta elegir.
+- Si tiene parámetros de entrada, la ventana **Parámetros de la consulta** pide sus valores, con el último que usaste
+  para cada nombre (ver [El editor de SQL](02-editor.md)).
+- Lo que devuelve aparece en **Resultados**: las filas del `SELECT` o los valores de salida del `EXECUTE PROCEDURE`.
+- Pasa por la misma red de seguridad que cualquier sentencia (ver
+  [La red de seguridad](02-editor.md#la-red-de-seguridad)). En producción, un `EXECUTE PROCEDURE` pide confirmación. En
+  un registro de solo lectura, FbStudio lo bloquea.
+- Un `SELECT` corre en una transacción de solo lectura: si el procedimiento intenta cambiar datos, falla. Un
+  `EXECUTE PROCEDURE` abre la transacción de la pestaña, que queda abierta hasta **Commit** o **Rollback**, salvo con
+  **Autocommit** (ver [Transacciones](02-editor.md#transacciones)).
+- Si cancelás los parámetros o la confirmación, no se ejecuta nada y la llamada queda en la pestaña para volver a
+  ejecutarla con `F9`.
+
+Por ejemplo, para un procedimiento sin `SUSPEND`:
+
+```
+EXECUTE PROCEDURE CERRAR_AGENDA(:FECHA, :MEDICO)
+```
 
 ### ¿Dónde se usa?
 

@@ -2,9 +2,10 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Firebird.Tests;
+using DbStudio.Firebird.Tests;
+using DbStudio.Ui;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
 
 namespace FbStudio.App.Tests;
 
@@ -13,7 +14,7 @@ namespace FbStudio.App.Tests;
 public sealed class QueryParametersUiTests(FirebirdFixture fb, HeadlessFixture ui) : IDisposable
 {
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "fbstudio-params-" + Guid.NewGuid().ToString("N"));
-    private FbStudio.Workspace.HistoryStore? _history;
+    private DbStudio.Workspace.HistoryStore? _history;
 
     private (MainWindow Window, MainWindowViewModel Vm) Open()
     {

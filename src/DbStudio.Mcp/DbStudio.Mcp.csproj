@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Conector MCP (F-37, D-114): solo estructura, rendimiento y monitoreo; ninguna herramienta ejecuta SQL ni lee filas. -->
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DbStudio.Mcp.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DbStudio.Core\DbStudio.Core.csproj" />
+    <ProjectReference Include="..\DbStudio.Firebird\DbStudio.Firebird.csproj" />
+    <ProjectReference Include="..\DbStudio.Workspace\DbStudio.Workspace.csproj" />
+  </ItemGroup>
+</Project>

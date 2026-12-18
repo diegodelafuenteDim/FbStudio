@@ -1,13 +1,15 @@
 using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.Core.Results;
-using FbStudio.App.Views;
-using FbStudio.Core.Metadata;
-using FbStudio.Core.Profiles;
-using FbStudio.Firebird.Tests;
-using FbStudio.Workspace;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Core.Results;
+using DbStudio.Ui.Views;
+using DbStudio.Core.Metadata;
+using DbStudio.Core.Profiles;
+using DbStudio.Firebird.Tests;
+using DbStudio.Workspace;
+using DbStudio.Firebird.Ui.ViewModels;
+using DbStudio.Ui;
 
 namespace FbStudio.App.Tests;
 
@@ -17,10 +19,15 @@ public sealed class HeadlessFixture : IDisposable
     public HeadlessUnitTestSession Session { get; } = HeadlessUnitTestSession.StartNew(typeof(HeadlessFixture));
 
     public static AppBuilder BuildAvaloniaApp() =>
-        AppBuilder.Configure<App>().UseSkia()
+        AppBuilder.Configure<DbStudio.Ui.App>().UseSkia()
             .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 
-    public void Dispose() => Session.Dispose();
+    public void Dispose()
+    {
+        // Cerrar la sesión espera al hilo de UI: si una prueba lo dejó tomado, se colgaría acá. Sin cerrarla, el proceso
+        // termina igual (es un hilo de fondo).
+        if (!HeadlessDispatch.IsStuck) Session.Dispose();
+    }
 }
 
 [CollectionDefinition(nameof(UiCollection))]
@@ -157,7 +164,7 @@ public sealed class MainWindowTests(FirebirdFixture fb, HeadlessFixture ui) : ID
         Assert.StartsWith("| {\"turno\":1,\"obs\":\"señal\"} | ", markdown[2]);
         Assert.EndsWith(" | NULL |", markdown[2]);
         var jsonPath = Path.Combine(Path.GetTempPath(), $"fbstudio-{Guid.NewGuid():N}.json");
-        await vm.SelectedTab!.ExportAsync(jsonPath, false, new FbStudio.Core.Export.JsonExporter());
+        await vm.SelectedTab!.ExportAsync(jsonPath, false, new DbStudio.Core.Export.JsonExporter());
         Assert.Contains("\"B\": \"AAH/\"", File.ReadAllText(jsonPath));
         File.Delete(jsonPath);
 
@@ -192,7 +199,7 @@ public sealed class MainWindowTests(FirebirdFixture fb, HeadlessFixture ui) : ID
         Assert.Equal("Cantidad de filas por GRUPO", chart.Title);
         chart.Chart.HoverAt(new Avalonia.Point(chart.Chart.Bounds.Width - 30, 100));
         Assert.Equal(1, chart.Chart.Hover);                                            // la franja de la segunda
-        chart.Chart.Kind = FbStudio.App.ResultGrid.ChartKind.Line;
+        chart.Chart.Kind = DbStudio.Ui.ResultGrid.ChartKind.Line;
         Pump();
         Assert.Equal(2, chart.Chart.MarksDrawnLastFrame);
         chart.Close();
@@ -200,7 +207,7 @@ public sealed class MainWindowTests(FirebirdFixture fb, HeadlessFixture ui) : ID
     }, CancellationToken.None);
 
     [Fact]
-    public Task Opciones_se_aplican_al_aceptar_y_quedan_guardadas() => ui.Session.Dispatch(() =>
+    public Task Opciones_se_aplican_al_aceptar_y_quedan_guardadas() => ui.Session.DispatchAsync(() =>
     {
         var (w, vm) = Open();
         try
@@ -1024,12 +1031,12 @@ public sealed class MainWindowTests(FirebirdFixture fb, HeadlessFixture ui) : ID
         Assert.Single(w.BuildTreeMenu(view)!.Items.OfType<Avalonia.Controls.MenuItem>().Single(m => (string?)m.Header == "Generar SQL").Items.OfType<Avalonia.Controls.MenuItem>());
 
         // Cada una va a una consulta nueva de esa base, sin ejecutar.
-        var update = (await vm.GenerateTableSqlAsync(db.Profile!, turnos.Object!, FbStudio.Core.Sql.TableSqlKind.Update))!;
+        var update = (await vm.GenerateTableSqlAsync(db.Profile!, turnos.Object!, DbStudio.Core.Sql.TableSqlKind.Update))!;
         Assert.Same(update, vm.SelectedTab);
         Assert.Equal(db.Profile!.Id, update.Profile!.Id);
         Assert.Equal("UPDATE TURNOS\nSET FECHA = :FECHA,\n    PACIENTE = :PACIENTE,\n    OBS = :OBS,\n    IMPORTE = :IMPORTE\nWHERE ID = :ID", update.Document.Text);
         Assert.False(update.IsRunning);
-        var select = (await vm.GenerateTableSqlAsync(db.Profile, view.Object!, FbStudio.Core.Sql.TableSqlKind.Select))!;
+        var select = (await vm.GenerateTableSqlAsync(db.Profile, view.Object!, DbStudio.Core.Sql.TableSqlKind.Select))!;
         Assert.Equal("SELECT ID, FECHA\nFROM V_TURNOS", select.Document.Text);
 
         // De un procedimiento y una función: la llamada con sus parámetros (SELECT solo si devuelve algo).
@@ -1048,11 +1055,99 @@ public sealed class MainWindowTests(FirebirdFixture fb, HeadlessFixture ui) : ID
 
         // Si el objeto ya no está, avisa y no abre nada.
         var count = vm.Tabs.Count;
-        Assert.Null(await vm.GenerateTableSqlAsync(db.Profile, new DbObject(DbObjectKind.Table, "NO_EXISTE"), FbStudio.Core.Sql.TableSqlKind.Select));
+        Assert.Null(await vm.GenerateTableSqlAsync(db.Profile, new DbObject(DbObjectKind.Table, "NO_EXISTE"), DbStudio.Core.Sql.TableSqlKind.Select));
         Assert.Equal(count, vm.Tabs.Count);
         Assert.StartsWith("No se encontraron las columnas de NO_EXISTE", vm.SelectedTab!.Status);
         w.Close();
     }, CancellationToken.None);
+
+    [Fact]
+    public async Task Ejecutar_procedimiento_desde_el_arbol()
+    {
+        // Uno sin SUSPEND: un SELECT sobre él falla («is not selectable»), se llama con EXECUTE PROCEDURE.
+        await using (var c = DbStudio.Firebird.FbConnectionFactory.Create(fb.Profile, fb.Password, "test-ejecutar"))
+        {
+            await c.OpenAsync();
+            await using var tx = await c.BeginTransactionAsync();
+            await using var cmd = new FirebirdSql.Data.FirebirdClient.FbCommand(
+                "CREATE PROCEDURE P_UI_DOBLE (X INTEGER) RETURNS (R INTEGER) AS BEGIN R = X * 2; END", c, tx);
+            await cmd.ExecuteNonQueryAsync();
+            await tx.CommitAsync();
+        }
+        try
+        {
+            await ui.Session.DispatchAsync(async () =>
+            {
+                var (w, vm) = Open();
+                var asked = new List<IReadOnlyList<ParameterEntry>>();
+                IReadOnlyList<ParameterEntry>? answer = [new("DESDE", "3", false), new("HASTA", "5", false)];
+                vm.AskParametersAsync = entries => { asked.Add(entries); return Task.FromResult<IReadOnlyList<ParameterEntry>?>(answer); };
+                var tree = vm.Tree;
+                var db = Assert.Single(tree.Rows, n => n.Kind == TreeNodeKind.Database);
+                await tree.ActivateAsync(db);
+                await tree.ToggleAsync(tree.Rows.Single(n => n.Kind == TreeNodeKind.Category && n.Category == DbObjectKind.Procedure));
+                await tree.ToggleAsync(tree.Rows.Single(n => n.Kind == TreeNodeKind.Category && n.Category == DbObjectKind.Function));
+                var desde = tree.Rows.Single(n => n.Kind == TreeNodeKind.Object && n.Text == "P_TURNOS_DESDE");
+
+                // Va debajo de «Abrir», solo en los procedimientos.
+                var items = w.BuildTreeMenu(desde)!.Items.OfType<Avalonia.Controls.MenuItem>().ToList();
+                Assert.Equal(["Abrir (editar, compilar y dependencias)", "Ejecutar procedimiento…"], items.Take(2).Select(m => (string?)m.Header));
+                var doble = tree.Rows.Single(n => n.Kind == TreeNodeKind.Object && n.Text == "F_DOBLE");
+                Assert.DoesNotContain("Ejecutar procedimiento…", w.BuildTreeMenu(doble)!.Items.OfType<Avalonia.Controls.MenuItem>().Select(m => (string?)m.Header));
+
+                // Con SUSPEND: el SELECT en una consulta nueva, ejecutado en el acto con los valores que se piden.
+                var before = vm.Tabs.Count;
+                items[1].RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Avalonia.Controls.MenuItem.ClickEvent));
+                await WaitFor(() => vm.Tabs.Count == before + 1 && vm.SelectedTab is { IsRunning: false, Rows.Count: 3 });
+                var selectTab = vm.SelectedTab!;
+                Assert.Equal("SELECT *\nFROM P_TURNOS_DESDE(:DESDE, :HASTA)", selectTab.Document.Text);
+                Assert.Equal(db.Profile!.Id, selectTab.Profile!.Id);
+                Assert.Equal(["DESDE", "HASTA"], Assert.Single(asked).Select(e => e.Name));
+                Assert.Equal([3, 4, 5], selectTab.Rows.Select(r => Convert.ToInt32(r[0])));
+
+                // Sin SUSPEND: EXECUTE PROCEDURE, con los valores de salida en la grilla. «Generar SQL › SELECT» arma lo mismo.
+                answer = [new("X", "21", false)];
+                var executeTab = (await vm.RunProcedureAsync(db.Profile, new DbObject(DbObjectKind.Procedure, "P_UI_DOBLE")))!;
+                Pump();
+                Assert.Equal("EXECUTE PROCEDURE P_UI_DOBLE(:X)", executeTab.Document.Text);
+                Assert.DoesNotContain("not selectable", executeTab.Messages);
+                Assert.Equal(42, Convert.ToInt32(Assert.Single(executeTab.Rows)[0]));
+                if (executeTab.InTransaction) await executeTab.RollbackCommand.ExecuteAsync(null);
+                Assert.Equal("EXECUTE PROCEDURE P_UI_DOBLE(:X)",
+                    (await vm.GenerateRoutineSqlAsync(db.Profile, new DbObject(DbObjectKind.Procedure, "P_UI_DOBLE"), select: true))!.Document.Text);
+
+                // Si se cancelan los parámetros, la llamada queda armada en la pestaña, sin ejecutar.
+                answer = null;
+                var cancelled = (await vm.RunProcedureAsync(db.Profile, desde.Object!))!;
+                Assert.Equal("SELECT *\nFROM P_TURNOS_DESDE(:DESDE, :HASTA)", cancelled.Document.Text);
+                Assert.Equal("No se ejecutó: se cancelaron los parámetros.", cancelled.Status);
+                Assert.Empty(cancelled.Rows);
+                w.Close();
+
+                // En producción, EXECUTE PROCEDURE pide la confirmación de siempre; el SELECT corre en una transacción de solo lectura.
+                var (pw, pvm) = Open(p => p with { Environment = ProfileEnvironment.Produccion });
+                var confirmations = new List<IReadOnlyList<string>>();
+                pvm.ConfirmAsync = d => { confirmations.Add(d.Reasons); return Task.FromResult(false); };
+                pvm.AskParametersAsync = _ => Task.FromResult<IReadOnlyList<ParameterEntry>?>([new("X", "1", false)]);
+                var production = pvm.Profiles.Single();
+                var refused = (await pvm.RunProcedureAsync(production, new DbObject(DbObjectKind.Procedure, "P_UI_DOBLE")))!;
+                Assert.Equal("Vas a ejecutar EXECUTE PROCEDURE en PRODUCCIÓN (docker-fb3).", Assert.Single(Assert.Single(confirmations)));
+                Assert.StartsWith("No se ejecutó", refused.Status);
+                Assert.Empty(refused.Rows);
+                Assert.False(refused.InTransaction);
+                pvm.AskParametersAsync = _ => Task.FromResult<IReadOnlyList<ParameterEntry>?>([new("DESDE", "1", false), new("HASTA", "2", false)]);
+                var read = (await pvm.RunProcedureAsync(production, new DbObject(DbObjectKind.Procedure, "P_TURNOS_DESDE")))!;
+                Pump();
+                Assert.Single(confirmations);
+                Assert.Equal(2, read.Rows.Count);
+                pw.Close();
+            }, CancellationToken.None);
+        }
+        finally
+        {
+            await TestDdl.DropAsync(fb, "PROCEDURE", "P_UI_DOBLE");
+        }
+    }
 
     [Fact]
     public Task Arbol_doble_clic_conecta_muestra_categorias_objetos_y_columnas() => ui.Session.DispatchAsync(async () =>
@@ -1159,7 +1254,7 @@ public sealed class MainWindowTests(FirebirdFixture fb, HeadlessFixture ui) : ID
         var g = w.ResultsGrid;
         Assert.Equal(30, g.DisplayCount);
 
-        g.SortBy(0, FbStudio.Core.Results.SortDirection.Descending);
+        g.SortBy(0, DbStudio.Core.Results.SortDirection.Descending);
         await g.PendingBuild;
         Pump();
         Assert.Equal(29, Convert.ToInt32(vm.SelectedTab!.Rows[g.Snapshot![0].RowIndex][0]));
@@ -1168,8 +1263,8 @@ public sealed class MainWindowTests(FirebirdFixture fb, HeadlessFixture ui) : ID
         await g.PendingBuild;
         Assert.Equal(19, g.VisibleRowCount);
 
-        g.SetAggregate(0, FbStudio.Core.Results.AggregateKind.Count);
-        g.SetAggregate(2, FbStudio.Core.Results.AggregateKind.Sum);
+        g.SetAggregate(0, DbStudio.Core.Results.AggregateKind.Count);
+        g.SetAggregate(2, DbStudio.Core.Results.AggregateKind.Sum);
         Assert.Equal("n = 19", g.AggregateText(0));
         Assert.Equal("Σ 3,80", g.AggregateText(2).Replace(".", ","));   // 0,11 + … + 0,29
 
@@ -1182,7 +1277,7 @@ public sealed class MainWindowTests(FirebirdFixture fb, HeadlessFixture ui) : ID
 
         g.SetFilter(2, null);
         g.SetGroupBy([]);
-        g.SortBy(0, FbStudio.Core.Results.SortDirection.None);
+        g.SortBy(0, DbStudio.Core.Results.SortDirection.None);
         await g.PendingBuild;
         Assert.Null(g.Snapshot);         // vuelve a la identidad
         Assert.Equal(30, g.DisplayCount);
@@ -1607,7 +1702,7 @@ public sealed class MainWindowTests(FirebirdFixture fb, HeadlessFixture ui) : ID
     }, CancellationToken.None);
 
     [Fact]
-    public Task Carpetas_propias_en_el_arbol() => ui.Session.Dispatch(() =>
+    public Task Carpetas_propias_en_el_arbol() => ui.Session.DispatchAsync(() =>
     {
         var store = AppServices.CreateProfileStore(_folder);
         ConnectionProfile P(string name, ProfileEnvironment env) =>
@@ -1687,9 +1782,38 @@ public sealed class MainWindowTests(FirebirdFixture fb, HeadlessFixture ui) : ID
         Assert.Equal(0, await AttachmentsAsync(attachment));                   // la conexión ya no está en el servidor
     }, CancellationToken.None);
 
+    /// <summary>
+    /// Una prueba que cierra la ventana sin esperar (o la deja abierta) no deja conexiones en el servidor: la sesión
+    /// headless descarta el hilo de UI al terminar cada prueba, y lo que la ventana seguía cerrando no volvía a correr.
+    /// </summary>
+    [Fact]
+    public async Task Al_terminar_la_prueba_sus_ventanas_cierran_las_conexiones_aunque_no_se_espere()
+    {
+        var attachments = new List<long>();
+        await ui.Session.DispatchAsync(async () =>
+        {
+            var (w, vm) = Open();
+            w.Editor.Text = "SELECT CURRENT_CONNECTION FROM RDB$DATABASE";
+            await w.RunAsync();
+            attachments.Add(Convert.ToInt64(vm.SelectedTab!.Rows[0][0]));
+            vm.NewQueryTab();
+            Pump();
+            w.Editor.Text = "SELECT CURRENT_CONNECTION FROM RDB$DATABASE";
+            await w.RunAsync();
+            attachments.Add(Convert.ToInt64(vm.SelectedTab!.Rows[0][0]));
+            var (other, _) = Open();                                            // otra ventana que queda abierta
+            other.Editor.Text = "SELECT CURRENT_CONNECTION FROM RDB$DATABASE";
+            await other.RunAsync();
+            attachments.Add(Convert.ToInt64(((MainWindowViewModel)other.DataContext!).SelectedTab!.Rows[0][0]));
+            w.Close();                                                          // sin esperar a que cierre
+        }, CancellationToken.None);
+        Assert.Equal(3, attachments.Distinct().Count());
+        foreach (var id in attachments) Assert.Equal(0, await AttachmentsAsync(id));
+    }
+
     private async Task<int> AttachmentsAsync(long id)
     {
-        await using var c = FbStudio.Firebird.FbConnectionFactory.Create(fb.Profile, fb.Password, "test-cierre");
+        await using var c = DbStudio.Firebird.FbConnectionFactory.Create(fb.Profile, fb.Password, "test-cierre");
         await c.OpenAsync();
         await using var tx = await c.BeginTransactionAsync();
         await using var cmd = new FirebirdSql.Data.FirebirdClient.FbCommand($"SELECT COUNT(*) FROM MON$ATTACHMENTS WHERE MON$ATTACHMENT_ID = {id}", c, tx);
@@ -1918,7 +2042,7 @@ public sealed class MainWindowTests(FirebirdFixture fb, HeadlessFixture ui) : ID
         Assert.True(tab.CanExportFull);
 
         var xlsx = Path.Combine(_folder, "todo.xlsx");
-        await tab.ExportAsync(xlsx, full: true, new FbStudio.Core.Export.XlsxExporter());
+        await tab.ExportAsync(xlsx, full: true, new DbStudio.Core.Export.XlsxExporter());
         Assert.StartsWith($"Excel exportado: {FirebirdFixture.Rows:N0} filas", tab.Status);
         using (var zip = System.IO.Compression.ZipFile.OpenRead(xlsx))
         {
@@ -1928,9 +2052,9 @@ public sealed class MainWindowTests(FirebirdFixture fb, HeadlessFixture ui) : ID
         }
         Assert.Equal(1_000, tab.Rows.Count); // la grilla no se tocó
 
-        Assert.Equal("TURNOS", FbStudio.Core.Sql.StatementClassifier.MainTable(tab.LastSql));
+        Assert.Equal("TURNOS", DbStudio.Core.Sql.StatementClassifier.MainTable(tab.Dialect, tab.LastSql));
         var sql = Path.Combine(_folder, "cargado.sql");
-        await tab.ExportAsync(sql, full: false, new FbStudio.Core.Export.InsertScriptExporter("TURNOS"));
+        await tab.ExportAsync(sql, full: false, new DbStudio.Core.Export.InsertScriptExporter(tab.Dialect, "TURNOS"));
         var inserts = File.ReadAllLines(sql).Count(l => l.StartsWith("INSERT INTO TURNOS (ID, FECHA, PACIENTE, IMPORTE) VALUES ("));
         Assert.Equal(1_000, inserts);
         Assert.Contains("Script INSERT exportado: 1.000 filas", tab.Status);

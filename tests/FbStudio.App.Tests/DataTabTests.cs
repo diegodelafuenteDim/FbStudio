@@ -1,12 +1,13 @@
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Core.Metadata;
-using FbStudio.Core.Results;
-using FbStudio.Firebird;
-using FbStudio.Firebird.Tests;
+using DbStudio.Core.Metadata;
+using DbStudio.Core.Results;
+using DbStudio.Firebird;
+using DbStudio.Firebird.Tests;
+using DbStudio.Ui;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
 using FirebirdSql.Data.FirebirdClient;
 
 namespace FbStudio.App.Tests;
@@ -65,24 +66,10 @@ public sealed class DataTabTests(FirebirdFixture fb, HeadlessFixture ui) : IDisp
         return value;
     }
 
-    /// <summary>DROP TABLE reintentando unos segundos si la tabla sigue «en uso» (una conexión que se está cerrando).</summary>
+    /// <summary>DROP TABLE esperando si el servidor todavía tiene tomada la tabla (ver <see cref="TestDdl.DropAsync"/>).</summary>
     private Task DropTableAsync(string table) => DropAsync("TABLE", table);
 
-    private async Task DropAsync(string kind, string name)
-    {
-        for (var attempt = 0; ; attempt++)
-        {
-            try
-            {
-                await ScalarAsync($"DROP {kind} {name}");
-                return;
-            }
-            catch (FbException ex) when (attempt < 40 && ex.Message.Contains("in use", StringComparison.OrdinalIgnoreCase))
-            {
-                await Task.Delay(250);
-            }
-        }
-    }
+    private Task DropAsync(string kind, string name) => TestDdl.DropAsync(fb, kind, name);
 
     private async Task<EditorTabViewModel> OpenDataAsync(MainWindowViewModel vm, string table, DbObjectKind kind = DbObjectKind.Table)
     {
@@ -103,7 +90,7 @@ public sealed class DataTabTests(FirebirdFixture fb, HeadlessFixture ui) : IDisp
         {
             var tab = await OpenDataAsync(vm, "TURNOS");
             var data = tab.Data!;
-            var grid = w.CurrentView.FindControl<FbStudio.App.ResultGrid.DrawnGrid>("DataGrid")!;
+            var grid = w.CurrentView.FindControl<DbStudio.Ui.ResultGrid.DrawnGrid>("DataGrid")!;
             Assert.Equal(TableDataViewModel.PageSize, data.Rows.Count);
             Assert.True(data.HasMore);
             Assert.Equal(TableDataViewModel.PageSize, grid.DisplayCount);
@@ -149,7 +136,7 @@ public sealed class DataTabTests(FirebirdFixture fb, HeadlessFixture ui) : IDisp
         {
             var tab = await OpenDataAsync(vm, "TURNOS");
             var data = tab.Data!;
-            var grid = w.CurrentView.FindControl<FbStudio.App.ResultGrid.DrawnGrid>("DataGrid")!;
+            var grid = w.CurrentView.FindControl<DbStudio.Ui.ResultGrid.DrawnGrid>("DataGrid")!;
             Assert.False(data.CountOnFilter);
             data.CountOnFilter = true;
             Assert.True(vm.Options.DataCountOnFilter);                          // se recuerda para las demás tablas
@@ -186,7 +173,7 @@ public sealed class DataTabTests(FirebirdFixture fb, HeadlessFixture ui) : IDisp
         {
             var tab = await OpenDataAsync(vm, "UI_DATOS");
             var data = tab.Data!;
-            var grid = w.CurrentView.FindControl<FbStudio.App.ResultGrid.DrawnGrid>("DataGrid")!;
+            var grid = w.CurrentView.FindControl<DbStudio.Ui.ResultGrid.DrawnGrid>("DataGrid")!;
             Assert.Equal(5, data.Rows.Count);
 
             // Escribir en una celda: queda pendiente, la base no cambia ni queda nada bloqueado.
@@ -288,7 +275,7 @@ public sealed class DataTabTests(FirebirdFixture fb, HeadlessFixture ui) : IDisp
         {
             var tab = await OpenDataAsync(vm, "UI_ALTAS");
             var data = tab.Data!;
-            var grid = w.CurrentView.FindControl<FbStudio.App.ResultGrid.DrawnGrid>("DataGrid")!;
+            var grid = w.CurrentView.FindControl<DbStudio.Ui.ResultGrid.DrawnGrid>("DataGrid")!;
             Assert.Single(data.Rows);
 
             // Insert: una fila vacía arriba de todo, con el editor abierto en la primera columna.
@@ -361,7 +348,7 @@ public sealed class DataTabTests(FirebirdFixture fb, HeadlessFixture ui) : IDisp
         {
             var tab = await OpenDataAsync(vm, "UI_V_EDIT", DbObjectKind.View);
             var data = tab.Data!;
-            var grid = w.CurrentView.FindControl<FbStudio.App.ResultGrid.DrawnGrid>("DataGrid")!;
+            var grid = w.CurrentView.FindControl<DbStudio.Ui.ResultGrid.DrawnGrid>("DataGrid")!;
             Assert.True(data.CanEditTable);
             Assert.Contains("vista sobre UI_VBASE", data.Status);
             Assert.True(data.CanEdit(1));                                      // NOMBRE sale de la tabla

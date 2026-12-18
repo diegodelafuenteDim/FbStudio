@@ -1,13 +1,14 @@
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Core.Metadata;
-using FbStudio.Core.Profiles;
-using FbStudio.Firebird;
-using FbStudio.Firebird.Tests;
-using FbStudio.Workspace;
+using DbStudio.Core.Metadata;
+using DbStudio.Core.Profiles;
+using DbStudio.Firebird;
+using DbStudio.Firebird.Tests;
+using DbStudio.Ui;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
+using DbStudio.Workspace;
 using FirebirdSql.Data.FirebirdClient;
 
 namespace FbStudio.App.Tests;
@@ -29,8 +30,11 @@ public sealed class AreasTabTests(FirebirdFixture fb, HeadlessFixture ui) : IAsy
 
     public async Task DisposeAsync()
     {
-        foreach (var table in Tables) await ExecuteAsync($"DROP TABLE {table}");
-        try { Directory.Delete(_folder, recursive: true); } catch (IOException) { }
+        try { await TestDdl.DropTablesAsync(fb, Tables); }
+        finally
+        {
+            try { Directory.Delete(_folder, recursive: true); } catch (IOException) { }
+        }
     }
 
     private async Task ExecuteAsync(string sql)

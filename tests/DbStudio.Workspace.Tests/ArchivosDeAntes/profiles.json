@@ -1,0 +1,36 @@
+[
+  {
+    "Id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+    "Name": "Pruebas",
+    "Host": "srv-pruebas",
+    "Port": 3050,
+    "Database": "pruebas",
+    "User": "ana",
+    "Role": null,
+    "Charset": "ISO8859_1",
+    "Environment": "Desarrollo",
+    "ReadOnly": false,
+    "WireCrypt": "Enabled",
+    "SaveHistory": true,
+    "AssistantAccess": false,
+    "Folder": null,
+    "AreasFile": null
+  },
+  {
+    "Id": "11111111-2222-3333-4444-555555555555",
+    "Name": "Ventas",
+    "Host": "localhost",
+    "Port": 3051,
+    "Database": "/datos/ventas.fdb",
+    "User": "SYSDBA",
+    "Role": "LECTOR",
+    "Charset": "UTF8",
+    "Environment": "Produccion",
+    "ReadOnly": true,
+    "WireCrypt": "Required",
+    "SaveHistory": false,
+    "AssistantAccess": true,
+    "Folder": "Clientes/Norte",
+    "AreasFile": null
+  }
+]

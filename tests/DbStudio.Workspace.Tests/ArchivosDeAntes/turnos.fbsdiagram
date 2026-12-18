@@ -1,0 +1,47 @@
+{
+  "Version": 1,
+  "Database": "Ventas",
+  "Source": "TURNOS",
+  "Area": {
+    "Name": "Turnos",
+    "Description": "Agenda",
+    "Rules": [
+      "TURNO*",
+      "AGENDA"
+    ],
+    "Exclude": [
+      "TURNO_LOG"
+    ],
+    "IncludeDependents": true,
+    "Color": null
+  },
+  "Hops": 2,
+  "HideHubs": false,
+  "ShowLogical": true,
+  "Columns": 1,
+  "ShowOutside": true,
+  "Layout": 1,
+  "Added": [
+    "MEDICOS"
+  ],
+  "Removed": [
+    "LOG"
+  ],
+  "ShownHubs": [
+    "PACIENTES"
+  ],
+  "Path": [
+    "TURNOS",
+    "MEDICOS"
+  ],
+  "Positions": {
+    "TURNOS": {
+      "X": 10,
+      "Y": 20.5
+    },
+    "MEDICOS": {
+      "X": 300,
+      "Y": 40
+    }
+  }
+}

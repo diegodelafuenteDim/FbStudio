@@ -1,8 +1,9 @@
 using Avalonia.Headless;
 using Avalonia.Threading;
-using FbStudio.App.Views;
-using FbStudio.Core;
-using FbStudio.Firebird.Tests;
+using DbStudio.Core;
+using DbStudio.Firebird.Tests;
+using DbStudio.Ui;
+using DbStudio.Ui.Views;
 
 namespace FbStudio.App.Tests;
 
@@ -31,7 +32,7 @@ public sealed class WhatsNewTests(FirebirdFixture fb, HeadlessFixture ui)
         try
         {
             // Instalación nueva: nada anotado y ninguna base. No se muestra, pero queda anotada la versión.
-            var fresh = new ViewModels.MainWindowViewModel(AppServices.CreateProfileStore(Path.Combine(folder, "nueva")),
+            var fresh = new DbStudio.Ui.ViewModels.MainWindowViewModel(AppServices.CreateProfileStore(Path.Combine(folder, "nueva")),
                 settings: AppServices.CreateSettingsStore(Path.Combine(folder, "nueva")));
             Assert.False(fresh.ShouldShowWhatsNew("0.2.0", changeLog));
             Assert.Equal("0.2.0", fresh.Options.LastSeenVersion);
@@ -40,7 +41,7 @@ public sealed class WhatsNewTests(FirebirdFixture fb, HeadlessFixture ui)
             var store = AppServices.CreateProfileStore(Path.Combine(folder, "vieja"));
             store.Upsert(fb.Profile, fb.Password);
             var settings = AppServices.CreateSettingsStore(Path.Combine(folder, "vieja"));
-            var upgraded = new ViewModels.MainWindowViewModel(store, settings: settings);
+            var upgraded = new DbStudio.Ui.ViewModels.MainWindowViewModel(store, settings: settings);
             Assert.True(upgraded.ShouldShowWhatsNew("0.2.0", changeLog));
             Assert.False(upgraded.ShouldShowWhatsNew("0.2.0", changeLog));          // ya se mostró
             Assert.Equal("0.2.0", AppServices.CreateSettingsStore(Path.Combine(folder, "vieja")).Current.LastSeenVersion);

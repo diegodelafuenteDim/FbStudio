@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- DPAPI: estos tests corren en Windows. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- El dialecto neutro de las pruebas de la base: el mismo archivo que DbStudio.Core.Tests. -->
+    <Compile Include="..\DbStudio.Core.Tests\NeutralDialect.cs" Link="NeutralDialect.cs" />
+    <!-- Archivos del usuario escritos por FbStudio 0.5.1, antes del renombre a DbStudio (ArchivosDeAntesTests). -->
+    <None Update="ArchivosDeAntes\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="DbStudio.Workspace.Tests.TestDialect" Static="true" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DbStudio.Workspace\DbStudio.Workspace.csproj" />
+  </ItemGroup>
+</Project>

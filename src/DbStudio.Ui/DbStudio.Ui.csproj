@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    La interfaz común (biblioteca): ventana principal, editor, grilla, pestañas comunes, diálogos, Opciones, temas y textos.
+    No conoce ningún motor: el ejecutable de cada producto (FbStudio) la arma con el suyo y sus pantallas propias
+    (AppServices.Register, IEngineScreens).
+  -->
+  <PropertyGroup>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Los textos base están en español; Strings.en.resx trae el inglés. -->
+    <NeutralLanguage>es</NeutralLanguage>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="FbStudio.App.Tests" />
+    <InternalsVisibleTo Include="PgWorks.App.Tests" />
+    <!-- Las pantallas de Firebird derivan de las pestañas comunes y usan sus ayudas internas (por ahora). -->
+    <InternalsVisibleTo Include="DbStudio.Firebird.Ui" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Textos de la interfaz (F-6): la clase Strings se genera al compilar desde el .resx (español, neutral). -->
+    <EmbeddedResource Update="Resources\Strings.resx">
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.Designer.cs</StronglyTypedFileName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>$(RootNamespace).Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" />
+    <PackageReference Include="AvaloniaEdit.TextMate" />
+    <PackageReference Include="TextMateSharp.Grammars" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Semi.Avalonia" />
+    <PackageReference Include="Material.Icons.Avalonia" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DbStudio.Core\DbStudio.Core.csproj" />
+    <ProjectReference Include="..\DbStudio.Workspace\DbStudio.Workspace.csproj" />
+  </ItemGroup>
+</Project>

@@ -5,8 +5,8 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Styling;
 using Avalonia.Threading;
-using FbStudio.App.ResultGrid;
-using FbStudio.Core.Results;
+using DbStudio.Core.Results;
+using DbStudio.Ui.ResultGrid;
 using Xunit.Abstractions;
 
 namespace FbStudio.App.Tests;

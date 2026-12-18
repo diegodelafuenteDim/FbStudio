@@ -167,13 +167,17 @@ then inside Ubuntu `sudo apt install libsecret-tools gnome-keyring` and run `./F
 
 ```
 src/
-  FbStudio.Core        no UI and no Firebird: SQL (lexer, script splitter, autocompletion), metadata and DDL,
-                       result filters and views, exporters, database compare
-  FbStudio.Firebird    FirebirdClient: query sessions, metadata explorer, monitoring, services (backup…)
-  FbStudio.Workspace   database registrations, encrypted passwords and history, settings
-  FbStudio.App         Avalonia: main window, tabs, custom grid (DrawnGrid)
-tests/                 unit, integration with Firebird in Docker, headless UI
-tools/                 publish script, icon generator
+  DbStudio.Core          no UI and no database driver: models, the contracts a database engine implements
+                         (sessions, metadata, SQL dialect), result filters and views, exporters
+  DbStudio.Workspace     database registrations, encrypted passwords and history, settings
+  DbStudio.Ui            Avalonia: main window, editor, common tabs, custom grid (DrawnGrid)
+  DbStudio.Firebird      FirebirdClient and the Firebird dialect: query sessions, metadata and DDL, monitoring,
+                         trace, statistics, services (backup…), database compare
+  DbStudio.Firebird.Ui   Avalonia: the Firebird tabs (monitoring, trace, statistics, maintenance, users)
+  DbStudio.Mcp           the read-only MCP connector
+  FbStudio.App           the FbStudio executable: puts the pieces together
+tests/                   unit, integration with Firebird in Docker, headless UI
+tools/                   publish script, icon generator
 ```
 
 FbStudio is an original work, designed from Firebird's public documentation. It contains no code, files or resources

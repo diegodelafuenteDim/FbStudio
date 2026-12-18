@@ -1,13 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- Ícono propio: base de datos y rayo (tools/icon). -->
     <ApplicationIcon>Assets/fbstudio.ico</ApplicationIcon>
     <AssemblyName>FbStudio</AssemblyName>
-    <!-- Los textos base están en español; Strings.en.resx trae el inglés. -->
-    <NeutralLanguage>es</NeutralLanguage>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="FbStudio.App.Tests" />
@@ -22,30 +19,16 @@
     <EmbeddedResource Include="..\..\docs\manual\**\*.md" LogicalName="FbStudio.manual.%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
-    <!-- Textos de la interfaz (F-6): la clase Strings se genera al compilar desde el .resx (español, neutral). -->
-    <EmbeddedResource Update="Resources\Strings.resx">
-      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.Designer.cs</StronglyTypedFileName>
-      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
-      <StronglyTypedNamespace>$(RootNamespace).Resources</StronglyTypedNamespace>
-      <StronglyTypedClassName>Strings</StronglyTypedClassName>
-      <PublicClass>true</PublicClass>
-    </EmbeddedResource>
-  </ItemGroup>
-  <ItemGroup>
     <PackageReference Include="Avalonia" />
     <PackageReference Include="Avalonia.Desktop" />
-    <PackageReference Include="Avalonia.Themes.Fluent" />
-    <PackageReference Include="Avalonia.AvaloniaEdit" />
-    <PackageReference Include="AvaloniaEdit.TextMate" />
-    <PackageReference Include="TextMateSharp.Grammars" />
-    <PackageReference Include="CommunityToolkit.Mvvm" />
-    <PackageReference Include="Semi.Avalonia" />
-    <PackageReference Include="Material.Icons.Avalonia" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\FbStudio.Core\FbStudio.Core.csproj" />
-    <ProjectReference Include="..\FbStudio.Firebird\FbStudio.Firebird.csproj" />
-    <ProjectReference Include="..\FbStudio.Workspace\FbStudio.Workspace.csproj" />
-    <ProjectReference Include="..\FbStudio.Mcp\FbStudio.Mcp.csproj" />
+    <ProjectReference Include="..\DbStudio.Core\DbStudio.Core.csproj" />
+    <ProjectReference Include="..\DbStudio.Firebird\DbStudio.Firebird.csproj" />
+    <ProjectReference Include="..\DbStudio.Workspace\DbStudio.Workspace.csproj" />
+    <ProjectReference Include="..\DbStudio.Mcp\DbStudio.Mcp.csproj" />
+    <!-- La interfaz común y las pantallas de Firebird: el ejecutable las arma con el motor y el producto (Composition). -->
+    <ProjectReference Include="..\DbStudio.Ui\DbStudio.Ui.csproj" />
+    <ProjectReference Include="..\DbStudio.Firebird.Ui\DbStudio.Firebird.Ui.csproj" />
   </ItemGroup>
 </Project>

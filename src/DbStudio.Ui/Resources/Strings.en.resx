@@ -1,0 +1,3985 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la interfaz. Este archivo es el español (idioma neutral); la traducción va en el .en.resx. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AboutCopied" xml:space="preserve">
+    <value>Copied: paste it in the report</value>
+  </data>
+  <data name="AboutCopyInfo" xml:space="preserve">
+    <value>Copy version and system</value>
+  </data>
+  <data name="AboutDiscussions" xml:space="preserve">
+    <value>Questions and ideas</value>
+  </data>
+  <data name="AboutHelp" xml:space="preserve">
+    <value>Bugs and requests go to GitHub, in English or Spanish; questions and ideas, to Discussions.</value>
+  </data>
+  <data name="AboutHelpTitle" xml:space="preserve">
+    <value>Help and feedback</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Apache 2.0 with the Commons Clause: free to use (also at work), modify and share, but not to sell.</value>
+  </data>
+  <data name="AboutLicenseFull" xml:space="preserve">
+    <value>Read the full license</value>
+  </data>
+  <data name="AboutLicenseTitle" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="AboutReport" xml:space="preserve">
+    <value>Report a bug or request a feature</value>
+  </data>
+  <data name="AboutReportBug" xml:space="preserve">
+    <value>Report a bug</value>
+  </data>
+  <data name="AboutRepository" xml:space="preserve">
+    <value>Source code on GitHub</value>
+  </data>
+  <data name="AboutRequestFeature" xml:space="preserve">
+    <value>Request a feature</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>A free IDE and administration tool for Firebird databases.</value>
+  </data>
+  <data name="AboutThirdParty" xml:space="preserve">
+    <value>Third-party components</value>
+  </data>
+  <data name="AboutThirdPartyDetail" xml:space="preserve">
+    <value>See each license in detail</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>About {0}</value>
+  </data>
+  <data name="AboutTrademarks" xml:space="preserve">
+    <value>FbStudio is not affiliated with the Firebird Foundation. "Firebird" is a trademark of the Firebird Foundation, named for reference only.</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="AboutWhatsNew" xml:space="preserve">
+    <value>What's new in this version</value>
+  </data>
+  <data name="AgeHoursMinutes" xml:space="preserve">
+    <value>{0} h {1:00} min</value>
+  </data>
+  <data name="AgeMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="AgeUnderAMinute" xml:space="preserve">
+    <value>less than 1 min</value>
+  </data>
+  <data name="AreasAddTo" xml:space="preserve">
+    <value>Add to</value>
+  </data>
+  <data name="AreasAllKinds" xml:space="preserve">
+    <value>All types</value>
+  </data>
+  <data name="AreasAlsoIn" xml:space="preserve">
+    <value>also in {0}</value>
+  </data>
+  <data name="AreasByUse" xml:space="preserve">
+    <value>by what it uses</value>
+  </data>
+  <data name="AreasByUseCount" xml:space="preserve">
+    <value>{0:N0} by what they use</value>
+  </data>
+  <data name="AreasColor" xml:space="preserve">
+    <value>Color:</value>
+  </data>
+  <data name="AreasConflict" xml:space="preserve">
+    <value>The areas file changed since you opened it (did someone else save it?). Replacing it loses those changes; use “Reload” to see them first.</value>
+  </data>
+  <data name="AreasConflictReplace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="AreasConflictTitle" xml:space="preserve">
+    <value>Areas file changed</value>
+  </data>
+  <data name="AreasDelete" xml:space="preserve">
+    <value>Remove area</value>
+  </data>
+  <data name="AreasDescription" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="AreasDiagram" xml:space="preserve">
+    <value>Diagram</value>
+  </data>
+  <data name="AreasDiagramTip" xml:space="preserve">
+    <value>The diagram of the area tables, as the area is written now (even if not saved).</value>
+  </data>
+  <data name="AreasDiscardAndSwitch" xml:space="preserve">
+    <value>Discard and switch</value>
+  </data>
+  <data name="AreasDiscardChanges" xml:space="preserve">
+    <value>The areas have unsaved changes.</value>
+  </data>
+  <data name="AreasDuplicateName" xml:space="preserve">
+    <value>Two areas are called “{0}”: rename one of them.</value>
+  </data>
+  <data name="AreasEmptyName" xml:space="preserve">
+    <value>An area has no name: give it one before saving.</value>
+  </data>
+  <data name="AreasExclude" xml:space="preserve">
+    <value>Exceptions: left out even if a rule matches</value>
+  </data>
+  <data name="AreasFileMemory" xml:space="preserve">
+    <value>in memory (no file)</value>
+  </data>
+  <data name="AreasFileOwn" xml:space="preserve">
+    <value>This PC's file:</value>
+  </data>
+  <data name="AreasFileOwnShort" xml:space="preserve">
+    <value>this PC's file</value>
+  </data>
+  <data name="AreasFileShared" xml:space="preserve">
+    <value>Shared file:</value>
+  </data>
+  <data name="AreasFileTypes" xml:space="preserve">
+    <value>FbStudio areas</value>
+  </data>
+  <data name="AreasFilter" xml:space="preserve">
+    <value>Filter by name</value>
+  </data>
+  <data name="AreasHelp" xml:space="preserve">
+    <value>An object can be in several areas. Triggers and indexes go with their table.</value>
+  </data>
+  <data name="AreasIncludeDependents" xml:space="preserve">
+    <value>Add what uses only its tables (procedures, views and triggers)</value>
+  </data>
+  <data name="AreasIncludeDependentsTip" xml:space="preserve">
+    <value>A procedure, view or trigger comes in if every table it uses is in the area, according to the database dependencies (system tables do not count). Useful when procedures do not follow the table prefixes. Exceptions still win.</value>
+  </data>
+  <data name="AreasLoaded" xml:space="preserve">
+    <value>{0} areas · {1:N0} objects in the database.</value>
+  </data>
+  <data name="AreasLoadFailed" xml:space="preserve">
+    <value>Could not read the areas file: {0}</value>
+  </data>
+  <data name="AreasName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="AreasNew" xml:space="preserve">
+    <value>New area</value>
+  </data>
+  <data name="AreasNewName" xml:space="preserve">
+    <value>New area</value>
+  </data>
+  <data name="AreasNewNameN" xml:space="preserve">
+    <value>New area {0}</value>
+  </data>
+  <data name="AreasNoSuggestions" xml:space="preserve">
+    <value>No prefix is shared by {0} or more tables with no area.</value>
+  </data>
+  <data name="AreasObjectCount" xml:space="preserve">
+    <value>{0:N0} objects</value>
+  </data>
+  <data name="AreasObjectsFailed" xml:space="preserve">
+    <value>Could not read the database objects: {0}</value>
+  </data>
+  <data name="AreasOpenObject" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="AreasPickArea" xml:space="preserve">
+    <value>Pick an area from the list, or create one with “New area”.</value>
+  </data>
+  <data name="AreasPickDatabase" xml:space="preserve">
+    <value>Pick a database in the tree to see its areas.</value>
+  </data>
+  <data name="AreasReload" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="AreasRemoveFrom" xml:space="preserve">
+    <value>Remove from “{0}”</value>
+  </data>
+  <data name="AreasRules" xml:space="preserve">
+    <value>Rules: one per line (names or patterns with * and ?)</value>
+  </data>
+  <data name="AreasSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="AreasSaveAs" xml:space="preserve">
+    <value>Save as…</value>
+  </data>
+  <data name="AreasSaved" xml:space="preserve">
+    <value>{0} areas saved to {1}.</value>
+  </data>
+  <data name="AreasSaveFailed" xml:space="preserve">
+    <value>Could not save the areas file: {0}</value>
+  </data>
+  <data name="AreasStillExcluded" xml:space="preserve">
+    <value>{0} is still out of “{1}” because of a pattern exception: change the exceptions.</value>
+  </data>
+  <data name="AreasSubtitleByUse" xml:space="preserve">
+    <value>+ what uses its tables</value>
+  </data>
+  <data name="AreasSuggest" xml:space="preserve">
+    <value>Suggest by prefix</value>
+  </data>
+  <data name="AreasSuggested" xml:space="preserve">
+    <value>{0} areas added by prefix: review them and save.</value>
+  </data>
+  <data name="AreasSuggestedDescription" xml:space="preserve">
+    <value>Suggested: {0} tables starting with {1}</value>
+  </data>
+  <data name="AreasSuggestedFileName" xml:space="preserve">
+    <value>areas-{0}.json</value>
+  </data>
+  <data name="AreasSuggestTip" xml:space="preserve">
+    <value>One area for each prefix family (what comes before the first _; CLI_ and CLIENTES_ go together) with 3 or more tables with no area, adding what uses only its tables. They stay for review: nothing is saved until “Save”.</value>
+  </data>
+  <data name="AreasTitle" xml:space="preserve">
+    <value>Areas</value>
+  </data>
+  <data name="AreasUnassigned" xml:space="preserve">
+    <value>No area</value>
+  </data>
+  <data name="AreasUnassignedHelp" xml:space="preserve">
+    <value>Objects that are in no area. Pick one or more and right-click to add them to an area.</value>
+  </data>
+  <data name="AreasUnassignedNote" xml:space="preserve">
+    <value>Objects that are in no area</value>
+  </data>
+  <data name="AreasUseFile" xml:space="preserve">
+    <value>Use another file…</value>
+  </data>
+  <data name="AreasUseOwnFile" xml:space="preserve">
+    <value>Back to this PC's file</value>
+  </data>
+  <data name="AssistantsCallChars" xml:space="preserve">
+    <value>{0} chars</value>
+  </data>
+  <data name="AssistantsCallError" xml:space="preserve">
+    <value>error</value>
+  </data>
+  <data name="AssistantsCalls" xml:space="preserve">
+    <value>Recent calls</value>
+  </data>
+  <data name="AssistantsCallsNote" xml:space="preserve">
+    <value>What each call asked for and the errors are stored encrypted like the history, and are deleted after the same period (History tab).</value>
+  </data>
+  <data name="AssistantsCharacters" xml:space="preserve">
+    <value>characters</value>
+  </data>
+  <data name="AssistantsConfig" xml:space="preserve">
+    <value>Configuration for the assistant</value>
+  </data>
+  <data name="AssistantsConfigNote" xml:space="preserve">
+    <value>It goes in the assistant's MCP server configuration (for example, a project's .mcp.json file). It has no server, user or password: FbStudio uses its registrations and its keychain. If you move FbStudio to another folder, copy it again.</value>
+  </data>
+  <data name="AssistantsCopied" xml:space="preserve">
+    <value>Copied.</value>
+  </data>
+  <data name="AssistantsCopy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="AssistantsEnabled" xml:space="preserve">
+    <value>Enabled databases</value>
+  </data>
+  <data name="AssistantsIntro" xml:space="preserve">
+    <value>An AI assistant compatible with MCP can ask FbStudio about the structure of the databases that have "Available to AI assistants (MCP)" ticked in their registration: objects, DDL, dependencies, plans, monitoring and statistics. It never receives table data and cannot change anything.</value>
+  </data>
+  <data name="AssistantsLimit" xml:space="preserve">
+    <value>Maximum length of each answer</value>
+  </data>
+  <data name="AssistantsLimitNote" xml:space="preserve">
+    <value>Anything longer is cut, with a note on how to ask for less. It applies to new assistant sessions.</value>
+  </data>
+  <data name="AssistantsNoCalls" xml:space="preserve">
+    <value>No calls yet.</value>
+  </data>
+  <data name="AssistantsNoneEnabled" xml:space="preserve">
+    <value>None: enable them in each database registration.</value>
+  </data>
+  <data name="AssistantsShowClients" xml:space="preserve">
+    <value>In monitoring, show who holds each connection (user, computer and program)</value>
+  </data>
+  <data name="AssistantsShowClientsNote" xml:space="preserve">
+    <value>It helps to find who holds back the OAT. Off, the assistant only sees connection numbers. The SQL of running statements always comes with values replaced by "?". It applies to new assistant sessions.</value>
+  </data>
+  <data name="AutoCommittedSuffix" xml:space="preserve">
+    <value> · committed (autocommit)</value>
+  </data>
+  <data name="BackupAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="BackupAreasFailed" xml:space="preserve">
+    <value>The areas of {0} could not be saved.</value>
+  </data>
+  <data name="BackupAreasImported" xml:space="preserve">
+    <value>{0} got their areas.</value>
+  </data>
+  <data name="BackupAreasKept" xml:space="preserve">
+    <value>{0} already had areas: theirs were kept.</value>
+  </data>
+  <data name="BackupChooseLabel" xml:space="preserve">
+    <value>Registrations to export:</value>
+  </data>
+  <data name="BackupExistingList" xml:space="preserve">
+    <value>Already registered: {0}.</value>
+  </data>
+  <data name="BackupExistingSkip" xml:space="preserve">
+    <value>Leave the ones already registered as they are</value>
+  </data>
+  <data name="BackupExistingUpdate" xml:space="preserve">
+    <value>Update them with the data in the file</value>
+  </data>
+  <data name="BackupExportButton" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="BackupExported" xml:space="preserve">
+    <value>Registrations exported: {0}, to {1}.</value>
+  </data>
+  <data name="BackupExportedAreas" xml:space="preserve">
+    <value>With the areas of {0} databases.</value>
+  </data>
+  <data name="BackupExportedWithPasswords" xml:space="preserve">
+    <value>Registrations exported: {0} ({1} with a password, encrypted), to {2}.</value>
+  </data>
+  <data name="BackupExportNote" xml:space="preserve">
+    <value>Without your user name, the file is for sharing the registrations with your team: whoever imports it enters their own user name and password. It has servers and databases: keep it somewhere safe. With passwords, everything is encrypted with the passphrase, which is not stored anywhere: without it the file cannot be imported.</value>
+  </data>
+  <data name="BackupExportTitle" xml:space="preserve">
+    <value>Export registrations</value>
+  </data>
+  <data name="BackupFailed" xml:space="preserve">
+    <value>It could not be done: {0}</value>
+  </data>
+  <data name="BackupFileType" xml:space="preserve">
+    <value>FbStudio registrations</value>
+  </data>
+  <data name="BackupImportButton" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="BackupImported" xml:space="preserve">
+    <value>Registrations imported · new: {0} · updated: {1} · left as they were: {2}.</value>
+  </data>
+  <data name="BackupImportSummary" xml:space="preserve">
+    <value>{0} registrations in the file · new: {1} · already registered: {2}.</value>
+  </data>
+  <data name="BackupImportTitle" xml:space="preserve">
+    <value>Import registrations</value>
+  </data>
+  <data name="BackupIncludeAreas" xml:space="preserve">
+    <value>Include each database's areas (on import, databases that have none get them)</value>
+  </data>
+  <data name="BackupIncludePasswords" xml:space="preserve">
+    <value>Also include my password for each connection (the file is encrypted with a passphrase)</value>
+  </data>
+  <data name="BackupIncludeUser" xml:space="preserve">
+    <value>Include my user name for each connection (otherwise whoever imports enters their own)</value>
+  </data>
+  <data name="BackupInvalid" xml:space="preserve">
+    <value>Not imported because they lack a name, server or database: {0}.</value>
+  </data>
+  <data name="BackupKeptProtection" xml:space="preserve">
+    <value>{0} kept their protection (read-only, production or encryption): change it by hand in the registration.</value>
+  </data>
+  <data name="BackupMissingUser" xml:space="preserve">
+    <value>Without a user name: {0}. User and password for them (they can be left empty and filled in later in each registration):</value>
+  </data>
+  <data name="BackupNoKeyring" xml:space="preserve">
+    <value>This computer has no keyring: imported passwords are remembered only until FbStudio is closed.</value>
+  </data>
+  <data name="BackupNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="BackupNoneChosen" xml:space="preserve">
+    <value>Choose at least one registration.</value>
+  </data>
+  <data name="BackupNothing" xml:space="preserve">
+    <value>There are no registrations to export.</value>
+  </data>
+  <data name="BackupPassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="BackupPasswordsForgotten" xml:space="preserve">
+    <value>{0} changed server, database or user: their password has to be typed again.</value>
+  </data>
+  <data name="BackupPhrase" xml:space="preserve">
+    <value>Passphrase to encrypt the file (not your Firebird password; at least {0} characters, several words are best):</value>
+  </data>
+  <data name="BackupPhraseMismatch" xml:space="preserve">
+    <value>The two passphrases do not match.</value>
+  </data>
+  <data name="BackupPhrasePrompt" xml:space="preserve">
+    <value>Registrations in the file: {0}, with their passwords, all encrypted. Type the passphrase it was exported with:</value>
+  </data>
+  <data name="BackupPhraseRepeat" xml:space="preserve">
+    <value>Repeat it:</value>
+  </data>
+  <data name="BackupUser" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="BackupWithPasswords" xml:space="preserve">
+    <value>With a password: {0} (kept in this computer's keyring).</value>
+  </data>
+  <data name="BannerAlsoConnected" xml:space="preserve">
+    <value>Also connected:</value>
+  </data>
+  <data name="BannerEncrypted" xml:space="preserve">
+    <value> · encrypted connection</value>
+  </data>
+  <data name="BannerNoDatabaseBeforeHint" xml:space="preserve">
+    <value> (was: {0}): pick one from this list or double-click one in the tree</value>
+  </data>
+  <data name="BannerNoDatabaseHint" xml:space="preserve">
+    <value>: pick one from this list or double-click one in the tree</value>
+  </data>
+  <data name="BannerNoDatabases" xml:space="preserve">
+    <value>No registered databases: click “Register” to add the first one</value>
+  </data>
+  <data name="BannerNoTabs" xml:space="preserve">
+    <value>Double-click a database in the tree to connect</value>
+  </data>
+  <data name="BannerNotEncrypted" xml:space="preserve">
+    <value> · ⚠ not encrypted</value>
+  </data>
+  <data name="BannerNotEncryptedTip" xml:space="preserve">
+    <value>The connection to the server is not encrypted: queries and data travel readable over the network. To require encryption, choose «Required» in «Connection encryption» in the registration (the server has to accept it).</value>
+  </data>
+  <data name="BannerOtherTip" xml:space="preserve">
+    <value>{0} · {1}. Click to go to its tab (or open a query on it).</value>
+  </data>
+  <data name="BannerProduction" xml:space="preserve">
+    <value>PRODUCTION</value>
+  </data>
+  <data name="BannerReadOnly" xml:space="preserve">
+    <value> · read-only</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Blocked: {0}</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CancelledAfter" xml:space="preserve">
+    <value>Cancelled: {0:N0} rows in {1:N1} s (cancelling took {2:N0} ms)</value>
+  </data>
+  <data name="Cancelling" xml:space="preserve">
+    <value>Cancelling…</value>
+  </data>
+  <data name="ChartBars" xml:space="preserve">
+    <value>Bars</value>
+  </data>
+  <data name="ChartLabels" xml:space="preserve">
+    <value>Labels (X):</value>
+  </data>
+  <data name="ChartLine" xml:space="preserve">
+    <value>Line</value>
+  </data>
+  <data name="ChartPoints" xml:space="preserve">
+    <value>{0:N0} points</value>
+  </data>
+  <data name="ChartRowCount" xml:space="preserve">
+    <value>(row count)</value>
+  </data>
+  <data name="ChartSave" xml:space="preserve">
+    <value>Save PNG…</value>
+  </data>
+  <data name="ChartTitle" xml:space="preserve">
+    <value>Chart</value>
+  </data>
+  <data name="ChartTitleCount" xml:space="preserve">
+    <value>Row count by {0}</value>
+  </data>
+  <data name="ChartTitleSum" xml:space="preserve">
+    <value>{0} by {1}</value>
+  </data>
+  <data name="ChartTruncated" xml:space="preserve">
+    <value>only the first {0:N0} distinct values</value>
+  </data>
+  <data name="ChartValues" xml:space="preserve">
+    <value>Value (Y, sum):</value>
+  </data>
+  <data name="ChooseDatabaseCancelled" xml:space="preserve">
+    <value>The query's database was not changed.</value>
+  </data>
+  <data name="ChooseDatabaseTitle" xml:space="preserve">
+    <value>Change the query's database</value>
+  </data>
+  <data name="ChooseProductionConfirm" xml:space="preserve">
+    <value>«{0}» will run on PRODUCTION: {1}. Check the text before running it.</value>
+  </data>
+  <data name="ChooseProductionYes" xml:space="preserve">
+    <value>Use production</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="CloseAll" xml:space="preserve">
+    <value>Close all</value>
+  </data>
+  <data name="CloseAndUndo" xml:space="preserve">
+    <value>Close and undo</value>
+  </data>
+  <data name="CloseDiscardChanges" xml:space="preserve">
+    <value>“{0}” has uncompiled changes. If you close the tab, they are lost.</value>
+  </data>
+  <data name="CloseDiscardUnsaved" xml:space="preserve">
+    <value>"{0}" has unsaved changes. If you close the tab, they are lost.</value>
+  </data>
+  <data name="CloseManyPending" xml:space="preserve">
+    <value>You are about to close {0} tabs. They have unconfirmed work: {1}. If you close them, the transactions are undone (rollback) and uncompiled changes are lost.</value>
+  </data>
+  <data name="CloseManyRunning" xml:space="preserve">
+    <value>{0} tab(s) still executing were not closed: cancel them (Esc) first.</value>
+  </data>
+  <data name="CloseOpenTransaction" xml:space="preserve">
+    <value>The tab “{0}” has an open write transaction. If you close it, the changes are undone (rollback).</value>
+  </data>
+  <data name="CloseOthers" xml:space="preserve">
+    <value>Close all but this one</value>
+  </data>
+  <data name="CloseToTheRight" xml:space="preserve">
+    <value>Close the ones to the right</value>
+  </data>
+  <data name="CloseWhileRunning" xml:space="preserve">
+    <value>An execution is in progress: cancel it (Esc) before closing the tab.</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="ColorBrightRed" xml:space="preserve">
+    <value>Bright red</value>
+  </data>
+  <data name="ColorBrown" xml:space="preserve">
+    <value>Brown</value>
+  </data>
+  <data name="ColorCrimson" xml:space="preserve">
+    <value>Crimson</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Cyan</value>
+  </data>
+  <data name="ColorDarkGreen" xml:space="preserve">
+    <value>Dark green</value>
+  </data>
+  <data name="ColorDarkRed" xml:space="preserve">
+    <value>Dark red</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="ColorIndigo" xml:space="preserve">
+    <value>Indigo</value>
+  </data>
+  <data name="ColorOlive" xml:space="preserve">
+    <value>Olive</value>
+  </data>
+  <data name="ColorOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="ColorPurple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="ColorSlate" xml:space="preserve">
+    <value>Slate</value>
+  </data>
+  <data name="ColorTeal" xml:space="preserve">
+    <value>Teal</value>
+  </data>
+  <data name="ColorWine" xml:space="preserve">
+    <value>Wine</value>
+  </data>
+  <data name="ColumnUsageNone" xml:space="preserve">
+    <value>Nothing uses it: no views, procedures, triggers, indexes or FKs (logical ones neither). Note: dynamic SQL (EXECUTE STATEMENT) and applications are not listed.</value>
+  </data>
+  <data name="ColumnUsageSummary" xml:space="preserve">
+    <value>{0} objects. Double click opens each one. Dynamic SQL (EXECUTE STATEMENT) and applications are not listed.</value>
+  </data>
+  <data name="ColumnUsageTitle" xml:space="preserve">
+    <value>Where is {0}.{1} used?</value>
+  </data>
+  <data name="ColumnUsageUsedBy" xml:space="preserve">
+    <value>Used by</value>
+  </data>
+  <data name="ColumnUsageUses" xml:space="preserve">
+    <value>Points to</value>
+  </data>
+  <data name="CommitDone" xml:space="preserve">
+    <value>Commit done.</value>
+  </data>
+  <data name="CompareAdded" xml:space="preserve">
+    <value>new</value>
+  </data>
+  <data name="CompareAgain" xml:space="preserve">
+    <value>Compare again</value>
+  </data>
+  <data name="CompareAreaTip" xml:space="preserve">
+    <value>With an area: the source's area rules are applied to both databases and only what falls in it is compared (without foreign keys to tables outside).</value>
+  </data>
+  <data name="CompareBuildScript" xml:space="preserve">
+    <value>Sync script</value>
+  </data>
+  <data name="CompareBuildScriptTip" xml:space="preserve">
+    <value>Builds, from what is ticked, the script that makes the target equal to the source.</value>
+  </data>
+  <data name="CompareCancelled" xml:space="preserve">
+    <value>Comparison cancelled.</value>
+  </data>
+  <data name="CompareChanged" xml:space="preserve">
+    <value>different</value>
+  </data>
+  <data name="CompareCheckAll" xml:space="preserve">
+    <value>Tick all</value>
+  </data>
+  <data name="CompareCheckNone" xml:space="preserve">
+    <value>Untick all</value>
+  </data>
+  <data name="CompareDialogNote" xml:space="preserve">
+    <value>Reads both databases at once in read-only transactions: it changes nothing. The sync script is built afterwards, from what you tick, and run by hand.</value>
+  </data>
+  <data name="CompareDialogTitle" xml:space="preserve">
+    <value>Compare databases</value>
+  </data>
+  <data name="CompareDifferenceTab" xml:space="preserve">
+    <value>Difference</value>
+  </data>
+  <data name="CompareDirection" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
+  <data name="CompareDone" xml:space="preserve">
+    <value>{0} → {1} compared in {2:0.0} s</value>
+  </data>
+  <data name="CompareDropExtra" xml:space="preserve">
+    <value>Drop in the target what is not in the source (objects, columns, indexes)</value>
+  </data>
+  <data name="CompareExtra" xml:space="preserve">
+    <value>extra</value>
+  </data>
+  <data name="CompareFailed" xml:space="preserve">
+    <value>Could not compare: {0}</value>
+  </data>
+  <data name="CompareIntro" xml:space="preserve">
+    <value>Comparing {0} (source) with {1} (target)…</value>
+  </data>
+  <data name="CompareKindDomain" xml:space="preserve">
+    <value>Domain</value>
+  </data>
+  <data name="CompareKindException" xml:space="preserve">
+    <value>Exception</value>
+  </data>
+  <data name="CompareKindFunction" xml:space="preserve">
+    <value>Function</value>
+  </data>
+  <data name="CompareKindGenerator" xml:space="preserve">
+    <value>Generator</value>
+  </data>
+  <data name="CompareKindIndex" xml:space="preserve">
+    <value>Index</value>
+  </data>
+  <data name="CompareKindPackage" xml:space="preserve">
+    <value>Package</value>
+  </data>
+  <data name="CompareKindPrivilege" xml:space="preserve">
+    <value>Privilege</value>
+  </data>
+  <data name="CompareKindProcedure" xml:space="preserve">
+    <value>Procedure</value>
+  </data>
+  <data name="CompareKindRole" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="CompareKindTable" xml:space="preserve">
+    <value>Table</value>
+  </data>
+  <data name="CompareKindTrigger" xml:space="preserve">
+    <value>Trigger</value>
+  </data>
+  <data name="CompareKindView" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="CompareNeedsTwo" xml:space="preserve">
+    <value>Comparing needs two registered databases.</value>
+  </data>
+  <data name="CompareNoDifferences" xml:space="preserve">
+    <value>No differences: the target equals the source.</value>
+  </data>
+  <data name="CompareNothingChecked" xml:space="preserve">
+    <value>Nothing is ticked for the script.</value>
+  </data>
+  <data name="CompareNotThere" xml:space="preserve">
+    <value>(not there)</value>
+  </data>
+  <data name="CompareOpenInTarget" xml:space="preserve">
+    <value>Open in a target tab</value>
+  </data>
+  <data name="CompareOpenInTargetTip" xml:space="preserve">
+    <value>Takes the script to a query tab of the target to review and run it (F9). On production it asks for confirmation.</value>
+  </data>
+  <data name="ComparePositions" xml:space="preserve">
+    <value>Keep columns in the same order as in the source</value>
+  </data>
+  <data name="ComparePrivileges" xml:space="preserve">
+    <value>Also compare privileges (GRANT)</value>
+  </data>
+  <data name="CompareReading" xml:space="preserve">
+    <value>Reading {0} {1} · {2} {3}</value>
+  </data>
+  <data name="CompareRun" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="CompareSameDatabase" xml:space="preserve">
+    <value>Pick two different databases.</value>
+  </data>
+  <data name="CompareSaveTitle" xml:space="preserve">
+    <value>Save the sync script</value>
+  </data>
+  <data name="CompareScriptHint" xml:space="preserve">
+    <value>Tick what you want to take to the target and press «Sync script».</value>
+  </data>
+  <data name="CompareScriptOpened" xml:space="preserve">
+    <value>Script to sync {0}: review it and run it with F9 (each stage ends with COMMIT).</value>
+  </data>
+  <data name="CompareScriptReady" xml:space="preserve">
+    <value>Sync script ready: {0} differences. Review it and open it in a tab of {1} to run it.</value>
+  </data>
+  <data name="CompareScriptTab" xml:space="preserve">
+    <value>Sync script</value>
+  </data>
+  <data name="CompareScriptTabTitle" xml:space="preserve">
+    <value>Sync {0}</value>
+  </data>
+  <data name="CompareSourceDdl" xml:space="preserve">
+    <value>In the source</value>
+  </data>
+  <data name="CompareSourceLabel" xml:space="preserve">
+    <value>Source (the model, e.g. development):</value>
+  </data>
+  <data name="CompareSummary" xml:space="preserve">
+    <value>{0} differences: {1} new, {2} different, {3} extra</value>
+  </data>
+  <data name="CompareTabTitle" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="CompareTargetDdl" xml:space="preserve">
+    <value>In the target</value>
+  </data>
+  <data name="CompareTargetLabel" xml:space="preserve">
+    <value>Target (the one to make equal, e.g. production):</value>
+  </data>
+  <data name="Compiled" xml:space="preserve">
+    <value>{0} {1} compiled and committed in {2:N0} ms.</value>
+  </data>
+  <data name="CompileFailed" xml:space="preserve">
+    <value>Did not compile: {0}</value>
+  </data>
+  <data name="CompileFailedAt" xml:space="preserve">
+    <value>Did not compile (line {0}, column {1}): {2}</value>
+  </data>
+  <data name="CompileHint" xml:space="preserve">
+    <value>Compile: CREATE OR ALTER and commit (F9 without a selection)</value>
+  </data>
+  <data name="CompileNoSchema" xml:space="preserve">
+    <value>The DDL doesn't name the schema: write {0}. Without a schema, the server creates it wherever the search path says and it may end up as another object.</value>
+  </data>
+  <data name="CompileNotCreateOrAlter" xml:space="preserve">
+    <value>To compile, the text must be a CREATE OR ALTER (or ALTER / RECREATE) of the object.</value>
+  </data>
+  <data name="CompileOneStatement" xml:space="preserve">
+    <value>To compile, the tab must contain a single CREATE OR ALTER statement (there are {0}).</value>
+  </data>
+  <data name="CompileOpenTransaction" xml:space="preserve">
+    <value>This tab has an open transaction: Commit or Rollback before compiling.</value>
+  </data>
+  <data name="CompileOtherObject" xml:space="preserve">
+    <value>The DDL is for {0} but the tab is for {1}: use a query tab to create another object.</value>
+  </data>
+  <data name="CompileReadOnly" xml:space="preserve">
+    <value>Read-only profile: compiling is not allowed</value>
+  </data>
+  <data name="CompletionException" xml:space="preserve">
+    <value>exception</value>
+  </data>
+  <data name="CompletionFunction" xml:space="preserve">
+    <value>function</value>
+  </data>
+  <data name="CompletionGenerator" xml:space="preserve">
+    <value>generator</value>
+  </data>
+  <data name="CompletionInPackage" xml:space="preserve">
+    <value>in {0}</value>
+  </data>
+  <data name="CompletionJoin" xml:space="preserve">
+    <value>JOIN by {0}</value>
+  </data>
+  <data name="CompletionPackage" xml:space="preserve">
+    <value>package</value>
+  </data>
+  <data name="CompletionProcedure" xml:space="preserve">
+    <value>procedure</value>
+  </data>
+  <data name="CompletionTable" xml:space="preserve">
+    <value>table, {0}</value>
+  </data>
+  <data name="CompletionWith" xml:space="preserve">
+    <value>WITH query</value>
+  </data>
+  <data name="ConfirmRunTitle" xml:space="preserve">
+    <value>Confirm execution</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>Connecting…</value>
+  </data>
+  <data name="CopyLog" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="CopyLogTip" xml:space="preserve">
+    <value>Copies the selection; with nothing selected, the whole log, with the date and the database.</value>
+  </data>
+  <data name="CopyName" xml:space="preserve">
+    <value>{0} (copy)</value>
+  </data>
+  <data name="CopyNameN" xml:space="preserve">
+    <value>{0} (copy {1})</value>
+  </data>
+  <data name="DataApplied" xml:space="preserve">
+    <value>Saved and committed: {0} row(s) changed, {1} deleted and {3} new in {2:N0} ms.</value>
+  </data>
+  <data name="DataApply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="DataApplyConflict" xml:space="preserve">
+    <value>Nothing was saved: row {0} was changed or deleted by someone else since it was read. Reload and make the change again.</value>
+  </data>
+  <data name="DataApplyCount" xml:space="preserve">
+    <value>Apply ({0})</value>
+  </data>
+  <data name="DataApplyDeletes" xml:space="preserve">
+    <value>You are about to delete {0} row(s) from {1}.</value>
+  </data>
+  <data name="DataApplyFailed" xml:space="preserve">
+    <value>Nothing was saved (everything was undone). Row {0} failed: {1}</value>
+  </data>
+  <data name="DataApplying" xml:space="preserve">
+    <value>Applying…</value>
+  </data>
+  <data name="DataApplyNotUnique" xml:space="preserve">
+    <value>Nothing was saved: the key of row {0} is not unique ({1} rows).</value>
+  </data>
+  <data name="DataApplyProduction" xml:space="preserve">
+    <value>You are about to apply {0} change(s) to table {1} on PRODUCTION ({2}).</value>
+  </data>
+  <data name="DataApplyTip" xml:space="preserve">
+    <value>Saves all changes in a short transaction and commits it (or saves none)</value>
+  </data>
+  <data name="DataCloseDiscard" xml:space="preserve">
+    <value>“{0}” has {1} unapplied data change(s). If you close the tab, they are lost.</value>
+  </data>
+  <data name="DataColumnReadOnly" xml:space="preserve">
+    <value>This column cannot be edited (computed or binary blob).</value>
+  </data>
+  <data name="DataCompareDeleteExtra" xml:space="preserve">
+    <value>Delete extra rows</value>
+  </data>
+  <data name="DataCompareDeleteExtraTip" xml:space="preserve">
+    <value>Include in the script the DELETE of the rows that are only in the target.</value>
+  </data>
+  <data name="DataCompareDifferent" xml:space="preserve">
+    <value>Different</value>
+  </data>
+  <data name="DataCompareDirection" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="DataCompareDone" xml:space="preserve">
+    <value>{0} compared in {1:0.0} s</value>
+  </data>
+  <data name="DataCompareEqual" xml:space="preserve">
+    <value>They are equal: {0:N0} rows.</value>
+  </data>
+  <data name="DataCompareExtra" xml:space="preserve">
+    <value>Extra in target</value>
+  </data>
+  <data name="DataCompareHint" xml:space="preserve">
+    <value>Rows missing in the target, different rows and extra rows show up here; on the right, the script to make the target equal.</value>
+  </data>
+  <data name="DataCompareIntro" xml:space="preserve">
+    <value>Pick the other database and press «Compare»: both are read (read only) and {0} is compared by primary key. {1} is the source (the model).</value>
+  </data>
+  <data name="DataCompareKeyMissing" xml:space="preserve">
+    <value>In {1}, table {0} does not have all the primary key columns.</value>
+  </data>
+  <data name="DataCompareMissing" xml:space="preserve">
+    <value>Missing in target</value>
+  </data>
+  <data name="DataCompareNoKey" xml:space="preserve">
+    <value>Table {0} has no primary key: without it there is no way to match rows.</value>
+  </data>
+  <data name="DataCompareNoTable" xml:space="preserve">
+    <value>Table {0} is not in {1}.</value>
+  </data>
+  <data name="DataCompareOnlySourceColumns" xml:space="preserve">
+    <value>columns only in the source (not compared): {0}</value>
+  </data>
+  <data name="DataCompareOnlyTargetColumns" xml:space="preserve">
+    <value>columns only in the target (left untouched): {0}</value>
+  </data>
+  <data name="DataCompareOpenInTargetTip" xml:space="preserve">
+    <value>Opens the script in a query of the target, without running it: review it, run it with F9 and commit by hand.</value>
+  </data>
+  <data name="DataCompareReading" xml:space="preserve">
+    <value>Reading {0} in {1} and in {2}…</value>
+  </data>
+  <data name="DataCompareRun" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="DataCompareScriptHeader" xml:space="preserve">
+    <value>-- Data of {0}: {1} (source) → {2} (target), {3:yyyy-MM-dd HH:mm}. No COMMIT: review it, run it and commit by hand.</value>
+  </data>
+  <data name="DataCompareScriptOpened" xml:space="preserve">
+    <value>The script to equalize the data is ready to review: it runs in {0} with F9 and is committed by hand.</value>
+  </data>
+  <data name="DataCompareScriptTabTitle" xml:space="preserve">
+    <value>Equalize {0} in {1}</value>
+  </data>
+  <data name="DataCompareSummary" xml:space="preserve">
+    <value>{0:N0} missing in target, {1:N0} different, {2:N0} extra and {3:N0} equal</value>
+  </data>
+  <data name="DataCompareTabTitle" xml:space="preserve">
+    <value>Data of {0}</value>
+  </data>
+  <data name="DataCompareTarget" xml:space="preserve">
+    <value>Target (the one made equal):</value>
+  </data>
+  <data name="DataCompareTooMany" xml:space="preserve">
+    <value>{0} has more than {1:N0} rows: comparing data is meant for small tables (settings, types, lookups).</value>
+  </data>
+  <data name="DataComputedRefresh" xml:space="preserve">
+    <value> Computed columns show updated values after reloading.</value>
+  </data>
+  <data name="DataCount" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="DataCounted" xml:space="preserve">
+    <value>The table has {0:N0} rows with the current filter.</value>
+  </data>
+  <data name="DataCounting" xml:space="preserve">
+    <value>Counting…</value>
+  </data>
+  <data name="DataCountOnFilter" xml:space="preserve">
+    <value>Count when filtering</value>
+  </data>
+  <data name="DataCountOnFilterTip" xml:space="preserve">
+    <value>With a filter or a WHERE, counts how many rows match after each read (SELECT COUNT on the server; it can take a while on big tables). Remembered for every table.</value>
+  </data>
+  <data name="DataCountTip" xml:space="preserve">
+    <value>SELECT COUNT(*) with the current filter (it may take a while on large tables)</value>
+  </data>
+  <data name="DataDiscard" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="DataDiscarded" xml:space="preserve">
+    <value>Changes discarded.</value>
+  </data>
+  <data name="DataEditHint" xml:space="preserve">
+    <value> · double-click, F2 or typing edits; Del marks for deletion; Insert adds a row; nothing is saved until “Apply”</value>
+  </data>
+  <data name="DataFooterLoaded" xml:space="preserve">
+    <value>{0:N0} rows loaded</value>
+  </data>
+  <data name="DataFooterMore" xml:space="preserve">
+    <value> · scroll down to fetch more</value>
+  </data>
+  <data name="DataFooterOf" xml:space="preserve">
+    <value>{0:N0} of {1:N0} rows loaded</value>
+  </data>
+  <data name="DataLoaded" xml:space="preserve">
+    <value>{0:N0} rows in {1:N1} s (500 at a time, with sorting and filters resolved on the server)</value>
+  </data>
+  <data name="DataLoadedMore" xml:space="preserve">
+    <value>{0:N0} rows loaded</value>
+  </data>
+  <data name="DataMovedToTab" xml:space="preserve">
+    <value>{0} change(s) moved to a query tab: run them there (F9) and confirm with Commit; then “Reload”.</value>
+  </data>
+  <data name="DataNewRow" xml:space="preserve">
+    <value>New row</value>
+  </data>
+  <data name="DataNewRowHint" xml:space="preserve">
+    <value>New row: fill what you need (empty cells are left to the server) and «Apply».</value>
+  </data>
+  <data name="DataNewRowTip" xml:space="preserve">
+    <value>Adds a row at the top (Insert). What you leave empty is not sent: the default, the trigger or the identity applies.</value>
+  </data>
+  <data name="DataNoKey" xml:space="preserve">
+    <value>The table has no primary key: it can be viewed but not edited.</value>
+  </data>
+  <data name="DataPending" xml:space="preserve">
+    <value>{0} row(s) changed · {1} to delete · {2} new</value>
+  </data>
+  <data name="DataPendingBar" xml:space="preserve">
+    <value>There are unapplied changes: nothing is saved (or locked) until "Apply", top right. "Generate script…" shows the commands to copy them or take them to a query; "Discard" drops them. The Commit in the top toolbar is for queries.</value>
+  </data>
+  <data name="DataPendingHint" xml:space="preserve">
+    <value>Pending changes: they are not saved (and lock nothing) until “Apply”.</value>
+  </data>
+  <data name="DataPreviewCopied" xml:space="preserve">
+    <value>Copied ✓</value>
+  </data>
+  <data name="DataPreviewCopy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="DataPreviewNote" xml:space="preserve">
+    <value>This is what will run, in a short transaction: if a statement does not find its row (someone changed or deleted it), everything is undone and nothing is saved. You can change this in Options → Queries so that “Apply” runs directly.</value>
+  </data>
+  <data name="DataPreviewOpenTab" xml:space="preserve">
+    <value>Open in a query tab</value>
+  </data>
+  <data name="DataPreviewRun" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="DataPreviewTitle" xml:space="preserve">
+    <value>Commands to apply to {0}</value>
+  </data>
+  <data name="DataPreviewWithCommit" xml:space="preserve">
+    <value>End with COMMIT (when copying or taking it to a query; "Run" always commits)</value>
+  </data>
+  <data name="DataProfileReadOnly" xml:space="preserve">
+    <value>Read-only profile: data cannot be edited.</value>
+  </data>
+  <data name="DataReadFailed" xml:space="preserve">
+    <value>Could not read the data: {0}</value>
+  </data>
+  <data name="DataRowChanged" xml:space="preserve">
+    <value>The row changed or no longer exists.</value>
+  </data>
+  <data name="DataScript" xml:space="preserve">
+    <value>Generate script…</value>
+  </data>
+  <data name="DataScriptTabTitle" xml:space="preserve">
+    <value>Changes to {0}</value>
+  </data>
+  <data name="DataScriptTip" xml:space="preserve">
+    <value>The commands for the pending changes, to copy them, take them to a query (with or without COMMIT at the end) or run them.</value>
+  </data>
+  <data name="DataTab" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="DataViewEditsTable" xml:space="preserve">
+    <value> · view over {0}: changes go to {0} through the view</value>
+  </data>
+  <data name="DataViewNoKey" xml:space="preserve">
+    <value>This view is read-only: it does not come from a single table or does not show its whole primary key.</value>
+  </data>
+  <data name="DataViewReadOnly" xml:space="preserve">
+    <value>This view is read-only: it does not come from a single table or does not show its primary key.</value>
+  </data>
+  <data name="DataWherePlaceholder" xml:space="preserve">
+    <value>Additional WHERE (SQL), e.g.: {0} · Enter applies</value>
+  </data>
+  <data name="DataWhereExample" xml:space="preserve">
+    <value>CREATED &gt;= '2026-10-01' AND STATUS = 1</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="DdlReadFailed" xml:space="preserve">
+    <value>Could not read the DDL of {0}: {1}</value>
+  </data>
+  <data name="DdlReloaded" xml:space="preserve">
+    <value>DDL of {0} reloaded from the database.</value>
+  </data>
+  <data name="DdlReloadFailed" xml:space="preserve">
+    <value>Could not reload the DDL: {0}</value>
+  </data>
+  <data name="DependenciesFailed" xml:space="preserve">
+    <value>Could not read the dependencies: {0}</value>
+  </data>
+  <data name="DependenciesFilterPlaceholder" xml:space="preserve">
+    <value>Filter by name or column</value>
+  </data>
+  <data name="DependenciesHint" xml:space="preserve">
+    <value>Double-click: open the object. Note: dynamic SQL (EXECUTE STATEMENT, applications) is not listed in RDB$DEPENDENCIES.</value>
+  </data>
+  <data name="DependenciesNone" xml:space="preserve">
+    <value>No object uses it (according to RDB$DEPENDENCIES; dynamic SQL from applications is not listed). Double-click: open.</value>
+  </data>
+  <data name="DependenciesReading" xml:space="preserve">
+    <value>Reading dependencies…</value>
+  </data>
+  <data name="DependenciesTab" xml:space="preserve">
+    <value>Dependencies</value>
+  </data>
+  <data name="DependenciesUsedBy" xml:space="preserve">
+    <value>Used by</value>
+  </data>
+  <data name="DependenciesUses" xml:space="preserve">
+    <value>Uses</value>
+  </data>
+  <data name="DiagramAddTable" xml:space="preserve">
+    <value>Add table…</value>
+  </data>
+  <data name="DiagramAddTablePrompt" xml:space="preserve">
+    <value>Table or view name:</value>
+  </data>
+  <data name="DiagramAddTableTitle" xml:space="preserve">
+    <value>Add table</value>
+  </data>
+  <data name="DiagramAndMore" xml:space="preserve">
+    <value> and {0} more</value>
+  </data>
+  <data name="DiagramColumnCount" xml:space="preserve">
+    <value>{0} columns</value>
+  </data>
+  <data name="DiagramColumnOne" xml:space="preserve">
+    <value>1 column</value>
+  </data>
+  <data name="DiagramColumns" xml:space="preserve">
+    <value>Columns:</value>
+  </data>
+  <data name="DiagramColumnsAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="DiagramColumnsKeys" xml:space="preserve">
+    <value>Keys only</value>
+  </data>
+  <data name="DiagramColumnsNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="DiagramCopyMermaid" xml:space="preserve">
+    <value>Copy as Mermaid</value>
+  </data>
+  <data name="DiagramCopyMermaidTip" xml:space="preserve">
+    <value>The diagram as Mermaid text (erDiagram): pasted into a README, an issue or a GitHub or GitLab wiki, it draws itself</value>
+  </data>
+  <data name="DiagramExpand" xml:space="preserve">
+    <value>Add its neighbors</value>
+  </data>
+  <data name="DiagramExport" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="DiagramExported" xml:space="preserve">
+    <value>{0} saved.</value>
+  </data>
+  <data name="DiagramExportFailed" xml:space="preserve">
+    <value>Could not save the diagram: {0}</value>
+  </data>
+  <data name="DiagramExportTip" xml:space="preserve">
+    <value>PNG or SVG for documents; .drawio to keep editing it in draw.io (tables and lines can be moved).</value>
+  </data>
+  <data name="DiagramFileDrawio" xml:space="preserve">
+    <value>draw.io diagram (editable)</value>
+  </data>
+  <data name="DiagramFileInvalid" xml:space="preserve">
+    <value>{0} is not a diagram saved by FbStudio (or it is damaged).</value>
+  </data>
+  <data name="DiagramFileMermaid" xml:space="preserve">
+    <value>Mermaid (text for GitHub and wikis)</value>
+  </data>
+  <data name="DiagramFileName" xml:space="preserve">
+    <value>diagram-{0}</value>
+  </data>
+  <data name="DiagramFilePng" xml:space="preserve">
+    <value>PNG image</value>
+  </data>
+  <data name="DiagramFileSaved" xml:space="preserve">
+    <value>FbStudio diagram</value>
+  </data>
+  <data name="DiagramFileSvg" xml:space="preserve">
+    <value>SVG drawing</value>
+  </data>
+  <data name="DiagramFit" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="DiagramHelp" xml:space="preserve">
+    <value>Drag a table to move it and the background to pan; the wheel zooms; double-click opens the table. The arrow points to the referenced table; dashed, a logical FK.</value>
+  </data>
+  <data name="DiagramHiddenHubs" xml:space="preserve">
+    <value>Hidden as heavily referenced</value>
+  </data>
+  <data name="DiagramHiddenHubsNote" xml:space="preserve">
+    <value>They relate to the diagram, but also to almost everything else.</value>
+  </data>
+  <data name="DiagramHiddenOne" xml:space="preserve">
+    <value>1 hidden</value>
+  </data>
+  <data name="DiagramHideHubs" xml:space="preserve">
+    <value>Hide heavily referenced tables</value>
+  </data>
+  <data name="DiagramHideHubsTip" xml:space="preserve">
+    <value>Tables related to more than 30 tables (users, patients…) connect everything with everything: they are hidden and listed on the right, so you can show them if needed.</value>
+  </data>
+  <data name="DiagramHops1" xml:space="preserve">
+    <value>1 step (neighbors)</value>
+  </data>
+  <data name="DiagramHops2" xml:space="preserve">
+    <value>2 steps</value>
+  </data>
+  <data name="DiagramHubDetail" xml:space="preserve">
+    <value>{0} links to the diagram · {1} neighbors in all</value>
+  </data>
+  <data name="DiagramIsHub" xml:space="preserve">
+    <value>heavily referenced</value>
+  </data>
+  <data name="DiagramLayout" xml:space="preserve">
+    <value>Layout:</value>
+  </data>
+  <data name="DiagramLayoutAuto" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="DiagramLayoutDistances" xml:space="preserve">
+    <value>By distance</value>
+  </data>
+  <data name="DiagramLayoutForces" xml:space="preserve">
+    <value>Force-directed</value>
+  </data>
+  <data name="DiagramLayoutLayered" xml:space="preserve">
+    <value>Layered</value>
+  </data>
+  <data name="DiagramLinkOne" xml:space="preserve">
+    <value>1 link</value>
+  </data>
+  <data name="DiagramLinks" xml:space="preserve">
+    <value>{0} links</value>
+  </data>
+  <data name="DiagramLoadFailed" xml:space="preserve">
+    <value>Could not read the tables and relationships: {0}</value>
+  </data>
+  <data name="DiagramLogicalOne" xml:space="preserve">
+    <value>1 logical</value>
+  </data>
+  <data name="DiagramMermaidCopied" xml:space="preserve">
+    <value>Copied as Mermaid: paste it between ```mermaid and ``` in a README or an issue.</value>
+  </data>
+  <data name="DiagramMoreColumnOne" xml:space="preserve">
+    <value>+ 1 column</value>
+  </data>
+  <data name="DiagramMoreColumns" xml:space="preserve">
+    <value>+ {0} columns</value>
+  </data>
+  <data name="DiagramNeighbors" xml:space="preserve">
+    <value>Neighbors:</value>
+  </data>
+  <data name="DiagramNoMoreNeighbors" xml:space="preserve">
+    <value>{0} has no more neighbors to add (heavily referenced ones are hidden).</value>
+  </data>
+  <data name="DiagramNoPath" xml:space="preserve">
+    <value>{0} and {1} are not joined by any chain of foreign keys (logical ones included).</value>
+  </data>
+  <data name="DiagramNoPathPhysical" xml:space="preserve">
+    <value>{0} and {1} are not joined by physical foreign keys (try with the logical ones).</value>
+  </data>
+  <data name="DiagramOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="DiagramOpenedFromOther" xml:space="preserve">
+    <value>Saved on "{0}"; opened on this database: {1}</value>
+  </data>
+  <data name="DiagramPath" xml:space="preserve">
+    <value>Path to…</value>
+  </data>
+  <data name="DiagramPathDirect" xml:space="preserve">
+    <value>Direct relationship: {0}.</value>
+  </data>
+  <data name="DiagramPathFound" xml:space="preserve">
+    <value>Path: {0} ({1} relationships).</value>
+  </data>
+  <data name="DiagramPathPickFirst" xml:space="preserve">
+    <value>Pick in the diagram the table to start the path from.</value>
+  </data>
+  <data name="DiagramPathPrompt" xml:space="preserve">
+    <value>To which table, from {0}?</value>
+  </data>
+  <data name="DiagramPathTip" xml:space="preserve">
+    <value>The shortest chain of foreign keys from the selected table (or the diagram's) to another one: adds the tables in between and highlights it</value>
+  </data>
+  <data name="DiagramPathTitle" xml:space="preserve">
+    <value>Path between tables</value>
+  </data>
+  <data name="DiagramPickDatabase" xml:space="preserve">
+    <value>Pick a database in the tree to see its diagram.</value>
+  </data>
+  <data name="DiagramPickTable" xml:space="preserve">
+    <value>Pick a table in the diagram to see what it relates to.</value>
+  </data>
+  <data name="DiagramRelayout" xml:space="preserve">
+    <value>Rearrange</value>
+  </data>
+  <data name="DiagramRemove" xml:space="preserve">
+    <value>Remove from diagram</value>
+  </data>
+  <data name="DiagramReread" xml:space="preserve">
+    <value>Re-read database</value>
+  </data>
+  <data name="DiagramRereadTip" xml:space="preserve">
+    <value>Reads the tables and relationships again (after changing the database structure).</value>
+  </data>
+  <data name="DiagramSave" xml:space="preserve">
+    <value>Save diagram…</value>
+  </data>
+  <data name="DiagramSaved" xml:space="preserve">
+    <value>Diagram saved: {0}.</value>
+  </data>
+  <data name="DiagramSaveTip" xml:space="preserve">
+    <value>A .fbsdiagram file with the options, the tables and where each one is, to open later (Tools → Open saved diagram)</value>
+  </data>
+  <data name="DiagramShowHub" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="DiagramShowLogical" xml:space="preserve">
+    <value>Logical FKs (dashed)</value>
+  </data>
+  <data name="DiagramShowLogicalTip" xml:space="preserve">
+    <value>Relationships that are not FOREIGN KEYs but are written in the column comment (#FK_%TABLE,%FIELD…).</value>
+  </data>
+  <data name="DiagramShowOutside" xml:space="preserve">
+    <value>Show neighbors outside the area</value>
+  </data>
+  <data name="DiagramSummaryHidden" xml:space="preserve">
+    <value>{0} hidden</value>
+  </data>
+  <data name="DiagramSummaryLogical" xml:space="preserve">
+    <value>{0} logical</value>
+  </data>
+  <data name="DiagramTableMissing" xml:space="preserve">
+    <value>There is no table or view called {0}.</value>
+  </data>
+  <data name="DiagramTableOne" xml:space="preserve">
+    <value>1 table</value>
+  </data>
+  <data name="DiagramTables" xml:space="preserve">
+    <value>{0} tables</value>
+  </data>
+  <data name="DiagramTitleArea" xml:space="preserve">
+    <value>Diagram · area {0}</value>
+  </data>
+  <data name="DiagramTitleTable" xml:space="preserve">
+    <value>Diagram · {0}</value>
+  </data>
+  <data name="DiagramUsedBy" xml:space="preserve">
+    <value>Used by: {0}</value>
+  </data>
+  <data name="DiagramUses" xml:space="preserve">
+    <value>Uses: {0}</value>
+  </data>
+  <data name="DiscardAndClose" xml:space="preserve">
+    <value>Discard and close</value>
+  </data>
+  <data name="DiscardAndReload" xml:space="preserve">
+    <value>Discard and reload</value>
+  </data>
+  <data name="DisconnectAndUndo" xml:space="preserve">
+    <value>Disconnect and undo</value>
+  </data>
+  <data name="DisconnectedClosingAndKeeping" xml:space="preserve">
+    <value>Disconnected from {0}: {1} tab(s) were closed and {2} query tab(s) stayed open without a database.</value>
+  </data>
+  <data name="DisconnectedClosingTabs" xml:space="preserve">
+    <value>Disconnected from {0}: its {1} tab(s) were closed.</value>
+  </data>
+  <data name="DisconnectedFrom" xml:space="preserve">
+    <value>Disconnected from {0}.</value>
+  </data>
+  <data name="DisconnectedKeepingQueries" xml:space="preserve">
+    <value>Disconnected from {0}: {1} query tab(s) stayed open without a database.</value>
+  </data>
+  <data name="DisconnectKeepsQueries" xml:space="preserve">
+    <value>Query tabs stay open, without a database and with their text.</value>
+  </data>
+  <data name="DisconnectPending" xml:space="preserve">
+    <value>Disconnecting {0} affects work that was not committed: {1}. Transactions are undone (rollback) and uncompiled or unapplied changes are lost.</value>
+  </data>
+  <data name="DisconnectTitle" xml:space="preserve">
+    <value>Disconnect {0}</value>
+  </data>
+  <data name="DisconnectWhileRunning" xml:space="preserve">
+    <value>{0} was not disconnected: tab “{1}” is running. Cancel it or wait for it to finish.</value>
+  </data>
+  <data name="DocButton" xml:space="preserve">
+    <value>HTML documentation…</value>
+  </data>
+  <data name="DocButtonTip" xml:space="preserve">
+    <value>Documentation of what was read (tables, columns, keys, FKs, indexes, views, procedures…) in a single HTML file, with an index and search.</value>
+  </data>
+  <data name="DocSaved" xml:space="preserve">
+    <value>Documentation saved to {0}</value>
+  </data>
+  <data name="DocSourcesQuestion" xml:space="preserve">
+    <value>Include the source of views, procedures, functions and triggers? In a large database the file grows a lot.</value>
+  </data>
+  <data name="DocWithoutSources" xml:space="preserve">
+    <value>Without source</value>
+  </data>
+  <data name="DocWithSources" xml:space="preserve">
+    <value>With source</value>
+  </data>
+  <data name="DontClose" xml:space="preserve">
+    <value>Don't close</value>
+  </data>
+  <data name="DontDisconnect" xml:space="preserve">
+    <value>Don't disconnect</value>
+  </data>
+  <data name="DontExit" xml:space="preserve">
+    <value>Don't exit</value>
+  </data>
+  <data name="DontRun" xml:space="preserve">
+    <value>Don't run</value>
+  </data>
+  <data name="ErrorStatus" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="Executed" xml:space="preserve">
+    <value>executed</value>
+  </data>
+  <data name="ExitAndDiscard" xml:space="preserve">
+    <value>Exit and discard</value>
+  </data>
+  <data name="ExitAndUndo" xml:space="preserve">
+    <value>Exit and undo</value>
+  </data>
+  <data name="ExitOpenTransactions" xml:space="preserve">
+    <value>There are open write transactions in: {0}. If you exit, the changes are undone (rollback).</value>
+  </data>
+  <data name="ExitPendingTitle" xml:space="preserve">
+    <value>Before exiting</value>
+  </data>
+  <data name="ExitRunning" xml:space="preserve">
+    <value>There are queries running in: {0}. If you exit, they are cancelled and anything not committed is rolled back.</value>
+  </data>
+  <data name="ExitUnsavedChanges" xml:space="preserve">
+    <value>There are uncompiled or unsaved changes in: {0}. If you exit, they are lost.</value>
+  </data>
+  <data name="ExportAll" xml:space="preserve">
+    <value>Export ALL (runs the query again)</value>
+  </data>
+  <data name="ExportCancelled" xml:space="preserve">
+    <value>Export cancelled (the file is incomplete).</value>
+  </data>
+  <data name="ExportCsvForExcel" xml:space="preserve">
+    <value>CSV for Excel (; and decimal comma)</value>
+  </data>
+  <data name="Exported" xml:space="preserve">
+    <value>{0} exported: {1:N0} rows in {2:N1} s → {3}</value>
+  </data>
+  <data name="ExportFailed" xml:space="preserve">
+    <value>Export failed: {0}</value>
+  </data>
+  <data name="ExportFileName" xml:space="preserve">
+    <value>result</value>
+  </data>
+  <data name="Exporting" xml:space="preserve">
+    <value>Exporting… {0:N0} rows · {1:N0} s</value>
+  </data>
+  <data name="ExportingOf" xml:space="preserve">
+    <value>Exporting… {0:N0} of {1:N0} rows ({2:P0}) · {3:N0} s · ~{4:N0} s left</value>
+  </data>
+  <data name="ExportInsertDefaultTable" xml:space="preserve">
+    <value>TABLE_NAME</value>
+  </data>
+  <data name="ExportInsertPrompt" xml:space="preserve">
+    <value>Target table of the INSERTs (the FROM table is suggested):</value>
+  </data>
+  <data name="ExportInsertTitle" xml:space="preserve">
+    <value>Export as INSERT</value>
+  </data>
+  <data name="ExportOnlyLoaded" xml:space="preserve">
+    <value>Only the {0:N0} loaded</value>
+  </data>
+  <data name="ExportPartialQuestion" xml:space="preserve">
+    <value>The grid has {0:N0} rows, but the query returns more (the limit was reached or it was cancelled).</value>
+  </data>
+  <data name="ExportPickerTitle" xml:space="preserve">
+    <value>Export result ({0})</value>
+  </data>
+  <data name="ExportScriptInsert" xml:space="preserve">
+    <value>INSERT script (.sql)</value>
+  </data>
+  <data name="ExportSqlScript" xml:space="preserve">
+    <value>SQL script</value>
+  </data>
+  <data name="ExportTitle" xml:space="preserve">
+    <value>Export {0}</value>
+  </data>
+  <data name="FileNotFound" xml:space="preserve">
+    <value>File {0} is no longer there: removed from the recent ones.</value>
+  </data>
+  <data name="FileOpened" xml:space="preserve">
+    <value>Opened: {0}</value>
+  </data>
+  <data name="FileOpenFailed" xml:space="preserve">
+    <value>Could not open {0}: {1}</value>
+  </data>
+  <data name="FileSaved" xml:space="preserve">
+    <value>Saved: {0}</value>
+  </data>
+  <data name="FileSavedAsUtf8" xml:space="preserve">
+    <value>(as UTF-8: it had characters Windows-1252 lacks)</value>
+  </data>
+  <data name="FileSaveFailed" xml:space="preserve">
+    <value>Could not save {0}: {1}</value>
+  </data>
+  <data name="FilterAnd" xml:space="preserve">
+    <value>and</value>
+  </data>
+  <data name="FilterApply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="FilterClear" xml:space="preserve">
+    <value>Remove filter</value>
+  </data>
+  <data name="FilterNullValue" xml:space="preserve">
+    <value>(empty)</value>
+  </data>
+  <data name="FilterOpAfter" xml:space="preserve">
+    <value>after</value>
+  </data>
+  <data name="FilterOpBefore" xml:space="preserve">
+    <value>before</value>
+  </data>
+  <data name="FilterOpBetween" xml:space="preserve">
+    <value>between</value>
+  </data>
+  <data name="FilterOpContains" xml:space="preserve">
+    <value>contains</value>
+  </data>
+  <data name="FilterOpDay" xml:space="preserve">
+    <value>is the day</value>
+  </data>
+  <data name="FilterOpEndsWith" xml:space="preserve">
+    <value>ends with</value>
+  </data>
+  <data name="FilterOpEquals" xml:space="preserve">
+    <value>equals</value>
+  </data>
+  <data name="FilterOpFrom" xml:space="preserve">
+    <value>from</value>
+  </data>
+  <data name="FilterOpGreater" xml:space="preserve">
+    <value>greater than</value>
+  </data>
+  <data name="FilterOpGreaterOrEqual" xml:space="preserve">
+    <value>greater than or equal to</value>
+  </data>
+  <data name="FilterOpIsNotNull" xml:space="preserve">
+    <value>has a value</value>
+  </data>
+  <data name="FilterOpIsNull" xml:space="preserve">
+    <value>empty (NULL)</value>
+  </data>
+  <data name="FilterOpLess" xml:space="preserve">
+    <value>less than</value>
+  </data>
+  <data name="FilterOpLessOrEqual" xml:space="preserve">
+    <value>less than or equal to</value>
+  </data>
+  <data name="FilterOpNo" xml:space="preserve">
+    <value>no</value>
+  </data>
+  <data name="FilterOpNotContains" xml:space="preserve">
+    <value>does not contain</value>
+  </data>
+  <data name="FilterOpNotEquals" xml:space="preserve">
+    <value>is not</value>
+  </data>
+  <data name="FilterOpOtherDay" xml:space="preserve">
+    <value>any day but</value>
+  </data>
+  <data name="FilterOpPeriod" xml:space="preserve">
+    <value>in the period</value>
+  </data>
+  <data name="FilterOpStartsWith" xml:space="preserve">
+    <value>starts with</value>
+  </data>
+  <data name="FilterOpUntil" xml:space="preserve">
+    <value>until (inclusive)</value>
+  </data>
+  <data name="FilterOpYes" xml:space="preserve">
+    <value>yes</value>
+  </data>
+  <data name="FilterPanelActive" xml:space="preserve">
+    <value>{0} filtered</value>
+  </data>
+  <data name="FilterPanelClearAll" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="FilterPanelClose" xml:space="preserve">
+    <value>Close the filter panel</value>
+  </data>
+  <data name="FilterPanelHidden" xml:space="preserve">
+    <value>hidden</value>
+  </data>
+  <data name="FilterPanelHint" xml:space="preserve">
+    <value>The same text as in the filter row: Enter applies and Esc undoes; ▾ opens the column's filter window.</value>
+  </data>
+  <data name="FilterPanelMenu" xml:space="preserve">
+    <value>Filter in the filter panel</value>
+  </data>
+  <data name="FilterPanelNone" xml:space="preserve">
+    <value>No column matches.</value>
+  </data>
+  <data name="FilterPanelOnlyFiltered" xml:space="preserve">
+    <value>Only filtered columns</value>
+  </data>
+  <data name="FilterPanelPopupTip" xml:space="preserve">
+    <value>Choose the filter</value>
+  </data>
+  <data name="FilterPanelSearch" xml:space="preserve">
+    <value>Find a column</value>
+  </data>
+  <data name="FilterPanelTitle" xml:space="preserve">
+    <value>Filters</value>
+  </data>
+  <data name="FilterPanelToggle" xml:space="preserve">
+    <value>Filter panel</value>
+  </data>
+  <data name="FilterPanelToggleTip" xml:space="preserve">
+    <value>All the columns in a list, with their filters: to find a column by name and see every filter at once</value>
+  </data>
+  <data name="FilterPickDate" xml:space="preserve">
+    <value>Pick the day on a calendar</value>
+  </data>
+  <data name="FilterPreview" xml:space="preserve">
+    <value>In the filter row: {0}</value>
+  </data>
+  <data name="FilterPreviewNone" xml:space="preserve">
+    <value>No filter</value>
+  </data>
+  <data name="FilterRelLast30" xml:space="preserve">
+    <value>last 30 days</value>
+  </data>
+  <data name="FilterRelLast7" xml:space="preserve">
+    <value>last 7 days</value>
+  </data>
+  <data name="FilterRelLastMonth" xml:space="preserve">
+    <value>last month</value>
+  </data>
+  <data name="FilterRelLastWeek" xml:space="preserve">
+    <value>last week</value>
+  </data>
+  <data name="FilterRelThisMonth" xml:space="preserve">
+    <value>this month</value>
+  </data>
+  <data name="FilterRelThisWeek" xml:space="preserve">
+    <value>this week</value>
+  </data>
+  <data name="FilterRelThisYear" xml:space="preserve">
+    <value>this year</value>
+  </data>
+  <data name="FilterRelToday" xml:space="preserve">
+    <value>today</value>
+  </data>
+  <data name="FilterRelYesterday" xml:space="preserve">
+    <value>yesterday</value>
+  </data>
+  <data name="FilterTextPlaceholder" xml:space="preserve">
+    <value>text</value>
+  </data>
+  <data name="FilterTitle" xml:space="preserve">
+    <value>Filter {0}</value>
+  </data>
+  <data name="FilterValues" xml:space="preserve">
+    <value>Values (tick one or more)</value>
+  </data>
+  <data name="FilterValuesByDay" xml:space="preserve">
+    <value>Days (tick one or more)</value>
+  </data>
+  <data name="FilterValuesFailed" xml:space="preserve">
+    <value>Could not read the values: {0}</value>
+  </data>
+  <data name="FilterValuesLoad" xml:space="preserve">
+    <value>Load the values from the server</value>
+  </data>
+  <data name="FilterValuesLoading" xml:space="preserve">
+    <value>Reading the values…</value>
+  </data>
+  <data name="FilterValuesLoadTip" xml:space="preserve">
+    <value>Scans the table (with the other filters) and brings the {0} most frequent values.</value>
+  </data>
+  <data name="FilterValuesMore" xml:space="preserve">
+    <value>Showing the {0} most frequent.</value>
+  </data>
+  <data name="FilterValuesNone" xml:space="preserve">
+    <value>No values.</value>
+  </data>
+  <data name="FilterValuesSearch" xml:space="preserve">
+    <value>Search a value</value>
+  </data>
+  <data name="FindClose" xml:space="preserve">
+    <value>Close (Esc)</value>
+  </data>
+  <data name="FindInvalid" xml:space="preserve">
+    <value>Invalid expression</value>
+  </data>
+  <data name="FindMatchCase" xml:space="preserve">
+    <value>Match case</value>
+  </data>
+  <data name="FindNext" xml:space="preserve">
+    <value>Next (F3)</value>
+  </data>
+  <data name="FindNone" xml:space="preserve">
+    <value>No matches</value>
+  </data>
+  <data name="FindPlaceholder" xml:space="preserve">
+    <value>Find (Enter: next, Shift+Enter: previous)</value>
+  </data>
+  <data name="FindPosition" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="FindPrevious" xml:space="preserve">
+    <value>Previous (Shift+F3)</value>
+  </data>
+  <data name="FindRegex" xml:space="preserve">
+    <value>Regular expression (in the replacement, $1… are its groups)</value>
+  </data>
+  <data name="FindTotal" xml:space="preserve">
+    <value>{0} matches</value>
+  </data>
+  <data name="FindTotalOne" xml:space="preserve">
+    <value>1 match</value>
+  </data>
+  <data name="FindWholeWord" xml:space="preserve">
+    <value>Whole word only</value>
+  </data>
+  <data name="FolderCreate" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="FolderCreated" xml:space="preserve">
+    <value>Folder “{0}” with {1} database(s).</value>
+  </data>
+  <data name="FolderDatabasesLabel" xml:space="preserve">
+    <value>Databases in the folder (later, move them with right-click → Registration → “Move to folder…” or the “Folder” field of the registration):</value>
+  </data>
+  <data name="FolderIntoItself" xml:space="preserve">
+    <value>Folder “{0}” cannot go inside itself.</value>
+  </data>
+  <data name="FolderMoved" xml:space="preserve">
+    <value>{0} is now in folder “{1}”.</value>
+  </data>
+  <data name="FolderMovedToEnvironment" xml:space="preserve">
+    <value>{0} is back in the “{1}” group.</value>
+  </data>
+  <data name="FolderMovePrompt" xml:space="preserve">
+    <value>Folder for “{0}”: pick one or type a new one (use / for a folder inside another: Clinica/Production). Empty puts the database back in its environment group.</value>
+  </data>
+  <data name="FolderNameLabel" xml:space="preserve">
+    <value>Folder name</value>
+  </data>
+  <data name="FolderNamePlaceholder" xml:space="preserve">
+    <value>e.g. Clinica, or Clinica/Production</value>
+  </data>
+  <data name="FolderNeedsDatabase" xml:space="preserve">
+    <value>Tick at least one database: the folder is made of its databases.</value>
+  </data>
+  <data name="FolderNeedsName" xml:space="preserve">
+    <value>Type a name for the folder.</value>
+  </data>
+  <data name="FolderNewTitle" xml:space="preserve">
+    <value>New folder</value>
+  </data>
+  <data name="FolderOtherEnvironment" xml:space="preserve">
+    <value>Without a folder, {0} goes in its environment group ({1}): the environment is changed in the registration.</value>
+  </data>
+  <data name="FolderRemoved" xml:space="preserve">
+    <value>Folder “{0}” was removed: its databases are back in their environment groups.</value>
+  </data>
+  <data name="FolderRenamed" xml:space="preserve">
+    <value>Folder “{0}” is now called “{1}”.</value>
+  </data>
+  <data name="FolderRenamePrompt" xml:space="preserve">
+    <value>New name for folder “{0}” (if it already exists they are merged; empty puts its databases back in their environment groups).</value>
+  </data>
+  <data name="FormatDone" xml:space="preserve">
+    <value>SQL formatted (Ctrl+Z undoes it).</value>
+  </data>
+  <data name="FormatNothing" xml:space="preserve">
+    <value>There is nothing to format.</value>
+  </data>
+  <data name="GoToLinePrompt" xml:space="preserve">
+    <value>Line number (1 to {0}):</value>
+  </data>
+  <data name="GoToLineTitle" xml:space="preserve">
+    <value>Go to line</value>
+  </data>
+  <data name="GoToNoName" xml:space="preserve">
+    <value>Put the cursor (or Ctrl+click) on the name of a table, view, procedure or other object.</value>
+  </data>
+  <data name="GoToNotFound" xml:space="preserve">
+    <value>There is no object called {0} in {1}.</value>
+  </data>
+  <data name="GoToOpening" xml:space="preserve">
+    <value>Opening {0}…</value>
+  </data>
+  <data name="GridAutoFit" xml:space="preserve">
+    <value>Fit width to content</value>
+  </data>
+  <data name="GridAverage" xml:space="preserve">
+    <value>Average</value>
+  </data>
+  <data name="GridAvgPrefix" xml:space="preserve">
+    <value>avg. </value>
+  </data>
+  <data name="GridChart" xml:space="preserve">
+    <value>Chart…</value>
+  </data>
+  <data name="GridClearFilters" xml:space="preserve">
+    <value>Clear filters</value>
+  </data>
+  <data name="GridCollapseAll" xml:space="preserve">
+    <value>Collapse all</value>
+  </data>
+  <data name="GridCopyAllRows" xml:space="preserve">
+    <value>Copy all rows ({0:N0}) with headers</value>
+  </data>
+  <data name="GridCopyAnyway" xml:space="preserve">
+    <value>Copy anyway</value>
+  </data>
+  <data name="GridCopyAsIn" xml:space="preserve">
+    <value>Copy as «COLUMN IN (…)»</value>
+  </data>
+  <data name="GridCopyAsInsert" xml:space="preserve">
+    <value>Copy as INSERT</value>
+  </data>
+  <data name="GridCopyAsMarkdown" xml:space="preserve">
+    <value>Copy row as Markdown table</value>
+  </data>
+  <data name="GridCopyAsMarkdownRows" xml:space="preserve">
+    <value>Copy the {0} rows as Markdown table</value>
+  </data>
+  <data name="GridCopyAsUpdate" xml:space="preserve">
+    <value>Copy as UPDATE</value>
+  </data>
+  <data name="GridCopyCell" xml:space="preserve">
+    <value>Copy cell</value>
+  </data>
+  <data name="GridCopyColumn" xml:space="preserve">
+    <value>Copy column ({0:N0} values)</value>
+  </data>
+  <data name="GridCopyManyTitle" xml:space="preserve">
+    <value>Copy many rows</value>
+  </data>
+  <data name="GridCopyManyWarning" xml:space="preserve">
+    <value>You are about to copy {0:N0} rows to the clipboard: it may take a while and use a lot of memory. For that many rows, Export (CSV or Excel) is better.</value>
+  </data>
+  <data name="GridCopyRow" xml:space="preserve">
+    <value>Copy row with headers</value>
+  </data>
+  <data name="GridCopySelectedAsIn" xml:space="preserve">
+    <value>Copy {0} of the selected rows as IN (…) ({1})</value>
+  </data>
+  <data name="GridCopySelectedRows" xml:space="preserve">
+    <value>Copy the {0:N0} selected rows with headers</value>
+  </data>
+  <data name="GridCount" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="GridDeleteRows" xml:space="preserve">
+    <value>Mark for deletion ({0:N0}) (Del)</value>
+  </data>
+  <data name="GridEditCell" xml:space="preserve">
+    <value>Edit cell (F2)</value>
+  </data>
+  <data name="GridEmpty" xml:space="preserve">
+    <value>Run a query (F9) to see results here.</value>
+  </data>
+  <data name="GridExcludeValue" xml:space="preserve">
+    <value>Exclude this value</value>
+  </data>
+  <data name="GridExpandAll" xml:space="preserve">
+    <value>Expand all</value>
+  </data>
+  <data name="GridFilterByValue" xml:space="preserve">
+    <value>Filter by this value</value>
+  </data>
+  <data name="GridFiltered" xml:space="preserve">
+    <value>Filtered: {0:N0} of {1:N0} rows</value>
+  </data>
+  <data name="GridFilteredOnServer" xml:space="preserve">
+    <value>Filter resolved on the server</value>
+  </data>
+  <data name="GridFilterMenu" xml:space="preserve">
+    <value>Filter…</value>
+  </data>
+  <data name="GridFilterRow" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="GridFilterTextPlaceholder" xml:space="preserve">
+    <value>text, PÉREZ*, null</value>
+  </data>
+  <data name="GridGroupByColumn" xml:space="preserve">
+    <value>Group by this column</value>
+  </data>
+  <data name="GridGroupHint" xml:space="preserve">
+    <value>Drag a header here (or right-click → Group) to group by that column</value>
+  </data>
+  <data name="GridHideColumn" xml:space="preserve">
+    <value>Hide this column</value>
+  </data>
+  <data name="GridMaximum" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="GridMaxPrefix" xml:space="preserve">
+    <value>max. </value>
+  </data>
+  <data name="GridMinimum" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="GridMinPrefix" xml:space="preserve">
+    <value>min. </value>
+  </data>
+  <data name="GridNewRow" xml:space="preserve">
+    <value>New row (Insert)</value>
+  </data>
+  <data name="GridNoTotal" xml:space="preserve">
+    <value>No total</value>
+  </data>
+  <data name="GridOneRow" xml:space="preserve">
+    <value>1 row</value>
+  </data>
+  <data name="GridProcessing" xml:space="preserve">
+    <value>Processing…</value>
+  </data>
+  <data name="GridRemoveAllFilters" xml:space="preserve">
+    <value>Remove all filters</value>
+  </data>
+  <data name="GridRemoveColumnFilter" xml:space="preserve">
+    <value>Remove this column's filter</value>
+  </data>
+  <data name="GridRemoveGroup" xml:space="preserve">
+    <value>Remove this grouping</value>
+  </data>
+  <data name="GridRemoveSort" xml:space="preserve">
+    <value>Remove sorting</value>
+  </data>
+  <data name="GridResetColumns" xml:space="preserve">
+    <value>Reset column order and widths</value>
+  </data>
+  <data name="GridRevertRows" xml:space="preserve">
+    <value>Undo the row's changes</value>
+  </data>
+  <data name="GridRowView" xml:space="preserve">
+    <value>View row vertically…</value>
+  </data>
+  <data name="GridSearchCount" xml:space="preserve">
+    <value>{0:N0} of {1:N0}</value>
+  </data>
+  <data name="GridSearchCountMore" xml:space="preserve">
+    <value>{0:N0} of {1:N0}+</value>
+  </data>
+  <data name="GridSearchNext" xml:space="preserve">
+    <value>Next (Enter)</value>
+  </data>
+  <data name="GridSearchNone" xml:space="preserve">
+    <value>No matches</value>
+  </data>
+  <data name="GridSearchPrevious" xml:space="preserve">
+    <value>Previous (Shift+Enter)</value>
+  </data>
+  <data name="GridSearchWatermark" xml:space="preserve">
+    <value>Search in results…</value>
+  </data>
+  <data name="GridSetNull" xml:space="preserve">
+    <value>Set to NULL</value>
+  </data>
+  <data name="GridShowAllColumns" xml:space="preserve">
+    <value>Show all</value>
+  </data>
+  <data name="GridShowHidden" xml:space="preserve">
+    <value>Show hidden columns ({0})</value>
+  </data>
+  <data name="GridSortAscending" xml:space="preserve">
+    <value>Sort ascending</value>
+  </data>
+  <data name="GridSortDescending" xml:space="preserve">
+    <value>Sort descending</value>
+  </data>
+  <data name="GridSum" xml:space="preserve">
+    <value>Sum</value>
+  </data>
+  <data name="GridTotalsHint" xml:space="preserve">
+    <value>Right-click here to choose totals (sum, average, min., max., count)</value>
+  </data>
+  <data name="GridUndelete" xml:space="preserve">
+    <value>Unmark for deletion</value>
+  </data>
+  <data name="GridUngroupColumn" xml:space="preserve">
+    <value>Ungroup this column</value>
+  </data>
+  <data name="GridViewValue" xml:space="preserve">
+    <value>View value…</value>
+  </data>
+  <data name="HistoryFilterPlaceholder" xml:space="preserve">
+    <value>Search the SQL or the errors</value>
+  </data>
+  <data name="HistoryHint" xml:space="preserve">
+    <value>Double-click: loads the statement into the editor</value>
+  </data>
+  <data name="HistoryOnlyThisDatabase" xml:space="preserve">
+    <value>Only this tab's database</value>
+  </data>
+  <data name="HistoryReadFailed" xml:space="preserve">
+    <value>Could not read the history: {0}</value>
+  </data>
+  <data name="HistorySaveFailed" xml:space="preserve">
+    <value>Could not save the history: {0}</value>
+  </data>
+  <data name="HistoryTab" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="ImportAnalyzing" xml:space="preserve">
+    <value>Reading {0} to see which type each column needs…</value>
+  </data>
+  <data name="ImportAuto" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="ImportCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ImportCancelled" xml:space="preserve">
+    <value>Import cancelled: nothing was saved.</value>
+  </data>
+  <data name="ImportChooseFile" xml:space="preserve">
+    <value>Choose file…</value>
+  </data>
+  <data name="ImportDelimiter" xml:space="preserve">
+    <value>Separator</value>
+  </data>
+  <data name="ImportDone" xml:space="preserve">
+    <value>{0:N0} rows imported in {1:N1} s.</value>
+  </data>
+  <data name="ImportDoneDeleted" xml:space="preserve">
+    <value>{0:N0} rows were deleted first.</value>
+  </data>
+  <data name="ImportDoneWithErrors" xml:space="preserve">
+    <value>{0:N0} rows imported in {1:N1} s; {2:N0} rows with errors were skipped (see below).</value>
+  </data>
+  <data name="ImportEmptyConfirm" xml:space="preserve">
+    <value>Before importing, ALL rows of {0} in "{1}" will be DELETED. If the import fails or is cancelled, they come back.</value>
+  </data>
+  <data name="ImportEmptyFirst" xml:space="preserve">
+    <value>Empty the table before importing</value>
+  </data>
+  <data name="ImportEmptyIsNull" xml:space="preserve">
+    <value>Empty cells as NULL</value>
+  </data>
+  <data name="ImportEmptyTitle" xml:space="preserve">
+    <value>Empty the table</value>
+  </data>
+  <data name="ImportEncoding" xml:space="preserve">
+    <value>Encoding</value>
+  </data>
+  <data name="ImportEncoding1252" xml:space="preserve">
+    <value>Windows-1252 (Excel, Western)</value>
+  </data>
+  <data name="ImportErrorLine" xml:space="preserve">
+    <value>Line {0}: {1}</value>
+  </data>
+  <data name="ImportFailed" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="ImportFile" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="ImportFileTypes" xml:space="preserve">
+    <value>CSV or Excel</value>
+  </data>
+  <data name="ImportHasHeader" xml:space="preserve">
+    <value>The first row has the column names</value>
+  </data>
+  <data name="ImportIntro" xml:space="preserve">
+    <value>Pick a CSV or Excel (.xlsx) file. Columns named like the table's are matched automatically.</value>
+  </data>
+  <data name="ImportKeyHint" xml:space="preserve">
+    <value>Tick the key columns used to find each row (at first, the primary key).</value>
+  </data>
+  <data name="ImportKeyTip" xml:space="preserve">
+    <value>Part of the key used to find the row</value>
+  </data>
+  <data name="ImportMapping" xml:space="preserve">
+    <value>Which file column goes to each table column</value>
+  </data>
+  <data name="ImportModeAppend" xml:space="preserve">
+    <value>Add the rows</value>
+  </data>
+  <data name="ImportModeUpsert" xml:space="preserve">
+    <value>Update the ones already there (by key) and add the rest</value>
+  </data>
+  <data name="ImportModeUpsertTip" xml:space="preserve">
+    <value>UPDATE OR INSERT … MATCHING: a row that already has that key is updated from the file and the others are added. The key is the ticked columns (at first, the primary key).</value>
+  </data>
+  <data name="ImportNewTableColumns" xml:space="preserve">
+    <value>Its columns: the name and type of each one (untick the ones to leave out)</value>
+  </data>
+  <data name="ImportNewTableCreated" xml:space="preserve">
+    <value>Table {0} was created (with no primary key: you can add one later).</value>
+  </data>
+  <data name="ImportNewTableEmptyColumn" xml:space="preserve">
+    <value>A column has no name or no type.</value>
+  </data>
+  <data name="ImportNewTableExists" xml:space="preserve">
+    <value>There is already an object called {0} ({1}): choose another name or import into that table.</value>
+  </data>
+  <data name="ImportNewTableIntro" xml:space="preserve">
+    <value>Choose a CSV or Excel (.xlsx) file: a table is made with one column for each column of the file, typed by what it holds. Before creating it you can change names and types, or leave columns out.</value>
+  </data>
+  <data name="ImportNewTableName" xml:space="preserve">
+    <value>New table:</value>
+  </data>
+  <data name="ImportNewTableNoName" xml:space="preserve">
+    <value>The new table needs a name.</value>
+  </data>
+  <data name="ImportNewTableProduction" xml:space="preserve">
+    <value>You are about to create table {1} with {0:N0} rows in "{2}", a PRODUCTION database.</value>
+  </data>
+  <data name="ImportNewTableRead" xml:space="preserve">
+    <value>{0}: {1:N0} rows and {2} columns. Check the names and types before creating the table.</value>
+  </data>
+  <data name="ImportNewTableRepeated" xml:space="preserve">
+    <value>Column {0} appears twice.</value>
+  </data>
+  <data name="ImportNewTableRolledBack" xml:space="preserve">
+    <value>Nothing was imported and the new table was dropped: the row on line {0} failed. {1}</value>
+  </data>
+  <data name="ImportNewTableTabTitle" xml:space="preserve">
+    <value>Import · new table</value>
+  </data>
+  <data name="ImportNoKey" xml:space="preserve">
+    <value>Updating needs a key: tick at least one column that comes from the file.</value>
+  </data>
+  <data name="ImportPickTable" xml:space="preserve">
+    <value>Pick a table in the tree (right-click → Import data).</value>
+  </data>
+  <data name="ImportPreview" xml:space="preserve">
+    <value>Preview (first {0:N0} rows of the file)</value>
+  </data>
+  <data name="ImportProduction" xml:space="preserve">
+    <value>You are about to insert {0:N0} rows into {1} in "{2}", a PRODUCTION database.</value>
+  </data>
+  <data name="ImportProductionTitle" xml:space="preserve">
+    <value>Import into production</value>
+  </data>
+  <data name="ImportRead" xml:space="preserve">
+    <value>{0}: {1:N0} rows and {2} columns; {3} of {4} table columns matched.</value>
+  </data>
+  <data name="ImportReadFailed" xml:space="preserve">
+    <value>The file could not be read: {0}</value>
+  </data>
+  <data name="ImportReading" xml:space="preserve">
+    <value>Reading {0}…</value>
+  </data>
+  <data name="ImportReadOnly" xml:space="preserve">
+    <value>This registration is read-only: it cannot import.</value>
+  </data>
+  <data name="ImportRolledBack" xml:space="preserve">
+    <value>Nothing was imported: the row on line {0} failed and everything was undone. {1}</value>
+  </data>
+  <data name="ImportRun" xml:space="preserve">
+    <value>Import {0:N0} rows</value>
+  </data>
+  <data name="ImportRunNewTable" xml:space="preserve">
+    <value>Create the table and import {0:N0} rows</value>
+  </data>
+  <data name="ImportRunNewTableNoCount" xml:space="preserve">
+    <value>Create the table and import</value>
+  </data>
+  <data name="ImportRunning" xml:space="preserve">
+    <value>Importing… {0:N0} rows</value>
+  </data>
+  <data name="ImportRunNoCount" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="ImportSheet" xml:space="preserve">
+    <value>Sheet</value>
+  </data>
+  <data name="ImportSkipColumn" xml:space="preserve">
+    <value>(do not import)</value>
+  </data>
+  <data name="ImportSkipErrors" xml:space="preserve">
+    <value>If a row fails, skip it and go on</value>
+  </data>
+  <data name="ImportStart" xml:space="preserve">
+    <value>Import into {0} from {1}</value>
+  </data>
+  <data name="ImportStopOnError" xml:space="preserve">
+    <value>If a row fails, stop and undo everything</value>
+  </data>
+  <data name="ImportTabChar" xml:space="preserve">
+    <value>Tab</value>
+  </data>
+  <data name="ImportTabTitle" xml:space="preserve">
+    <value>Import · {0}</value>
+  </data>
+  <data name="ImportUpsertDone" xml:space="preserve">
+    <value>Saved {0:N0} rows (updated or added) in {1:N1} s.</value>
+  </data>
+  <data name="ImportUpsertDoneWithErrors" xml:space="preserve">
+    <value>Saved {0:N0} rows (updated or added) in {1:N1} s; {2:N0} rows with errors were skipped (listed below).</value>
+  </data>
+  <data name="IsolationReadCommitted" xml:space="preserve">
+    <value>Read committed</value>
+  </data>
+  <data name="IsolationSnapshot" xml:space="preserve">
+    <value>Snapshot</value>
+  </data>
+  <data name="IsolationTableStability" xml:space="preserve">
+    <value>Snapshot table stability</value>
+  </data>
+  <data name="KeepEditing" xml:space="preserve">
+    <value>Keep editing</value>
+  </data>
+  <data name="LanguageAppliesOnRestart" xml:space="preserve">
+    <value>The language changes the next time you open FbStudio.</value>
+  </data>
+  <data name="LanguageRestartQuestion" xml:space="preserve">
+    <value>The new language shows after restarting FbStudio. Restart now?</value>
+  </data>
+  <data name="LanguageRestartTabs" xml:space="preserve">
+    <value>The {0} open tab(s) will be closed (if any has an open transaction, you will be asked first).</value>
+  </data>
+  <data name="LanguageRestartTitle" xml:space="preserve">
+    <value>Language change</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Same as Windows</value>
+  </data>
+  <data name="LimitReached" xml:space="preserve">
+    <value> · limit of {0:N0} reached (raise it to fetch more)</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="LockHeldBy" xml:space="preserve">
+    <value>the record is held by transaction {0}: {1} from {2} ({3}), open since {4:HH:mm:ss}</value>
+  </data>
+  <data name="LockHeldByOther" xml:space="preserve">
+    <value>the record is held by another connection (transaction {0}); the RDB$ADMIN role is needed to see which one</value>
+  </data>
+  <data name="LockHeldByTab" xml:space="preserve">
+    <value>the record is held by the tab “{0}” (transaction {1}): commit or roll it back</value>
+  </data>
+  <data name="LogCopied" xml:space="preserve">
+    <value>Log copied.</value>
+  </data>
+  <data name="LogFileDatabase" xml:space="preserve">
+    <value>Database: {0} ({1}@{2}:{3}/{4})</value>
+  </data>
+  <data name="LogFileHeader" xml:space="preserve">
+    <value>FbStudio · log of {0:yyyy-MM-dd HH:mm:ss}</value>
+  </data>
+  <data name="LogFileName" xml:space="preserve">
+    <value>log</value>
+  </data>
+  <data name="LogFileType" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="LogSaved" xml:space="preserve">
+    <value>Log saved to {0}</value>
+  </data>
+  <data name="LogSelectionCopied" xml:space="preserve">
+    <value>The selected part of the log was copied.</value>
+  </data>
+  <data name="ManualSearch" xml:space="preserve">
+    <value>Search the manual…</value>
+  </data>
+  <data name="ManualTitle" xml:space="preserve">
+    <value>{0} manual</value>
+  </data>
+  <data name="MenuAbout" xml:space="preserve">
+    <value>_About FbStudio…</value>
+  </data>
+  <data name="MenuAreas" xml:space="preserve">
+    <value>Database areas…</value>
+  </data>
+  <data name="MenuCancel" xml:space="preserve">
+    <value>C_ancel</value>
+  </data>
+  <data name="MenuCloseTab" xml:space="preserve">
+    <value>_Close tab</value>
+  </data>
+  <data name="MenuCommit" xml:space="preserve">
+    <value>C_ommit</value>
+  </data>
+  <data name="MenuCompare" xml:space="preserve">
+    <value>_Compare databases…</value>
+  </data>
+  <data name="MenuConnect" xml:space="preserve">
+    <value>_Connect the selected database</value>
+  </data>
+  <data name="MenuDatabase" xml:space="preserve">
+    <value>_Database</value>
+  </data>
+  <data name="MenuDisconnect" xml:space="preserve">
+    <value>_Disconnect the selected database</value>
+  </data>
+  <data name="MenuDuplicateLine" xml:space="preserve">
+    <value>Duplicate line or selection</value>
+  </data>
+  <data name="MenuEditRegistrations" xml:space="preserve">
+    <value>_Edit registrations…</value>
+  </data>
+  <data name="MenuEditText" xml:space="preserve">
+    <value>Edit text</value>
+  </data>
+  <data name="MenuExit" xml:space="preserve">
+    <value>E_xit</value>
+  </data>
+  <data name="MenuExportCsv" xml:space="preserve">
+    <value>E_xport to CSV…</value>
+  </data>
+  <data name="MenuExportInsert" xml:space="preserve">
+    <value>Export as _INSERT (.sql)…</value>
+  </data>
+  <data name="MenuExportJson" xml:space="preserve">
+    <value>Export to JSON…</value>
+  </data>
+  <data name="MenuExportMarkdown" xml:space="preserve">
+    <value>Export to Markdown…</value>
+  </data>
+  <data name="MenuExportProfiles" xml:space="preserve">
+    <value>Export registrations…</value>
+  </data>
+  <data name="MenuExportXlsx" xml:space="preserve">
+    <value>Export to Exce_l (.xlsx)…</value>
+  </data>
+  <data name="MenuFind" xml:space="preserve">
+    <value>Find in the editor…</value>
+  </data>
+  <data name="MenuFormatSql" xml:space="preserve">
+    <value>Format SQL</value>
+  </data>
+  <data name="MenuGoToDefinition" xml:space="preserve">
+    <value>Open the object (Ctrl+click)</value>
+  </data>
+  <data name="MenuGoToLine" xml:space="preserve">
+    <value>Go to line…</value>
+  </data>
+  <data name="MenuHelp" xml:space="preserve">
+    <value>_Help</value>
+  </data>
+  <data name="MenuImportProfiles" xml:space="preserve">
+    <value>Import registrations…</value>
+  </data>
+  <data name="MenuInsertTemplate" xml:space="preserve">
+    <value>Insert template…</value>
+  </data>
+  <data name="MenuLowercase" xml:space="preserve">
+    <value>Make lowercase</value>
+  </data>
+  <data name="MenuManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="MenuMoveLineDown" xml:space="preserve">
+    <value>Move line down</value>
+  </data>
+  <data name="MenuMoveLineUp" xml:space="preserve">
+    <value>Move line up</value>
+  </data>
+  <data name="MenuNewFolder" xml:space="preserve">
+    <value>New _folder…</value>
+  </data>
+  <data name="MenuNewTab" xml:space="preserve">
+    <value>_New tab</value>
+  </data>
+  <data name="MenuOpenDiagram" xml:space="preserve">
+    <value>Open saved diagram…</value>
+  </data>
+  <data name="MenuOpenFile" xml:space="preserve">
+    <value>Open .sql file…</value>
+  </data>
+  <data name="MenuOptions" xml:space="preserve">
+    <value>_Options…</value>
+  </data>
+  <data name="MenuPlanOnly" xml:space="preserve">
+    <value>Show plan without running</value>
+  </data>
+  <data name="MenuQuery" xml:space="preserve">
+    <value>_Query</value>
+  </data>
+  <data name="MenuRecentFiles" xml:space="preserve">
+    <value>Open recent</value>
+  </data>
+  <data name="MenuRecentNone" xml:space="preserve">
+    <value>(none yet)</value>
+  </data>
+  <data name="MenuRegister" xml:space="preserve">
+    <value>_Register database…</value>
+  </data>
+  <data name="MenuReplace" xml:space="preserve">
+    <value>Replace…</value>
+  </data>
+  <data name="MenuRollback" xml:space="preserve">
+    <value>_Rollback</value>
+  </data>
+  <data name="MenuRun" xml:space="preserve">
+    <value>_Execute (all or the selection)</value>
+  </data>
+  <data name="MenuRunFile" xml:space="preserve">
+    <value>Run script from file…</value>
+  </data>
+  <data name="MenuRunScript" xml:space="preserve">
+    <value>Run as _script (no grid)</value>
+  </data>
+  <data name="MenuRunStatement" xml:space="preserve">
+    <value>Execute the state_ment at the cursor</value>
+  </data>
+  <data name="MenuSaveFile" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="MenuSaveFileAs" xml:space="preserve">
+    <value>Save as…</value>
+  </data>
+  <data name="MenuSchemaScript" xml:space="preserve">
+    <value>Database _script…</value>
+  </data>
+  <data name="MenuScriptContinueOnError" xml:space="preserve">
+    <value>Continue on errors in scripts</value>
+  </data>
+  <data name="MenuSearchMetadata" xml:space="preserve">
+    <value>_Search metadata…</value>
+  </data>
+  <data name="MenuShortcuts" xml:space="preserve">
+    <value>_Keyboard shortcuts</value>
+  </data>
+  <data name="MenuToggleComment" xml:space="preserve">
+    <value>Comment or uncomment lines (Ctrl+/)</value>
+  </data>
+  <data name="MenuTools" xml:space="preserve">
+    <value>_Tools</value>
+  </data>
+  <data name="MenuUppercase" xml:space="preserve">
+    <value>Make uppercase</value>
+  </data>
+  <data name="MenuView" xml:space="preserve">
+    <value>_View</value>
+  </data>
+  <data name="MenuViewHistory" xml:space="preserve">
+    <value>_History</value>
+  </data>
+  <data name="MenuViewMessages" xml:space="preserve">
+    <value>_Messages</value>
+  </data>
+  <data name="MenuViewPlan" xml:space="preserve">
+    <value>_Plan</value>
+  </data>
+  <data name="MenuViewResults" xml:space="preserve">
+    <value>_Results</value>
+  </data>
+  <data name="MenuViewStats" xml:space="preserve">
+    <value>_Statistics</value>
+  </data>
+  <data name="MenuWhatsNew" xml:space="preserve">
+    <value>What's new</value>
+  </data>
+  <data name="MessagesTab" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="NewTabTip" xml:space="preserve">
+    <value>New query tab, on the database you touched last (Ctrl+T)</value>
+  </data>
+  <data name="NoColor" xml:space="preserve">
+    <value>No color</value>
+  </data>
+  <data name="NoDatabase" xml:space="preserve">
+    <value>No database</value>
+  </data>
+  <data name="NoDatabaseBefore" xml:space="preserve">
+    <value>No database (was: {0})</value>
+  </data>
+  <data name="NoPlan" xml:space="preserve">
+    <value>(no plan)</value>
+  </data>
+  <data name="NoSavedPassword" xml:space="preserve">
+    <value>The database "{0}" has no saved password: edit its registration.</value>
+  </data>
+  <data name="NoStatementAtCursor" xml:space="preserve">
+    <value>There is no statement where the cursor is.</value>
+  </data>
+  <data name="NothingToExport" xml:space="preserve">
+    <value>There is no result to export.</value>
+  </data>
+  <data name="NothingToReopen" xml:space="preserve">
+    <value>There are no closed queries to reopen.</value>
+  </data>
+  <data name="NothingToRun" xml:space="preserve">
+    <value>There is no statement to execute.</value>
+  </data>
+  <data name="NotRunCancelledInConfirmation" xml:space="preserve">
+    <value>Not executed (cancelled at the confirmation).</value>
+  </data>
+  <data name="ObjectCompile" xml:space="preserve">
+    <value>Compile</value>
+  </data>
+  <data name="ObjectNotCompiled" xml:space="preserve">
+    <value>● not compiled</value>
+  </data>
+  <data name="ObjectReload" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="ObjectReloadTip" xml:space="preserve">
+    <value>Read the DDL from the database again</value>
+  </data>
+  <data name="ObjectTabCompilable" xml:space="preserve">
+    <value>{0} {1}: edit and compile it (changes apply only when you compile).</value>
+  </data>
+  <data name="ObjectTabDdl" xml:space="preserve">
+    <value>DDL of {0} generated from the metadata, to view or copy: nothing runs from here.</value>
+  </data>
+  <data name="ObjectTabReadOnly" xml:space="preserve">
+    <value>Not run: the {0} tab shows its DDL to view or copy. To run something, copy it to a new query (Ctrl+T).</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="OpenTransactionsTitle" xml:space="preserve">
+    <value>Open transactions</value>
+  </data>
+  <data name="OpenTransactionTitle" xml:space="preserve">
+    <value>Open transaction</value>
+  </data>
+  <data name="OptionsAssistants" xml:space="preserve">
+    <value>Assistants (MCP)</value>
+  </data>
+  <data name="OptionsDataApply" xml:space="preserve">
+    <value>When applying changes in the Data tab</value>
+  </data>
+  <data name="OptionsDataApplyDirect" xml:space="preserve">
+    <value>Run them directly</value>
+  </data>
+  <data name="OptionsDataApplyNote" xml:space="preserve">
+    <value>Either way the same thing runs: everything together in a short transaction, checking that nobody changed the row. On production or with deletions, confirmation is still requested.</value>
+  </data>
+  <data name="OptionsDataApplyPreview" xml:space="preserve">
+    <value>Show the commands first (run them, copy them or take them to a query tab)</value>
+  </data>
+  <data name="OptionsDefaults" xml:space="preserve">
+    <value>Defaults</value>
+  </data>
+  <data name="OptionsDefaultsTip" xml:space="preserve">
+    <value>Resets every option to its default (nothing is saved until “OK”)</value>
+  </data>
+  <data name="OptionsEditor" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="OptionsEnvironmentColors" xml:space="preserve">
+    <value>Environment colors</value>
+  </data>
+  <data name="OptionsEnvironmentColorsNote" xml:space="preserve">
+    <value>In the database bar, the tabs and the tree. All of them read well with white text, and reds are kept for production only. Your own folders are colored from their menu in the tree.</value>
+  </data>
+  <data name="OptionsFont" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="OptionsFontSize" xml:space="preserve">
+    <value>Font size</value>
+  </data>
+  <data name="OptionsFormatUppercase" xml:space="preserve">
+    <value>When formatting, keywords in uppercase</value>
+  </data>
+  <data name="OptionsGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="OptionsHighlightLine" xml:space="preserve">
+    <value>Highlight the cursor line</value>
+  </data>
+  <data name="OptionsHistory" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="OptionsLanguage" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="OptionsLanguageNote" xml:space="preserve">
+    <value>Applies the next time FbStudio opens. Numbers and dates keep the Windows regional format.</value>
+  </data>
+  <data name="OptionsLineNumbers" xml:space="preserve">
+    <value>Show line numbers</value>
+  </data>
+  <data name="OptionsLockTimeout" xml:space="preserve">
+    <value>Wait for a locked record</value>
+  </data>
+  <data name="OptionsLockTimeoutNote" xml:space="preserve">
+    <value>If another transaction has locked the record being modified, the write waits up to this long and then fails, instead of leaving the tab hanging. Applies to transactions opened from now on.</value>
+  </data>
+  <data name="OptionsMonitor" xml:space="preserve">
+    <value>Monitoring</value>
+  </data>
+  <data name="OptionsOatDanger" xml:space="preserve">
+    <value>and in red if open for more than</value>
+  </data>
+  <data name="OptionsOatIgnoreMaintenance" xml:space="preserve">
+    <value>Do not alarm if the OAT belongs to a backup or a sweep (gbak, gfix, nbackup): it is reported without color</value>
+  </data>
+  <data name="OptionsOatNote" xml:space="preserve">
+    <value>There is always an OAT while transactions are open; what matters is how long it lasts. A gbak backup or a sweep keeps it open while they run.</value>
+  </data>
+  <data name="OptionsOatWarn" xml:space="preserve">
+    <value>OAT in amber if open for more than</value>
+  </data>
+  <data name="OptionsQueries" xml:space="preserve">
+    <value>Queries</value>
+  </data>
+  <data name="OptionsRestoreTabs" xml:space="preserve">
+    <value>On close, remember the open queries and reopen them</value>
+  </data>
+  <data name="OptionsRestoreTabsTip" xml:space="preserve">
+    <value>Each query with its database and text (encrypted like the history); a .sql file is read again from the file.</value>
+  </data>
+  <data name="OptionsRetention" xml:space="preserve">
+    <value>Keep statements for</value>
+  </data>
+  <data name="OptionsRetentionNote" xml:space="preserve">
+    <value>When the period is shortened, older statements are deleted right away. History SQL and errors are stored encrypted (with the system account on Windows, with the keychain on Linux and macOS).</value>
+  </data>
+  <data name="OptionsRowLimit" xml:space="preserve">
+    <value>Rows a SELECT fetches</value>
+  </data>
+  <data name="OptionsRowLimitNote" xml:space="preserve">
+    <value>This is the value FbStudio starts with. The toolbar selector changes it only until the application closes. Exporting “all rows” has no limit.</value>
+  </data>
+  <data name="OptionsScriptContinue" xml:space="preserve">
+    <value>Continue with the next statement</value>
+  </data>
+  <data name="OptionsScriptNote" xml:space="preserve">
+    <value>In production the script always stops, and a SET BAIL ON or OFF written in the script rules from its line. When it stops, what the script left uncommitted is undone (what its COMMITs confirmed stays). When it goes on, the failing statement is undone by itself and the rest waits for Commit or Rollback. It can also be changed from the Query menu.</value>
+  </data>
+  <data name="OptionsScriptOnError" xml:space="preserve">
+    <value>On an error in a script (Development and Test)</value>
+  </data>
+  <data name="OptionsScriptStop" xml:space="preserve">
+    <value>Stop at the first error</value>
+  </data>
+  <data name="OptionsScrollPastEnd" xml:space="preserve">
+    <value>Allow scrolling past the last line</value>
+  </data>
+  <data name="OptionsShowFolding" xml:space="preserve">
+    <value>Fold blocks (BEGIN…END, CASE, parentheses and long comments) with margin markers</value>
+  </data>
+  <data name="OptionsTabSize" xml:space="preserve">
+    <value>Tab width</value>
+  </data>
+  <data name="OptionsTabsToSpaces" xml:space="preserve">
+    <value>Tab inserts spaces (not a tab character)</value>
+  </data>
+  <data name="OptionsTemplateAbbreviation" xml:space="preserve">
+    <value>Abbreviation</value>
+  </data>
+  <data name="OptionsTemplateAdd" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="OptionsTemplateDefaults" xml:space="preserve">
+    <value>The defaults</value>
+  </data>
+  <data name="OptionsTemplateDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="OptionsTemplateName" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="OptionsTemplateNew" xml:space="preserve">
+    <value>new</value>
+  </data>
+  <data name="OptionsTemplates" xml:space="preserve">
+    <value>Templates</value>
+  </data>
+  <data name="OptionsTemplatesNote" xml:space="preserve">
+    <value>Type the abbreviation and Tab, or Ctrl+J to pick from the list. ${cursor} marks where the cursor goes.</value>
+  </data>
+  <data name="OptionsTemplateText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="OptionsTheme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="OptionsThemeNote" xml:space="preserve">
+    <value>“Same as Windows” follows the light or dark mode set in Windows (Settings → Personalization → Colors).</value>
+  </data>
+  <data name="OptionsTitle" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="OptionsTransactionDanger" xml:space="preserve">
+    <value>…and red, with a notice, after</value>
+  </data>
+  <data name="OptionsTransactionNote" xml:space="preserve">
+    <value>The database bar shows how long the tab's transaction has been open. With several people, a forgotten transaction holds back the OAT and the server's garbage collection.</value>
+  </data>
+  <data name="OptionsTransactionWarn" xml:space="preserve">
+    <value>Open write transaction: amber after</value>
+  </data>
+  <data name="OptionsZoom" xml:space="preserve">
+    <value>Ctrl + mouse wheel enlarges or shrinks the font (Ctrl+0 resets it to the chosen size)</value>
+  </data>
+  <data name="ParamsCancelled" xml:space="preserve">
+    <value>Not run: the parameters were cancelled.</value>
+  </data>
+  <data name="ParamsHint" xml:space="preserve">
+    <value>Text without quotes; dates like 2026-10-22; numbers with a decimal point.</value>
+  </data>
+  <data name="ParamsNull" xml:space="preserve">
+    <value>NULL</value>
+  </data>
+  <data name="ParamsOnlySingle" xml:space="preserve">
+    <value>Parameters (? or :name) are asked for when running a single statement: select it, or put the cursor on it and press Ctrl+Enter.</value>
+  </data>
+  <data name="ParamsRun" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="ParamsTitle" xml:space="preserve">
+    <value>Query parameters</value>
+  </data>
+  <data name="ParamsUnnamed" xml:space="preserve">
+    <value>Parameter {0}</value>
+  </data>
+  <data name="PasswordsNotSaved" xml:space="preserve">
+    <value>No system keyring: passwords are remembered only while FbStudio is open and the history is not saved. On Linux, install GNOME Keyring or KWallet and libsecret-tools.</value>
+  </data>
+  <data name="PendingChanges" xml:space="preserve">
+    <value>uncompiled changes</value>
+  </data>
+  <data name="PendingData" xml:space="preserve">
+    <value>unapplied data</value>
+  </data>
+  <data name="PendingTransaction" xml:space="preserve">
+    <value>open transaction</value>
+  </data>
+  <data name="PendingUnsaved" xml:space="preserve">
+    <value>unsaved changes</value>
+  </data>
+  <data name="PickDatabaseFixedTip" xml:space="preserve">
+    <value>This tab belongs to this database and can't be changed. For another database, open a query (Ctrl+T).</value>
+  </data>
+  <data name="PickDatabaseInTree" xml:space="preserve">
+    <value>Pick a database in the tree (or double-click it).</value>
+  </data>
+  <data name="PickDatabaseNoProfiles" xml:space="preserve">
+    <value>No registered databases</value>
+  </data>
+  <data name="PickDatabaseRunningTip" xml:space="preserve">
+    <value>It is running: wait for it to finish (or cancel it) to change the database.</value>
+  </data>
+  <data name="PickDatabaseTip" xml:space="preserve">
+    <value>Choose the database this query runs on. It connects when you run it.</value>
+  </data>
+  <data name="PickDatabaseTransactionTip" xml:space="preserve">
+    <value>It has an open transaction: Commit or Rollback to change the database.</value>
+  </data>
+  <data name="PlanDetailed" xml:space="preserve">
+    <value>Detailed plan</value>
+  </data>
+  <data name="PlanFullScanWarning" xml:space="preserve">
+    <value>⚠ full scan of {0} (no index): it may take a while</value>
+  </data>
+  <data name="PlanOnlyDone" xml:space="preserve">
+    <value>Plan without running: nothing was fetched or changed.</value>
+  </data>
+  <data name="PlanOnlyNotApplicable" xml:space="preserve">
+    <value>The plan is for SELECT, INSERT, UPDATE, DELETE, MERGE and EXECUTE: this statement has none.</value>
+  </data>
+  <data name="PlanOnlyPreparing" xml:space="preserve">
+    <value>Preparing the statement to see its plan…</value>
+  </data>
+  <data name="PlanTab" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="ProfileAssistantAccess" xml:space="preserve">
+    <value>Available to AI assistants (MCP)</value>
+  </data>
+  <data name="ProfileAssistantAccessTip" xml:space="preserve">
+    <value>An AI assistant connected to FbStudio through MCP can see the structure of this database. Never table data, and no changes.</value>
+  </data>
+  <data name="ProfileDatabase" xml:space="preserve">
+    <value>Database (alias or path)</value>
+  </data>
+  <data name="ProfileDeleteConfirm" xml:space="preserve">
+    <value>The registration «{0}» and its password saved on this computer are deleted. The database is not touched.</value>
+  </data>
+  <data name="ProfileDeleteYes" xml:space="preserve">
+    <value>Delete the registration</value>
+  </data>
+  <data name="ProfileDeleted" xml:space="preserve">
+    <value>The registration “{0}” was deleted.</value>
+  </data>
+  <data name="ProfileEnvironment" xml:space="preserve">
+    <value>Environment</value>
+  </data>
+  <data name="ProfileFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="ProfileFolderNone" xml:space="preserve">
+    <value>(no folder: environment group)</value>
+  </data>
+  <data name="ProfileFolderPick" xml:space="preserve">
+    <value>Pick an existing folder</value>
+  </data>
+  <data name="ProfileFolderPlaceholder" xml:space="preserve">
+    <value>Type a new one or pick one with ▾ (empty: by environment)</value>
+  </data>
+  <data name="ProfileMissingData" xml:space="preserve">
+    <value>Missing data: name, server, database and user are required.</value>
+  </data>
+  <data name="ProfileName" xml:space="preserve">
+    <value>Name (alias)</value>
+  </data>
+  <data name="ProfileNoPassword" xml:space="preserve">
+    <value>The password is missing.</value>
+  </data>
+  <data name="ProfilePassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="ProfilePasswordMissing" xml:space="preserve">
+    <value>(password missing)</value>
+  </data>
+  <data name="ProfilePasswordUnchanged" xml:space="preserve">
+    <value>(unchanged)</value>
+  </data>
+  <data name="ProfilePort" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="ProfileProductionRequiresCrypt" xml:space="preserve">
+    <value>In production, encryption becomes «Required»: if the server does not accept it, it will not connect. Test the connection before saving.</value>
+  </data>
+  <data name="ProfileReadOnly" xml:space="preserve">
+    <value>Read-only (blocks DML, DDL and EXECUTE)</value>
+  </data>
+  <data name="ProfileRole" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="ProfileSaved" xml:space="preserve">
+    <value>Saved.</value>
+  </data>
+  <data name="ProfileSavedMessage" xml:space="preserve">
+    <value>The registration of “{0}” was saved.</value>
+  </data>
+  <data name="ProfileSavedTitle" xml:space="preserve">
+    <value>Registration saved</value>
+  </data>
+  <data name="ProfileSaveHistory" xml:space="preserve">
+    <value>Keep statement history (encrypted; the number of days is set in Options)</value>
+  </data>
+  <data name="ProfilesDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="ProfileServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="ProfilesNew" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="ProfilesSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="ProfilesTest" xml:space="preserve">
+    <value>Test connection</value>
+  </data>
+  <data name="ProfilesTitle" xml:space="preserve">
+    <value>Registered databases</value>
+  </data>
+  <data name="ProfileTesting" xml:space="preserve">
+    <value>Testing…</value>
+  </data>
+  <data name="ProfileUser" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="ProfileWireCrypt" xml:space="preserve">
+    <value>Connection encryption</value>
+  </data>
+  <data name="QueryPickDatabase" xml:space="preserve">
+    <value>This query has no database: pick one in the banner above or double-click one in the tree.</value>
+  </data>
+  <data name="QueryTabTitle" xml:space="preserve">
+    <value>Query {0}</value>
+  </data>
+  <data name="ReadingDdl" xml:space="preserve">
+    <value>Reading the DDL of {0}…</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Ready. F9 executes the selection or the whole editor, Ctrl+Enter the statement at the cursor; Esc cancels.</value>
+  </data>
+  <data name="Receiving" xml:space="preserve">
+    <value>Receiving… {0:N0} rows · {1:N1} s</value>
+  </data>
+  <data name="RegisterFirst" xml:space="preserve">
+    <value>Register a database first (the “Register” button).</value>
+  </data>
+  <data name="ReloadDiscardChanges" xml:space="preserve">
+    <value>“{0}” has uncompiled changes. If you reload, they are lost.</value>
+  </data>
+  <data name="ReplaceAll" xml:space="preserve">
+    <value>Replace all</value>
+  </data>
+  <data name="ReplacedCount" xml:space="preserve">
+    <value>{0} replaced</value>
+  </data>
+  <data name="ReplaceOne" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="ReplacePlaceholder" xml:space="preserve">
+    <value>Replace with</value>
+  </data>
+  <data name="RestartLater" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>Restart now</value>
+  </data>
+  <data name="ResultsTab" xml:space="preserve">
+    <value>Results</value>
+  </data>
+  <data name="RollbackDone" xml:space="preserve">
+    <value>Rollback done: the changes were discarded.</value>
+  </data>
+  <data name="RoutineSqlNotFound" xml:space="preserve">
+    <value>{0} was not found in the metadata: it may no longer exist (reload the metadata).</value>
+  </data>
+  <data name="RowCountFormat" xml:space="preserve">
+    <value>{0:N0} rows</value>
+  </data>
+  <data name="RowsAffected" xml:space="preserve">
+    <value>{0:N0} rows affected</value>
+  </data>
+  <data name="RowScriptCopied" xml:space="preserve">
+    <value>{0} row(s) copied as {1} ({2}).</value>
+  </data>
+  <data name="RowScriptGuessedTable" xml:space="preserve">
+    <value>The query's table was not recognized: change "{0}" when pasting.</value>
+  </data>
+  <data name="RowScriptKeyMissing" xml:space="preserve">
+    <value>The result does not include the whole key of {0} (missing {1}): add it to the SELECT to copy as UPDATE.</value>
+  </data>
+  <data name="RowScriptNoColumns" xml:space="preserve">
+    <value>No column of the result belongs to {0}: there is nothing to copy.</value>
+  </data>
+  <data name="RowScriptNoKey" xml:space="preserve">
+    <value>{0} has no primary key: the UPDATE's WHERE cannot be built.</value>
+  </data>
+  <data name="RowScriptNoRows" xml:space="preserve">
+    <value>No rows selected.</value>
+  </data>
+  <data name="RowScriptNoTable" xml:space="preserve">
+    <value>The query's table is not recognized: copying as UPDATE needs the table and its key (the table's Data tab always has them).</value>
+  </data>
+  <data name="RowScriptNothingToSet" xml:space="preserve">
+    <value>Only key columns: there is nothing to update.</value>
+  </data>
+  <data name="RowScriptSkipped" xml:space="preserve">
+    <value>Without {0}: not table columns, or computed.</value>
+  </data>
+  <data name="RowsIn" xml:space="preserve">
+    <value>{0:N0} rows in {1:N1} s</value>
+  </data>
+  <data name="RowViewColumn" xml:space="preserve">
+    <value>Column</value>
+  </data>
+  <data name="RowViewPosition" xml:space="preserve">
+    <value>Row {0:N0} of {1:N0}</value>
+  </data>
+  <data name="RowViewTitle" xml:space="preserve">
+    <value>Row {0} of {1}</value>
+  </data>
+  <data name="RowViewType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="RowViewValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="RunAnyway" xml:space="preserve">
+    <value>Run anyway</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Executing {0}…</value>
+  </data>
+  <data name="RunningWaiting" xml:space="preserve">
+    <value>Executing {0}… {1:N0} s · Esc cancels</value>
+  </data>
+  <data name="SaveLog" xml:space="preserve">
+    <value>Save log…</value>
+  </data>
+  <data name="SaveLogTip" xml:space="preserve">
+    <value>Saves these messages to a text file, with the date and the database.</value>
+  </data>
+  <data name="SaveLogTitle" xml:space="preserve">
+    <value>Save the log</value>
+  </data>
+  <data name="SchemaScriptAreaHeader" xml:space="preserve">
+    <value>-- Only area "{0}": its objects and what they use; {1} foreign keys to tables outside are left out.</value>
+  </data>
+  <data name="SchemaScriptAreaMissing" xml:space="preserve">
+    <value>Area "{0}" is no longer in this database.</value>
+  </data>
+  <data name="SchemaScriptAreaShort" xml:space="preserve">
+    <value>area "{0}"</value>
+  </data>
+  <data name="SchemaScriptAreaTip" xml:space="preserve">
+    <value>With an area: its objects, the domains they use and their permissions; foreign keys to tables outside are left out, so it runs on an empty database.</value>
+  </data>
+  <data name="SchemaScriptCancelled" xml:space="preserve">
+    <value>Script cancelled.</value>
+  </data>
+  <data name="SchemaScriptCopied" xml:space="preserve">
+    <value>Script copied.</value>
+  </data>
+  <data name="SchemaScriptDialogNote" xml:space="preserve">
+    <value>Reads the database in a read-only transaction: it blocks nobody. On a large database it is thousands of short queries and may take a while.</value>
+  </data>
+  <data name="SchemaScriptDialogText" xml:space="preserve">
+    <value>What to include in the script of {0}:</value>
+  </data>
+  <data name="SchemaScriptDialogTitle" xml:space="preserve">
+    <value>Database script</value>
+  </data>
+  <data name="SchemaScriptDomains" xml:space="preserve">
+    <value>Domains</value>
+  </data>
+  <data name="SchemaScriptDone" xml:space="preserve">
+    <value>Script ready: {0:N0} objects, {1:N0} lines in {2:0.0} s. Save or copy it; run it on an empty database.</value>
+  </data>
+  <data name="SchemaScriptExceptions" xml:space="preserve">
+    <value>Exceptions</value>
+  </data>
+  <data name="SchemaScriptFailed" xml:space="preserve">
+    <value>Could not build the script: {0}</value>
+  </data>
+  <data name="SchemaScriptFunctions" xml:space="preserve">
+    <value>Functions (PSQL and UDF)</value>
+  </data>
+  <data name="SchemaScriptGenerate" xml:space="preserve">
+    <value>Generate</value>
+  </data>
+  <data name="SchemaScriptGeneratedAt" xml:space="preserve">
+    <value>Generated at {0:HH:mm} · {1:N0} objects</value>
+  </data>
+  <data name="SchemaScriptGenerators" xml:space="preserve">
+    <value>Generators</value>
+  </data>
+  <data name="SchemaScriptGeneratorValues" xml:space="preserve">
+    <value>with their current value</value>
+  </data>
+  <data name="SchemaScriptIntro" xml:space="preserve">
+    <value>Script to recreate the database in an empty one (extract the metadata).</value>
+  </data>
+  <data name="SchemaScriptOnlyArea" xml:space="preserve">
+    <value>Only area "{0}"</value>
+  </data>
+  <data name="SchemaScriptOpen" xml:space="preserve">
+    <value>Open in a tab without database</value>
+  </data>
+  <data name="SchemaScriptOpenTip" xml:space="preserve">
+    <value>Takes it to a query tab without a database: double-click the EMPTY database in the tree where it should run.</value>
+  </data>
+  <data name="SchemaScriptPackages" xml:space="preserve">
+    <value>Packages</value>
+  </data>
+  <data name="SchemaScriptPickDatabase" xml:space="preserve">
+    <value>Pick a database in the tree to get its script.</value>
+  </data>
+  <data name="SchemaScriptPickTarget" xml:space="preserve">
+    <value>Script without a database: double-click the EMPTY database where you want to run it (on the same database it would fail or overwrite objects).</value>
+  </data>
+  <data name="SchemaScriptPrivileges" xml:space="preserve">
+    <value>Privileges (GRANT)</value>
+  </data>
+  <data name="SchemaScriptProcedures" xml:space="preserve">
+    <value>Procedures</value>
+  </data>
+  <data name="SchemaScriptProgress" xml:space="preserve">
+    <value>Reading {0:N0} of {1:N0}: {2}</value>
+  </data>
+  <data name="SchemaScriptQueryTitle" xml:space="preserve">
+    <value>Script of {0}</value>
+  </data>
+  <data name="SchemaScriptReading" xml:space="preserve">
+    <value>Reading the database objects…</value>
+  </data>
+  <data name="SchemaScriptRegenerate" xml:space="preserve">
+    <value>Generate again…</value>
+  </data>
+  <data name="SchemaScriptRegenerateTip" xml:space="preserve">
+    <value>Pick again what to include and read the database again.</value>
+  </data>
+  <data name="SchemaScriptRoles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="SchemaScriptSave" xml:space="preserve">
+    <value>Save as…</value>
+  </data>
+  <data name="SchemaScriptSaved" xml:space="preserve">
+    <value>Script saved to {0}</value>
+  </data>
+  <data name="SchemaScriptSaveTip" xml:space="preserve">
+    <value>Saves the script to a .sql file (UTF-8).</value>
+  </data>
+  <data name="SchemaScriptSaveTitle" xml:space="preserve">
+    <value>Save the database script</value>
+  </data>
+  <data name="SchemaScriptTables" xml:space="preserve">
+    <value>Tables (with keys, CHECKs and indexes)</value>
+  </data>
+  <data name="SchemaScriptTabTitle" xml:space="preserve">
+    <value>Database script</value>
+  </data>
+  <data name="SchemaScriptTriggers" xml:space="preserve">
+    <value>Triggers</value>
+  </data>
+  <data name="SchemaScriptViews" xml:space="preserve">
+    <value>Views</value>
+  </data>
+  <data name="SchemaScriptWholeDatabase" xml:space="preserve">
+    <value>The whole database</value>
+  </data>
+  <data name="ScopeSelectionLine" xml:space="preserve">
+    <value>only the selection was executed (line {0})</value>
+  </data>
+  <data name="ScopeSelectionLines" xml:space="preserve">
+    <value>only the selection was executed (lines {0} to {1})</value>
+  </data>
+  <data name="ScopeStatement" xml:space="preserve">
+    <value>only the statement at the cursor was executed (line {0})</value>
+  </data>
+  <data name="ScriptBailOffProduction" xml:space="preserve">
+    <value>Line {0}: {1}: from there on the script goes on even if there are errors.</value>
+  </data>
+  <data name="ScriptBlocked" xml:space="preserve">
+    <value>Blocked (no statement of the script was executed): {0}</value>
+  </data>
+  <data name="ScriptByKeyword" xml:space="preserve">
+    <value>{0}: {1:N0} statements · {2:N0} rows</value>
+  </data>
+  <data name="ScriptCancelled" xml:space="preserve">
+    <value>cancelled</value>
+  </data>
+  <data name="ScriptCancelledInConfirmation" xml:space="preserve">
+    <value>The script was not executed (cancelled at the confirmation).</value>
+  </data>
+  <data name="ScriptEndedAt" xml:space="preserve">
+    <value>ended at the {1} on line {0}</value>
+  </data>
+  <data name="ScriptErrorAt" xml:space="preserve">
+    <value>1 with an error (line {0})</value>
+  </data>
+  <data name="ScriptErrorsAt" xml:space="preserve">
+    <value>{0} with errors (lines {1})</value>
+  </data>
+  <data name="ScriptFailedInside" xml:space="preserve">
+    <value>Error on line {2}, inside the {1} that starts on line {0}:</value>
+  </data>
+  <data name="ScriptFailedStatement" xml:space="preserve">
+    <value>Error in the statement on line {0} ({1}):</value>
+  </data>
+  <data name="ScriptFileEmpty" xml:space="preserve">
+    <value>{0} has no statements to run.</value>
+  </data>
+  <data name="ScriptFileHistory" xml:space="preserve">
+    <value>-- Script from file {0} ({1:N0} statements)</value>
+  </data>
+  <data name="ScriptFileReadFailed" xml:space="preserve">
+    <value>Could not read {0}: {1}</value>
+  </data>
+  <data name="ScriptFromFile" xml:space="preserve">
+    <value>from file {0}</value>
+  </data>
+  <data name="ScriptGridless" xml:space="preserve">
+    <value>no grid</value>
+  </data>
+  <data name="ScriptGridlessAuto" xml:space="preserve">
+    <value>no grid: more than {0} statements</value>
+  </data>
+  <data name="ScriptIsqlRejected" xml:space="preserve">
+    <value>No statement was run: {1} (line {0}) is an isql command FbStudio doesn't run.</value>
+  </data>
+  <data name="ScriptIsqlSkipped" xml:space="preserve">
+    <value>isql commands not run: {0}</value>
+  </data>
+  <data name="ScriptLimitReached" xml:space="preserve">
+    <value> (limit reached)</value>
+  </data>
+  <data name="ScriptLineReason" xml:space="preserve">
+    <value>Line {0}: {1}</value>
+  </data>
+  <data name="ScriptLogCancelled" xml:space="preserve">
+    <value>■ line {0} · {1}: cancelled</value>
+  </data>
+  <data name="ScriptLogError" xml:space="preserve">
+    <value>✗ line {0} · {1}: {2}</value>
+  </data>
+  <data name="ScriptLogIsql" xml:space="preserve">
+    <value>ℹ line {0} · {1}</value>
+  </data>
+  <data name="ScriptLogOk" xml:space="preserve">
+    <value>✓ line {0} · {1}</value>
+  </data>
+  <data name="ScriptModifiesProduction" xml:space="preserve">
+    <value>The script has {0} statement(s) that modify PRODUCTION ({1}).</value>
+  </data>
+  <data name="ScriptNoAutoCommit" xml:space="preserve">
+    <value>scripts don't use autocommit</value>
+  </data>
+  <data name="ScriptNothingPending" xml:space="preserve">
+    <value>nothing of the script was left pending</value>
+  </data>
+  <data name="ScriptNothingPendingAfterCommit" xml:space="preserve">
+    <value>Nothing was left pending: what came before was already committed by the COMMIT on line {0}.</value>
+  </data>
+  <data name="ScriptNothingPendingDetail" xml:space="preserve">
+    <value>Nothing of the script was left uncommitted.</value>
+  </data>
+  <data name="ScriptNoWhere" xml:space="preserve">
+    <value>Line {0}: {1} without WHERE (affects ALL rows).</value>
+  </data>
+  <data name="ScriptProgress" xml:space="preserve">
+    <value>Script: statement {0} of {1} ({2}, line {3})…</value>
+  </data>
+  <data name="ScriptProgressFast" xml:space="preserve">
+    <value>Script: {0:N0} of {1:N0} ({2:P0}) · {3} with errors · Esc cancels</value>
+  </data>
+  <data name="ScriptRoutineInTransaction" xml:space="preserve">
+    <value>Line {0}: uses {1} inside the open write transaction (if it changes data, that stays in the transaction).</value>
+  </data>
+  <data name="ScriptRows" xml:space="preserve">
+    <value>{0}: {1:N0} rows</value>
+  </data>
+  <data name="ScriptRowsCounted" xml:space="preserve">
+    <value>{0}: {1:N0} rows (not shown without the grid)</value>
+  </data>
+  <data name="ScriptStopped" xml:space="preserve">
+    <value>stopped by an error</value>
+  </data>
+  <data name="ScriptStoppedAtLine" xml:space="preserve">
+    <value>stopped by an error at line {0}</value>
+  </data>
+  <data name="ScriptSummary" xml:space="preserve">
+    <value>Script: {0} of {1} statements in {2:N1} s</value>
+  </data>
+  <data name="ScriptUndoFailed" xml:space="preserve">
+    <value>The script's pending work could not be undone ({0}): the transaction is still open; do a Rollback.</value>
+  </data>
+  <data name="ScriptUndoFailedShort" xml:space="preserve">
+    <value>could not undo the pending work</value>
+  </data>
+  <data name="ScriptUndone" xml:space="preserve">
+    <value>the script's pending work was undone</value>
+  </data>
+  <data name="ScriptUndoneAfterCommit" xml:space="preserve">
+    <value>What the script did after the COMMIT on line {0} was undone; what came before was already committed.</value>
+  </data>
+  <data name="ScriptUndoneAll" xml:space="preserve">
+    <value>Everything the script did was undone: it hadn't committed anything.</value>
+  </data>
+  <data name="ScriptUndoneKeptBefore" xml:space="preserve">
+    <value>What the script did was undone; what was already pending before it started is still in the open transaction.</value>
+  </data>
+  <data name="SearchAreaAll" xml:space="preserve">
+    <value>All areas</value>
+  </data>
+  <data name="SearchAreaColumn" xml:space="preserve">
+    <value>column</value>
+  </data>
+  <data name="SearchAreaDescription" xml:space="preserve">
+    <value>description</value>
+  </data>
+  <data name="SearchAreaFiltered" xml:space="preserve">
+    <value>Area “{1}”: {0}</value>
+  </data>
+  <data name="SearchAreaLabel" xml:space="preserve">
+    <value>Area:</value>
+  </data>
+  <data name="SearchAreaName" xml:space="preserve">
+    <value>name</value>
+  </data>
+  <data name="SearchAreaSource" xml:space="preserve">
+    <value>source</value>
+  </data>
+  <data name="SearchAreaTip" xml:space="preserve">
+    <value>Show only what is in an area</value>
+  </data>
+  <data name="SearchAtLine" xml:space="preserve">
+    <value>line {0}</value>
+  </data>
+  <data name="SearchCancelled" xml:space="preserve">
+    <value>Search cancelled.</value>
+  </data>
+  <data name="SearchFailed" xml:space="preserve">
+    <value>Search failed: {0}</value>
+  </data>
+  <data name="SearchInColumns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="SearchInDescriptions" xml:space="preserve">
+    <value>Descriptions</value>
+  </data>
+  <data name="SearchInNames" xml:space="preserve">
+    <value>Object names</value>
+  </data>
+  <data name="SearchInSources" xml:space="preserve">
+    <value>Sources (procedures, triggers, views, functions, packages)</value>
+  </data>
+  <data name="SearchIntro" xml:space="preserve">
+    <value>Search for text in procedures, triggers, views, functions, names, columns and descriptions.</value>
+  </data>
+  <data name="SearchMatches" xml:space="preserve">
+    <value>{0:N0} matches</value>
+  </data>
+  <data name="SearchNoResults" xml:space="preserve">
+    <value>No results for “{0}”.</value>
+  </data>
+  <data name="SearchObjects" xml:space="preserve">
+    <value>{0:N0} objects</value>
+  </data>
+  <data name="SearchOneMatch" xml:space="preserve">
+    <value>1 match</value>
+  </data>
+  <data name="SearchOneObject" xml:space="preserve">
+    <value>1 object</value>
+  </data>
+  <data name="SearchPickDatabase" xml:space="preserve">
+    <value>Pick a database: double-click it in the tree on the left.</value>
+  </data>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>Text to search (case-insensitive): SALES_ORDERS, GEN_ID(, created_at…</value>
+  </data>
+  <data name="SearchRunning" xml:space="preserve">
+    <value>Searching for “{0}” in {1}…</value>
+  </data>
+  <data name="SearchSummary" xml:space="preserve">
+    <value>{0:N0} matches in {1:N0} objects ({2:N1} s). Double-click: open the object at the line.</value>
+  </data>
+  <data name="SearchTabTitle" xml:space="preserve">
+    <value>Search “{0}”</value>
+  </data>
+  <data name="SearchTooShort" xml:space="preserve">
+    <value>Type at least 2 characters.</value>
+  </data>
+  <data name="Seconds" xml:space="preserve">
+    <value>seconds</value>
+  </data>
+  <data name="SessionRestored" xml:space="preserve">
+    <value>Reopened {0} queries from last time.</value>
+  </data>
+  <data name="ShortcutsHelp" xml:space="preserve">
+    <value>F9 (or F5)              Execute the selection; without a selection, the WHOLE editor:
+                        several statements run in order and stop at the first error (or continue: Query menu);
+                        a COMMIT or ROLLBACK written in the script is executed
+                        (in the tab of a procedure, trigger, view or function: compile it)
+Ctrl+Enter              Execute only the statement where the cursor is
+Ctrl+F9                 Run as a script, without the grid (long scripts: thousands of INSERT or UPDATE)
+Ctrl+Shift+E            Show the plan of the statement without running it
+Esc                     Cancel the execution
+Ctrl+Alt+C / Ctrl+Alt+R Commit / Rollback
+F1                      The manual, at the chapter for what you are using
+
+In the editor:
+Ctrl+Space              Autocomplete (after JOIN, the tables related by FK first)
+Ctrl+J                  Insert a template (or type its abbreviation and Tab)
+Ctrl+Shift+L            Format SQL (also procedures, triggers and EXECUTE BLOCK)
+F12 or Ctrl+click       Open the object whose name is under the cursor
+Ctrl+F / Ctrl+H         Find / replace (F3 and Shift+F3: next and previous; Tab: between both fields)
+Ctrl+/                  Comment or uncomment lines (on a Spanish keyboard, Ctrl + the «-» key)
+Ctrl+D                  Duplicate the line or the selection
+Alt+↑ / Alt+↓           Move the lines up or down
+Ctrl+Shift+U / Ctrl+U   Make uppercase / lowercase
+Ctrl+G                  Go to line
+Ctrl+O / Ctrl+S         Open / save a .sql file (Ctrl+Shift+S: save as)
+Ctrl+wheel / Ctrl+0     Enlarge or shrink the editor font / reset it to the Options size
+Ctrl+1 … Ctrl+5         Results, Plan, Statistics, History, Messages
+Ctrl+6                  Dependencies (in an object tab)
+Ctrl+7                  Data (in a table or view tab)
+
+Tabs (each with its own database and transaction):
+Ctrl+T                  New tab, on the database you touched last
+Ctrl+Shift+T            Reopen the last closed query
+Ctrl+W (or Ctrl+F4)     Close the tab (middle click too)
+Ctrl+Tab                Go to the next one (Ctrl+Shift+Tab: the previous one)
+Ctrl+Shift+F            Search metadata (sources, names, columns, descriptions)
+F9 in the monitor       Refresh (Tools → Monitoring)
+
+In the grid:
+Click a header           Sort (again: reverse; Ctrl+click: remove)
+"Filter" row             Click and type: text, PÉREZ*, &gt;100, 2026-07-01, null
+Drag a header            Onto the panel above to group
+Right-click the footer   Choose totals (sum, average, min., max., count)
+Ctrl+C / Ctrl+Shift+C    Copy cell / row with headers (with several rows
+                         selected, Ctrl+C copies them all)
+Shift+click, Ctrl+click  Select a range of rows / add single rows
+Ctrl+A                   Select all rows
+Ctrl+F                   Search the results (Enter and Shift+Enter: next and previous)
+Double-click             See the whole value of the cell (in Results)
+Right-click              Copy (also as INSERT, Markdown or IN), view the row vertically, chart
+
+In the Data tab (nothing is saved until “Apply”):
+Double-click, F2, type    Edit the cell (Enter saves and moves down, Tab moves right, Esc cancels)
+Del                      Mark or unmark the selected rows for deletion
+Right-click              “Set to NULL”, “Undo the row's changes”
+
+In the tree:
+Double-click a database  Connect and use it in the tab
+Double-click an object   Open its DDL in a tab (procedures, triggers,
+                         views and functions are edited and compiled there)
+Double-click a column    Insert the name into the editor
+Drag to the editor       Write the name of the table, object or column where it is dropped</value>
+  </data>
+  <data name="ShortcutsTitle" xml:space="preserve">
+    <value>Keyboard shortcuts</value>
+  </data>
+  <data name="SignatureFunction" xml:space="preserve">
+    <value>function</value>
+  </data>
+  <data name="SignatureProcedure" xml:space="preserve">
+    <value>procedure</value>
+  </data>
+  <data name="StartHintText" xml:space="preserve">
+    <value>Double-click a database in the tree to connect: a query tab opens for it. Right-click the database for monitoring, metadata search and more.</value>
+  </data>
+  <data name="StartHintTitle" xml:space="preserve">
+    <value>No tabs open</value>
+  </data>
+  <data name="StatementDone" xml:space="preserve">
+    <value>{0} done</value>
+  </data>
+  <data name="StatementTook" xml:space="preserve">
+    <value>{0}: {1} in {2:N0} ms</value>
+  </data>
+  <data name="StatsCancelLatency" xml:space="preserve">
+    <value>Cancel latency: {0:N0} ms</value>
+  </data>
+  <data name="StatsCounts" xml:space="preserve">
+    <value>Rows fetched: {0:N0} · affected: {1} · fetches: {2:N0} · page reads: {3:N0} · writes: {4:N0}</value>
+  </data>
+  <data name="StatsCountsNoTotals" xml:space="preserve">
+    <value>Rows fetched: {0:N0} · affected: {1} · fetches, page reads and writes: no data</value>
+  </data>
+  <data name="StatsNoData" xml:space="preserve">
+    <value>  (no data)</value>
+  </data>
+  <data name="StatsReadsByTable" xml:space="preserve">
+    <value>Reads per table (MON$TABLE_STATS):</value>
+  </data>
+  <data name="StatsSequentialRead" xml:space="preserve">
+    <value>   ⚠ sequential read (no index)</value>
+  </data>
+  <data name="StatsServerMissing" xml:space="preserve">
+    <value>⚠ The server's statistics (monitoring tables) couldn't be read; the statement ran anyway.</value>
+  </data>
+  <data name="StatsTab" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="StatsTableLine" xml:space="preserve">
+    <value>  {0,-32} indexed {1,12:N0}   non-indexed {2,12:N0}</value>
+  </data>
+  <data name="StatsTimes" xml:space="preserve">
+    <value>Prepare: {0:N0} ms · first row: {1:N0} ms · total: {2:N2} s</value>
+  </data>
+  <data name="TabCloseTip" xml:space="preserve">
+    <value>Close (Ctrl+W)</value>
+  </data>
+  <data name="TabDatabaseChanged" xml:space="preserve">
+    <value>— At {2:HH:mm} the query moved from {0} to {1}.</value>
+  </data>
+  <data name="TabDatabaseIs" xml:space="preserve">
+    <value>Database of this tab: {0}. F9 executes.</value>
+  </data>
+  <data name="TabDatabaseSet" xml:space="preserve">
+    <value>— At {1:HH:mm} the query moved to {0}.</value>
+  </data>
+  <data name="TabDetached" xml:space="preserve">
+    <value>— Disconnected from {0} at {1:HH:mm}. The query was left without a database, with its text.</value>
+  </data>
+  <data name="TabDetachedRolledBack" xml:space="preserve">
+    <value>— Disconnected from {0} at {1:HH:mm}: what had not been committed was undone (rollback). The query was left without a database, with its text.</value>
+  </data>
+  <data name="TabDuplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="TabHasNoEditor" xml:space="preserve">
+    <value>The selected tab has no editor</value>
+  </data>
+  <data name="TabLeftWithoutDatabase" xml:space="preserve">
+    <value>No database: {0} was disconnected. Pick one in the banner above or double-click one in the tree.</value>
+  </data>
+  <data name="TableSqlNoColumns" xml:space="preserve">
+    <value>The columns of {0} were not found: it may no longer exist (reload the metadata).</value>
+  </data>
+  <data name="TabNewOnDatabase" xml:space="preserve">
+    <value>New tab on {0} (the previous one keeps its database and its transaction).</value>
+  </data>
+  <data name="TabOpenTransactionTip" xml:space="preserve">
+    <value>Write transaction open: Commit or Rollback</value>
+  </data>
+  <data name="TabRename" xml:space="preserve">
+    <value>Rename…</value>
+  </data>
+  <data name="TabRenamePrompt" xml:space="preserve">
+    <value>Tab name:</value>
+  </data>
+  <data name="TabReopenClosed" xml:space="preserve">
+    <value>Reopen closed tab (Ctrl+Shift+T)</value>
+  </data>
+  <data name="TabResultsCleared" xml:space="preserve">
+    <value> The results, plan and statistics from {0} were cleared.</value>
+  </data>
+  <data name="TemplateNone" xml:space="preserve">
+    <value>There are no templates: add them in Tools → Options → Templates.</value>
+  </data>
+  <data name="TestDataColumns" xml:space="preserve">
+    <value>What goes in each column</value>
+  </data>
+  <data name="TestDataConfirm" xml:space="preserve">
+    <value>You are about to add {0:N0} made-up rows to {1} on "{2}".</value>
+  </data>
+  <data name="TestDataConfirmTitle" xml:space="preserve">
+    <value>Test data</value>
+  </data>
+  <data name="TestDataDone" xml:space="preserve">
+    <value>Added {0:N0} test rows in {1:N1} s.</value>
+  </data>
+  <data name="TestDataDoneWithErrors" xml:space="preserve">
+    <value>Added {0:N0} test rows in {1:N1} s; {2:N0} did not fit (e.g. a unique index) and were skipped.</value>
+  </data>
+  <data name="TestDataErrorLine" xml:space="preserve">
+    <value>Row {0}: {1}</value>
+  </data>
+  <data name="TestDataFailed" xml:space="preserve">
+    <value>Could not generate the data: {0}</value>
+  </data>
+  <data name="TestDataIntro" xml:space="preserve">
+    <value>Made-up rows for testing: each column gets what suits its type and name (you can change it), foreign keys get existing values and the key is numbered from the highest. Check the preview before adding them.</value>
+  </data>
+  <data name="TestDataNoReference" xml:space="preserve">
+    <value>{0} is required and {1} is empty: there are no values for the foreign key.</value>
+  </data>
+  <data name="TestDataNulls" xml:space="preserve">
+    <value>Empty in optional columns:</value>
+  </data>
+  <data name="TestDataPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="TestDataPreviewed" xml:space="preserve">
+    <value>Preview of {0} rows: nothing was written yet.</value>
+  </data>
+  <data name="TestDataPreviewTitle" xml:space="preserve">
+    <value>Preview (first {0} rows)</value>
+  </data>
+  <data name="TestDataProduction" xml:space="preserve">
+    <value>This is a PRODUCTION database: test data is only generated in Development and Test.</value>
+  </data>
+  <data name="TestDataReadOnly" xml:space="preserve">
+    <value>The registration is read-only: no data is generated.</value>
+  </data>
+  <data name="TestDataRows" xml:space="preserve">
+    <value>Rows:</value>
+  </data>
+  <data name="TestDataRun" xml:space="preserve">
+    <value>Add {0:N0} rows</value>
+  </data>
+  <data name="TestDataSeed" xml:space="preserve">
+    <value>Seed:</value>
+  </data>
+  <data name="TestDataSeedTip" xml:space="preserve">
+    <value>The same seed gives the same data (to repeat a test); after adding it goes up by itself.</value>
+  </data>
+  <data name="TestDataTabTitle" xml:space="preserve">
+    <value>Test data · {0}</value>
+  </data>
+  <data name="TestKindAddress" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="TestKindBoolean" xml:space="preserve">
+    <value>Yes or no</value>
+  </data>
+  <data name="TestKindCity" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="TestKindCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="TestKindDate" xml:space="preserve">
+    <value>Date (last year)</value>
+  </data>
+  <data name="TestKindDecimal" xml:space="preserve">
+    <value>Decimal number</value>
+  </data>
+  <data name="TestKindDocument" xml:space="preserve">
+    <value>ID number</value>
+  </data>
+  <data name="TestKindEmail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="TestKindFirstName" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="TestKindFullName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="TestKindInteger" xml:space="preserve">
+    <value>Integer</value>
+  </data>
+  <data name="TestKindLastName" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="TestKindPhone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="TestKindReference" xml:space="preserve">
+    <value>A value of the referenced table</value>
+  </data>
+  <data name="TestKindSequence" xml:space="preserve">
+    <value>Numbered (from the highest)</value>
+  </data>
+  <data name="TestKindSkip" xml:space="preserve">
+    <value>(left out)</value>
+  </data>
+  <data name="TestKindText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="TestKindTime" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="TestKindTimestamp" xml:space="preserve">
+    <value>Date and time (last year)</value>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="ThemeSystem" xml:space="preserve">
+    <value>Same as Windows</value>
+  </data>
+  <data name="ToolCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ToolCancelTip" xml:space="preserve">
+    <value>Cancel the execution (Esc)</value>
+  </data>
+  <data name="ToolCommitTip" xml:space="preserve">
+    <value>Commit the transaction (Ctrl+Alt+C)</value>
+  </data>
+  <data name="ToolConnect" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="ToolConnectTip" xml:space="preserve">
+    <value>Connect the database selected in the tree</value>
+  </data>
+  <data name="ToolExport" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="ToolExportTip" xml:space="preserve">
+    <value>Export the result: CSV, Excel or INSERT script</value>
+  </data>
+  <data name="ToolRegister" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="ToolRegisterTip" xml:space="preserve">
+    <value>Register a database</value>
+  </data>
+  <data name="ToolRollbackTip" xml:space="preserve">
+    <value>Roll back the transaction (Ctrl+Alt+R)</value>
+  </data>
+  <data name="ToolRowLimit" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="ToolRun" xml:space="preserve">
+    <value>Execute</value>
+  </data>
+  <data name="ToolRunTip" xml:space="preserve">
+    <value>Execute the selection or the whole editor (F9); the statement at the cursor, Ctrl+Enter</value>
+  </data>
+  <data name="ToolSearch" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="ToolSearchTip" xml:space="preserve">
+    <value>Search metadata: sources, names, columns and descriptions (Ctrl+Shift+F)</value>
+  </data>
+  <data name="TransactionModeOpenTip" xml:space="preserve">
+    <value>It cannot change while a transaction is open: Commit or Rollback first.</value>
+  </data>
+  <data name="TransactionModeProductionTip" xml:space="preserve">
+    <value>In production and in read-only registrations it is always explicit Commit and read committed.</value>
+  </data>
+  <data name="TransactionModeTip" xml:space="preserve">
+    <value>Autocommit commits each writing statement when it ends well; scripts don't use it: they run with their own COMMITs, as in production. The isolation applies to the next write transaction: read committed sees what others commit; snapshot, the picture at the moment it started; snapshot table stability also locks the tables it reads.</value>
+  </data>
+  <data name="TransactionOpenBanner" xml:space="preserve">
+    <value>Write transaction OPEN: confirm it (Commit) or undo it (Rollback)</value>
+  </data>
+  <data name="TransactionOpenBannerAge" xml:space="preserve">
+    <value>Write transaction OPEN for {0}: Commit or Rollback</value>
+  </data>
+  <data name="TransactionOpenSuffix" xml:space="preserve">
+    <value> · transaction OPEN (Commit/Rollback)</value>
+  </data>
+  <data name="TransactionVeryOldNotice" xml:space="preserve">
+    <value>The tab «{0}» has had a write transaction open for {1}: while it stays open, it holds back the server's garbage collection. Commit it or roll it back.</value>
+  </data>
+  <data name="TreeAreaDiagram" xml:space="preserve">
+    <value>Area diagram</value>
+  </data>
+  <data name="TreeAreas" xml:space="preserve">
+    <value>Areas…</value>
+  </data>
+  <data name="TreeClearFilterTip" xml:space="preserve">
+    <value>Clear the filter</value>
+  </data>
+  <data name="TreeCloneRegistration" xml:space="preserve">
+    <value>Clone registration… (and open its properties)</value>
+  </data>
+  <data name="TreeColumnCount" xml:space="preserve">
+    <value>{0}: {1:N0} columns</value>
+  </data>
+  <data name="TreeColumnUsage" xml:space="preserve">
+    <value>Where is it used?…</value>
+  </data>
+  <data name="TreeCompare" xml:space="preserve">
+    <value>Compare with another database…</value>
+  </data>
+  <data name="TreeConnected" xml:space="preserve">
+    <value>connected</value>
+  </data>
+  <data name="TreeConnectedTo" xml:space="preserve">
+    <value>Connected to {0}.</value>
+  </data>
+  <data name="TreeConnectFailed" xml:space="preserve">
+    <value>Could not connect: {0}</value>
+  </data>
+  <data name="TreeCopyName" xml:space="preserve">
+    <value>Copy the name</value>
+  </data>
+  <data name="TreeDataCompare" xml:space="preserve">
+    <value>Compare data with another database…</value>
+  </data>
+  <data name="TreeDeleteRegistration" xml:space="preserve">
+    <value>Delete registration…</value>
+  </data>
+  <data name="TreeDependencies" xml:space="preserve">
+    <value>Dependencies (uses / used by)</value>
+  </data>
+  <data name="TreeDiagram" xml:space="preserve">
+    <value>Relationship diagram</value>
+  </data>
+  <data name="TreeDisconnect" xml:space="preserve">
+    <value>Disconnect</value>
+  </data>
+  <data name="TreeDocumentation" xml:space="preserve">
+    <value>HTML documentation…</value>
+  </data>
+  <data name="TreeEditAreas" xml:space="preserve">
+    <value>Edit areas…</value>
+  </data>
+  <data name="TreeEditRegistration" xml:space="preserve">
+    <value>Edit registration…</value>
+  </data>
+  <data name="TreeExportFolder" xml:space="preserve">
+    <value>Export the registrations in this folder…</value>
+  </data>
+  <data name="TreeExportThis" xml:space="preserve">
+    <value>Export this registration…</value>
+  </data>
+  <data name="TreeFilterCount" xml:space="preserve">
+    <value>{0:N0} of {1:N0}</value>
+  </data>
+  <data name="TreeFilterMatches" xml:space="preserve">
+    <value>{0:N0} objects match “{1}”</value>
+  </data>
+  <data name="TreeFilterPending" xml:space="preserve">
+    <value>… of {0:N0}</value>
+  </data>
+  <data name="TreeFilterPlaceholder" xml:space="preserve">
+    <value>Filter objects (text or SALES_*)</value>
+  </data>
+  <data name="TreeFilterSearching" xml:space="preserve">
+    <value>Searching for “{0}” in every category…</value>
+  </data>
+  <data name="TreeFolderColor" xml:space="preserve">
+    <value>Folder color</value>
+  </data>
+  <data name="TreeFolderNoColor" xml:space="preserve">
+    <value>No color of its own</value>
+  </data>
+  <data name="TreeGenerateSql" xml:space="preserve">
+    <value>Generate SQL</value>
+  </data>
+  <data name="TreeGroupRegistration" xml:space="preserve">
+    <value>Registration</value>
+  </data>
+  <data name="TreeGroupScript" xml:space="preserve">
+    <value>Script and compare</value>
+  </data>
+  <data name="TreeGroupTools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="TreeHint" xml:space="preserve">
+    <value>Double-click a database to connect · right-click for more options · drag databases and folders to arrange them</value>
+  </data>
+  <data name="TreeImportData" xml:space="preserve">
+    <value>Import data (CSV or Excel)…</value>
+  </data>
+  <data name="TreeImportNewTable" xml:space="preserve">
+    <value>Import into a new table (CSV or Excel)…</value>
+  </data>
+  <data name="TreeInsertName" xml:space="preserve">
+    <value>Type the name into the query</value>
+  </data>
+  <data name="TreeMaintenance" xml:space="preserve">
+    <value>Maintenance (backup, restore…)</value>
+  </data>
+  <data name="TreeMoveToFolder" xml:space="preserve">
+    <value>Move to folder…</value>
+  </data>
+  <data name="TreeNewFolder" xml:space="preserve">
+    <value>New folder…</value>
+  </data>
+  <data name="TreeNewQuery" xml:space="preserve">
+    <value>New query on this database</value>
+  </data>
+  <data name="TreeNoSavedPassword" xml:space="preserve">
+    <value>"{0}" has no saved password: right-click → Registration → Edit registration…</value>
+  </data>
+  <data name="TreeOpenCompilable" xml:space="preserve">
+    <value>Open (edit, compile and dependencies)</value>
+  </data>
+  <data name="TreeRegister" xml:space="preserve">
+    <value>Register database…</value>
+  </data>
+  <data name="TreeRegisterAnother" xml:space="preserve">
+    <value>Register another database…</value>
+  </data>
+  <data name="TreeReloadMetadata" xml:space="preserve">
+    <value>Reload metadata</value>
+  </data>
+  <data name="TreeRenameFolder" xml:space="preserve">
+    <value>Rename folder…</value>
+  </data>
+  <data name="TreeRunProcedure" xml:space="preserve">
+    <value>Execute procedure…</value>
+  </data>
+  <data name="TreeSchemaScript" xml:space="preserve">
+    <value>Database script…</value>
+  </data>
+  <data name="TreeSearchMetadata" xml:space="preserve">
+    <value>Search metadata…</value>
+  </data>
+  <data name="TreeSqlDelete" xml:space="preserve">
+    <value>DELETE by primary key</value>
+  </data>
+  <data name="TreeSqlSelect" xml:space="preserve">
+    <value>SELECT with all columns</value>
+  </data>
+  <data name="TreeSqlUpdate" xml:space="preserve">
+    <value>UPDATE by primary key</value>
+  </data>
+  <data name="TreeTestData" xml:space="preserve">
+    <value>Generate test data…</value>
+  </data>
+  <data name="TreeUseInTab" xml:space="preserve">
+    <value>Use this database in a query</value>
+  </data>
+  <data name="TreeViewData" xml:space="preserve">
+    <value>View data (edit without locking)</value>
+  </data>
+  <data name="TreeViewDdl" xml:space="preserve">
+    <value>Open (DDL and dependencies)</value>
+  </data>
+  <data name="TypedConfirmPrompt" xml:space="preserve">
+    <value>To continue, type "{0}":</value>
+  </data>
+  <data name="UncompiledChangesTitle" xml:space="preserve">
+    <value>Uncompiled changes</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>Unexpected error: {0} (saved in errors.log, in the FbStudio folder).</value>
+  </data>
+  <data name="ValueViewerBadImage" xml:space="preserve">
+    <value>The image could not be drawn: look at it in hexadecimal or save it to a file.</value>
+  </data>
+  <data name="ValueViewerBytes" xml:space="preserve">
+    <value>{0:N0} bytes</value>
+  </data>
+  <data name="ValueViewerChars" xml:space="preserve">
+    <value>{0:N0} characters</value>
+  </data>
+  <data name="ValueViewerCopy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="ValueViewerFormatted" xml:space="preserve">
+    <value>Indented</value>
+  </data>
+  <data name="ValueViewerHex" xml:space="preserve">
+    <value>Hexadecimal</value>
+  </data>
+  <data name="ValueViewerImage" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="ValueViewerRtfSource" xml:space="preserve">
+    <value>RTF source</value>
+  </data>
+  <data name="ValueViewerRtfText" xml:space="preserve">
+    <value>RTF text</value>
+  </data>
+  <data name="ValueViewerSave" xml:space="preserve">
+    <value>Save to file…</value>
+  </data>
+  <data name="ValueViewerText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="ValueViewerTitle" xml:space="preserve">
+    <value>Value of {0}</value>
+  </data>
+  <data name="ValueViewerWrap" xml:space="preserve">
+    <value>Wrap lines</value>
+  </data>
+  <data name="WelcomeImport" xml:space="preserve">
+    <value>Import registrations…</value>
+  </data>
+  <data name="WelcomeImportText" xml:space="preserve">
+    <value>Did you get a file with your team's registrations? Import it and you get all the databases, with their areas; you enter your own user and password.</value>
+  </data>
+  <data name="WelcomeRegister" xml:space="preserve">
+    <value>Register database</value>
+  </data>
+  <data name="WelcomeText" xml:space="preserve">
+    <value>Enter server, database, user and password (stored encrypted). It will show up here and you connect with a double-click.</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Register your first database</value>
+  </data>
+  <data name="WhatsNewCount" xml:space="preserve">
+    <value>{0} changes</value>
+  </data>
+  <data name="WhatsNewCountWithFixes" xml:space="preserve">
+    <value>{0} changes and {1} fixes</value>
+  </data>
+  <data name="WhatsNewCountWithOneFix" xml:space="preserve">
+    <value>{0} changes and 1 fix</value>
+  </data>
+  <data name="WhatsNewEmpty" xml:space="preserve">
+    <value>The changelog was not found.</value>
+  </data>
+  <data name="WhatsNewFix" xml:space="preserve">
+    <value>Fix</value>
+  </data>
+  <data name="WhatsNewInDevelopment" xml:space="preserve">
+    <value>in development</value>
+  </data>
+  <data name="WhatsNewInstalled" xml:space="preserve">
+    <value>installed</value>
+  </data>
+  <data name="WhatsNewInstalledVersion" xml:space="preserve">
+    <value>Installed version: {0}</value>
+  </data>
+  <data name="WhatsNewNext" xml:space="preserve">
+    <value>Next version</value>
+  </data>
+  <data name="WhatsNewOnGitHub" xml:space="preserve">
+    <value>See the full changelog on GitHub</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>What's new in {0}</value>
+  </data>
+  <data name="WhatsNewUnreleased" xml:space="preserve">
+    <value>Next version (in development)</value>
+  </data>
+  <data name="WireCryptDisabled" xml:space="preserve">
+    <value>Not encrypted (Disabled)</value>
+  </data>
+  <data name="WireCryptEnabled" xml:space="preserve">
+    <value>If the server accepts it (Enabled)</value>
+  </data>
+  <data name="WireCryptRequired" xml:space="preserve">
+    <value>Required</value>
+  </data>
+</root>

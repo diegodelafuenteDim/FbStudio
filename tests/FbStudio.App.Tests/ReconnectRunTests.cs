@@ -1,10 +1,11 @@
 using Avalonia.Headless;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Core.Profiles;
-using FbStudio.Firebird;
-using FbStudio.Firebird.Tests;
+using DbStudio.Core.Profiles;
+using DbStudio.Firebird;
+using DbStudio.Firebird.Tests;
+using DbStudio.Ui;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
 using FirebirdSql.Data.FirebirdClient;
 
 namespace FbStudio.App.Tests;

@@ -1,0 +1,81 @@
+{
+  "Format": "FbStudio.Profiles",
+  "Version": 1,
+  "CreatedAt": "2026-11-30T13:45:36.9449961Z",
+  "Count": 2,
+  "Profiles": [
+    {
+      "Id": "11111111-2222-3333-4444-555555555555",
+      "Name": "Ventas",
+      "Host": "localhost",
+      "Port": 3051,
+      "Database": "/datos/ventas.fdb",
+      "User": "SYSDBA",
+      "Role": "LECTOR",
+      "Charset": "UTF8",
+      "Environment": "Produccion",
+      "ReadOnly": true,
+      "WireCrypt": "Required",
+      "SaveHistory": false,
+      "AssistantAccess": true,
+      "Folder": "Clientes/Norte",
+      "AreasFile": null
+    },
+    {
+      "Id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "Name": "Pruebas",
+      "Host": "srv-pruebas",
+      "Port": 3050,
+      "Database": "pruebas",
+      "User": "ana",
+      "Role": null,
+      "Charset": "ISO8859_1",
+      "Environment": "Desarrollo",
+      "ReadOnly": false,
+      "WireCrypt": "Enabled",
+      "SaveHistory": true,
+      "AssistantAccess": false,
+      "Folder": null,
+      "AreasFile": null
+    }
+  ],
+  "Areas": {
+    "11111111-2222-3333-4444-555555555555": {
+      "Version": 1,
+      "Areas": [
+        {
+          "Name": "Turnos",
+          "Description": "Agenda",
+          "Rules": [
+            "TURNO*",
+            "AGENDA"
+          ],
+          "Exclude": [
+            "TURNO_LOG"
+          ],
+          "IncludeDependents": true,
+          "Color": null
+        }
+      ]
+    },
+    "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee": {
+      "Version": 1,
+      "Areas": [
+        {
+          "Name": "Turnos",
+          "Description": "Agenda",
+          "Rules": [
+            "TURNO*",
+            "AGENDA"
+          ],
+          "Exclude": [
+            "TURNO_LOG"
+          ],
+          "IncludeDependents": true,
+          "Color": null
+        }
+      ]
+    }
+  },
+  "Encrypted": null
+}

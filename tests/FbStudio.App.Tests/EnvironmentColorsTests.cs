@@ -4,11 +4,12 @@ using Avalonia.Headless;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Core.Profiles;
-using FbStudio.Firebird.Tests;
-using FbStudio.Workspace;
+using DbStudio.Core.Profiles;
+using DbStudio.Firebird.Tests;
+using DbStudio.Ui;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
+using DbStudio.Workspace;
 using Material.Icons.Avalonia;
 
 namespace FbStudio.App.Tests;
@@ -53,7 +54,7 @@ public sealed class EnvironmentColorsTests(FirebirdFixture fb, HeadlessFixture u
         var app = Application.Current!;
         try
         {
-            App.ApplyEnvironmentColors(new AppSettings { EnvironmentColors = new() { [ProfileEnvironment.Prueba] = "#1565C0" } }.Normalized());
+            DbStudio.Ui.App.ApplyEnvironmentColors(new AppSettings { EnvironmentColors = new() { [ProfileEnvironment.Prueba] = "#1565C0" } }.Normalized());
             Assert.Equal(Color.Parse("#1565C0"), ColorOf(app.Resources["FbsBannerTestBrush"]));
             Assert.True(app.TryGetResource("FbsEnvTestBrush", ThemeVariant.Light, out var light));
             Assert.Equal(Color.Parse("#1565C0"), ColorOf(light));
@@ -63,7 +64,7 @@ public sealed class EnvironmentColorsTests(FirebirdFixture fb, HeadlessFixture u
         }
         finally
         {
-            App.ApplyEnvironmentColors(new AppSettings());
+            DbStudio.Ui.App.ApplyEnvironmentColors(new AppSettings());
         }
         Assert.Equal(Color.Parse("#B26A00"), ColorOf(app.Resources["FbsBannerTestBrush"]));
         Assert.True(app.TryGetResource("FbsEnvTestBrush", ThemeVariant.Dark, out var back));

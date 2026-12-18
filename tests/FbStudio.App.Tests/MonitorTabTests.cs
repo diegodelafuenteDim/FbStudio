@@ -1,11 +1,14 @@
 using Avalonia.Headless;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Workspace;
-using FbStudio.Core.Monitoring;
-using FbStudio.Core.Results;
-using FbStudio.Firebird.Tests;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
+using DbStudio.Workspace;
+using DbStudio.Firebird.Monitoring;
+using DbStudio.Core.Results;
+using DbStudio.Firebird.Tests;
+using DbStudio.Firebird.Ui.ViewModels;
+using DbStudio.Firebird.Ui.Views;
+using DbStudio.Ui;
 
 namespace FbStudio.App.Tests;
 
@@ -46,7 +49,7 @@ public sealed class MonitorTabTests(FirebirdFixture fb, HeadlessFixture ui) : ID
         }
     }
 
-    private static async Task<long> AttachmentIdAsync(Firebird.QuerySession s)
+    private static async Task<long> AttachmentIdAsync(DbStudio.Firebird.QuerySession s)
     {
         var (_, rows) = await FirebirdFixture.RunAsync(s, "SELECT CURRENT_CONNECTION FROM RDB$DATABASE");
         return Convert.ToInt64(rows[0][0]);
@@ -125,7 +128,7 @@ public sealed class MonitorTabTests(FirebirdFixture fb, HeadlessFixture ui) : ID
     }, CancellationToken.None);
 
     [Fact]
-    public void La_OAT_vieja_se_pinta_ambar_a_los_10_minutos_y_roja_pasada_la_hora() => ui.Session.Dispatch(() =>
+    public Task La_OAT_vieja_se_pinta_ambar_a_los_10_minutos_y_roja_pasada_la_hora() => ui.Session.DispatchAsync(() =>
     {
         var (w, vm) = Open();
         var monitor = new MonitorTabViewModel(vm, fb.Profile);
@@ -167,7 +170,7 @@ public sealed class MonitorTabTests(FirebirdFixture fb, HeadlessFixture ui) : ID
         monitor.Summary = At(10) with { WaitingStatements = 2, LongestWaitSeconds = 45 };
         Assert.Equal((false, true), (monitor.IsLockWarn, monitor.IsLockDanger));
         w.Close();
-    }, CancellationToken.None).GetAwaiter().GetResult();
+    }, CancellationToken.None);
 
     [Fact]
     public Task Consultas_propias_se_arman_prueban_usan_comparten_y_borran() => ui.Session.DispatchAsync(async () =>

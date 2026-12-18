@@ -3,11 +3,12 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Core.Metadata;
-using FbStudio.Firebird;
-using FbStudio.Firebird.Tests;
+using DbStudio.Core.Metadata;
+using DbStudio.Firebird;
+using DbStudio.Firebird.Tests;
+using DbStudio.Ui;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
 using FirebirdSql.Data.FirebirdClient;
 
 namespace FbStudio.App.Tests;
@@ -29,9 +30,11 @@ public sealed class DiagramTabTests(FirebirdFixture fb, HeadlessFixture ui) : IA
 
     public async Task DisposeAsync()
     {
-        await ExecuteAsync("DROP TABLE DIAG_TUR");
-        await ExecuteAsync("DROP TABLE DIAG_PAC");
-        try { Directory.Delete(_folder, recursive: true); } catch (IOException) { }
+        try { await TestDdl.DropTablesAsync(fb, ["DIAG_TUR", "DIAG_PAC"]); }
+        finally
+        {
+            try { Directory.Delete(_folder, recursive: true); } catch (IOException) { }
+        }
     }
 
     private async Task ExecuteAsync(string sql)
@@ -106,7 +109,7 @@ public sealed class DiagramTabTests(FirebirdFixture fb, HeadlessFixture ui) : IA
         await Settle();
         Assert.Equal(Names(tab).Order(), Names(opened).Order());
         Assert.Equal(1, opened.ColumnsIndex);
-        Assert.All(opened.Scene!.Nodes, n => Assert.Equal(saved[n.Name], new Core.Diagrams.DiagramPosition(n.X, n.Y)));
+        Assert.All(opened.Scene!.Nodes, n => Assert.Equal(saved[n.Name], new DbStudio.Core.Diagrams.DiagramPosition(n.X, n.Y)));
 
         // «Reacomodar» vuelve a acomodar todo; un archivo que no es un diagrama se dice.
         opened.RelayoutCommand.Execute(null);
@@ -233,6 +236,7 @@ public sealed class DiagramTabTests(FirebirdFixture fb, HeadlessFixture ui) : IA
         tab.Export(drawio);
         Assert.Equal("Se guardó diagrama.drawio.", tab.Status);
         var model = System.Xml.Linq.XDocument.Load(drawio);
+        Assert.Equal("FbStudio", model.Root!.Attribute("host")!.Value);
         Assert.Contains(model.Descendants("mxCell"), c => c.Attribute("value")?.Value == "DIAG_TUR");
         Assert.Contains(model.Descendants("mxCell"), c => c.Attribute("edge")?.Value == "1" && c.Attribute("style")!.Value.Contains("dashed=1"));
         if (Environment.GetEnvironmentVariable("FBS_SHOT") is { } shotDir)

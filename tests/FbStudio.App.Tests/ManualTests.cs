@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
-using FbStudio.Core.Manual;
+using DbStudio.Core.Manual;
+using DbStudio.Ui;
 
 namespace FbStudio.App.Tests;
 

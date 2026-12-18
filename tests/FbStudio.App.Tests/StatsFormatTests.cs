@@ -1,5 +1,5 @@
-using FbStudio.App.ViewModels;
-using FbStudio.Core.Results;
+using DbStudio.Core.Results;
+using DbStudio.Ui.ViewModels;
 
 namespace FbStudio.App.Tests;
 
@@ -22,6 +22,23 @@ public class StatsFormatTests
         Assert.Contains("⚠ No se pudieron leer las estadísticas del servidor (tablas de monitoreo); la sentencia corrió igual.", text);
         Assert.Contains("(sin datos)", text);                        // el detalle por tabla
         Assert.DoesNotContain("fetches: 0", text);
+    }
+
+    [Fact]
+    public void Las_lecturas_por_tabla_salen_siempre_salvo_que_el_motor_no_las_mida()
+    {
+        var reads = EditorTabViewModel.FormatStats(new QueryOutcome { RowsFetched = 2, Reads = [new TableReads("TURNOS", 0, 2)] });
+        var lines = reads.Split(Environment.NewLine);
+        Assert.Equal(["", "Lecturas por tabla (MON$TABLE_STATS):"], lines[^4..^2]);
+        Assert.StartsWith("  TURNOS ", lines[^2]);
+        Assert.EndsWith("⚠ lectura secuencial (sin índice)", lines[^2]);
+        var none = EditorTabViewModel.FormatStats(new QueryOutcome { RowsFetched = 2 });   // Firebird sin datos de MON$
+        Assert.EndsWith("Lecturas por tabla (MON$TABLE_STATS):" + Environment.NewLine + "  (sin datos)" + Environment.NewLine, none);
+
+        // Un motor que no las mide (PostgreSQL): ni el título ni el renglón en blanco.
+        var unmeasured = EditorTabViewModel.FormatStats(new QueryOutcome { RowsFetched = 2, MeasuresTableReads = false });
+        Assert.DoesNotContain("Lecturas por tabla", unmeasured);
+        Assert.EndsWith("afectadas: -" + Environment.NewLine, unmeasured.Replace(" · fetches, lecturas de página y escrituras: sin datos", ""));
     }
 
     [Fact]

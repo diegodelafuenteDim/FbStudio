@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Las pantallas solo de Firebird (biblioteca Avalonia): Monitoreo, consultas de monitoreo, Trace, Estadísticas,
+    Mantenimiento, Usuarios y permisos, Datos del servidor y las notas de isql. Se enganchan a la interfaz común por
+    IEngineScreens (FirebirdScreens); el ejecutable de FbStudio las registra junto con el motor.
+  -->
+  <PropertyGroup>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Los textos base están en español; FirebirdStrings.en.resx trae el inglés. -->
+    <NeutralLanguage>es</NeutralLanguage>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="FbStudio.App.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Textos de estas pantallas: la clase FirebirdStrings se genera al compilar desde el .resx (español, neutral). -->
+    <EmbeddedResource Update="Resources\FirebirdStrings.resx">
+      <StronglyTypedFileName>$(IntermediateOutputPath)FirebirdStrings.Designer.cs</StronglyTypedFileName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>$(RootNamespace).Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>FirebirdStrings</StronglyTypedClassName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Material.Icons.Avalonia" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DbStudio.Ui\DbStudio.Ui.csproj" />
+    <ProjectReference Include="..\DbStudio.Firebird\DbStudio.Firebird.csproj" />
+  </ItemGroup>
+</Project>

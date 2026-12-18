@@ -1,13 +1,15 @@
 using Avalonia.Headless;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Core.Metadata;
-using FbStudio.Core.Profiles;
-using FbStudio.Core.Sql;
-using FbStudio.Firebird;
-using FbStudio.Firebird.Tests;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
+using DbStudio.Core.Metadata;
+using DbStudio.Core.Profiles;
+using DbStudio.Core.Sql;
+using DbStudio.Firebird;
+using DbStudio.Firebird.Tests;
 using FirebirdSql.Data.FirebirdClient;
+using DbStudio.Firebird.Metadata;
+using DbStudio.Ui;
 
 namespace FbStudio.App.Tests;
 
@@ -147,9 +149,9 @@ public sealed class CompareTabTests(FirebirdFixture fb, HeadlessFixture ui) : ID
         var create = new FbConnectionStringBuilder(FbConnectionFactory.ConnectionString(copy, fb.Password)) { Charset = schema.Charset };
         await FbConnection.CreateDatabaseAsync(create.ConnectionString, 8192, true, true);
         await using var session = new QuerySession(copy, fb.Password);
-        foreach (var statement in SqlScriptSplitter.Split(SchemaScriptWriter.Write(schema, new SchemaScriptOptions()) + "\n" + changes))
+        foreach (var statement in SqlScriptSplitter.Split(DbStudio.Firebird.Sql.FirebirdDialect.Instance, SchemaScriptWriter.Write(schema, new SchemaScriptOptions()) + "\n" + changes))
         {
-            if (StatementClassifier.Classify(statement.Text).Kind == StatementKind.Empty) continue;
+            if (StatementClassifier.Classify(DbStudio.Firebird.Sql.FirebirdDialect.Instance, statement.Text).Kind == StatementKind.Empty) continue;
             var (outcome, _) = await FirebirdFixture.RunAsync(session, statement.Text);
             Assert.True(outcome.Error is null, outcome.Error);
         }

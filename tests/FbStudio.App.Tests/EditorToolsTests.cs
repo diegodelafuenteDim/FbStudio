@@ -1,10 +1,11 @@
 using Avalonia.Headless;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Core.Sql;
-using FbStudio.Firebird.Tests;
-using FbStudio.Workspace;
+using DbStudio.Core.Sql;
+using DbStudio.Firebird.Tests;
+using DbStudio.Ui;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
+using DbStudio.Workspace;
 
 namespace FbStudio.App.Tests;
 
@@ -160,10 +161,10 @@ public sealed class EditorToolsTests(FirebirdFixture fb, HeadlessFixture ui) : I
     public void Las_plantillas_de_Opciones_se_guardan_solo_si_cambian()
     {
         var options = new OptionsViewModel(new AppSettings());
-        Assert.Equal(SqlTemplates.Defaults.Count, options.Templates.Count);
+        Assert.Equal(AppServices.Engine.Dialect.Templates.Count, options.Templates.Count);
         Assert.Null(options.ToSettings().Templates);
         // Lo que la ventana no muestra no se pierde al aceptar.
-        var kept = new ViewModels.OptionsViewModel(new AppSettings { RecentFiles = [@"C:\x\a.sql"], DataCountOnFilter = true, DataScriptWithCommit = true, LastSeenVersion = "0.2.0" })
+        var kept = new DbStudio.Ui.ViewModels.OptionsViewModel(new AppSettings { RecentFiles = [@"C:\x\a.sql"], DataCountOnFilter = true, DataScriptWithCommit = true, LastSeenVersion = "0.2.0" })
             .ToSettings();
         Assert.Equal([@"C:\x\a.sql"], kept.RecentFiles!);
         Assert.Equal((true, true, "0.2.0"), (kept.DataCountOnFilter, kept.DataScriptWithCommit, kept.LastSeenVersion));
@@ -173,13 +174,13 @@ public sealed class EditorToolsTests(FirebirdFixture fb, HeadlessFixture ui) : I
         options.SelectedTemplate.Name = "Turnos de hoy";
         options.SelectedTemplate.Text = "SELECT * FROM TURNOS WHERE FECHA = CURRENT_DATE";
         var saved = options.ToSettings();
-        Assert.Equal(SqlTemplates.Defaults.Count + 1, saved.Templates!.Count);
-        Assert.Equal("hoy", saved.EffectiveTemplates[^1].Abbreviation);
+        Assert.Equal(AppServices.Engine.Dialect.Templates.Count + 1, saved.Templates!.Count);
+        Assert.Equal("hoy", saved.EffectiveTemplates(AppServices.Engine.Dialect.Templates)[^1].Abbreviation);
 
         options.DeleteTemplateCommand.Execute(null);
         Assert.Null(options.ToSettings().Templates);
         options.Templates.Clear();
-        Assert.Empty(options.ToSettings().EffectiveTemplates);              // sin ninguna: vacía, no las de fábrica
+        Assert.Empty(options.ToSettings().EffectiveTemplates(AppServices.Engine.Dialect.Templates));              // sin ninguna: vacía, no las de fábrica
         options.DefaultTemplatesCommand.Execute(null);
         Assert.Null(options.ToSettings().Templates);
     }

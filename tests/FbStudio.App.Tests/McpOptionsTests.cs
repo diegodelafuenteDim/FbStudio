@@ -1,6 +1,7 @@
 using System.Text.Json.Nodes;
-using FbStudio.App.ViewModels;
-using FbStudio.Workspace;
+using DbStudio.Ui;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Workspace;
 
 namespace FbStudio.App.Tests;
 
@@ -34,7 +35,7 @@ public sealed class McpOptionsTests
     {
         var vm = new OptionsViewModel(new AppSettings());
         Assert.False(vm.HasAssistantsCalls);
-        Assert.Equal(FbStudio.App.Resources.Strings.AssistantsNoneEnabled, vm.AssistantsDatabases);
+        Assert.Equal(DbStudio.Ui.Resources.Strings.AssistantsNoneEnabled, vm.AssistantsDatabases);
         Assert.Equal(40_000, vm.McpResponseLimit);
 
         vm.McpResponseLimit = 20_000;

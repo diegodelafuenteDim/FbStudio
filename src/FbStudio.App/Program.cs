@@ -1,6 +1,7 @@
 using Avalonia;
-using FbStudio.Core.Profiles;
-using FbStudio.Workspace;
+using DbStudio.Core.Profiles;
+using DbStudio.Ui;
+using DbStudio.Workspace;
 
 namespace FbStudio.App;
 
@@ -9,6 +10,8 @@ internal static class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        Composition.Register();
+
         // FbStudio --import-mcp <config.json> <servidor> [charset] [Desarrollo|Prueba|Produccion]
         // Crea un perfil (de solo lectura) a partir de la configuración de un MCP de Firebird, sin mostrar la contraseña.
         if (args.Length >= 3 && args[0] == "--import-mcp")
@@ -31,21 +34,25 @@ internal static class Program
         // ventanas. --data usa otra carpeta de datos en lugar de la de siempre (pruebas, o FbStudio portable).
         if (args.Length >= 1 && args[0] == "mcp")
         {
-            var folder = args.Length >= 3 && args[1] == "--data" ? args[2] : ProfileStore.DefaultFolder;
+            var folder = args.Length >= 3 && args[1] == "--data" ? args[2] : AppServices.DataFolder;
             var profiles = AppServices.CreateProfileStore(folder);
             var areas = AppServices.CreateAreaStore(folder);
             var settings = AppServices.CreateSettingsStore(folder).Current;
             var log = AppServices.CreateMcpCallLog(folder, settings.HistoryRetentionDays);
             log.Purge();
-            var context = new FbStudio.Mcp.ConnectorContext(profiles.Load, areas.Areas, profiles.GetPassword, log, settings.McpResponseLimit,
-                settings.McpShowClients);
-            return FbStudio.Mcp.McpHost.RunAsync(context, folder, Console.Error).GetAwaiter().GetResult();
+            var context = new DbStudio.Mcp.ConnectorContext(profiles.Load, areas.Areas, profiles.GetPassword, log, settings.McpResponseLimit,
+                settings.McpShowClients, AppServices.Engine);
+            return DbStudio.Mcp.McpHost.RunAsync(context, folder, Console.Error).GetAwaiter().GetResult();
         }
 
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
         return 0;
     }
 
-    public static AppBuilder BuildAvaloniaApp() =>
-        AppBuilder.Configure<App>().UsePlatformDetect().LogToTrace();
+    /// <summary>También la usa la vista previa del diseñador de Avalonia, que no pasa por Main: por eso registra el producto.</summary>
+    public static AppBuilder BuildAvaloniaApp()
+    {
+        Composition.Register();
+        return AppBuilder.Configure<DbStudio.Ui.App>().UsePlatformDetect().LogToTrace();
+    }
 }

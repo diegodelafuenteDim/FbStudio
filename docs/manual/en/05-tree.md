@@ -158,6 +158,8 @@ only with the SELECT. Views have no import, data comparison or test data.
 ### Procedures and functions
 
 - **Open (edit, compile and dependencies)**.
+- **Execute procedure…** (procedures only): the call in a new query, run right away (see
+  [Executing a procedure](05-tree.md#executing-a-procedure)).
 - **Generate SQL**: the call with its parameters (see [Generate SQL](05-tree.md#generate-sql)).
 - **Permissions…**, **Type the name into the query** and **Copy the name**.
 
@@ -211,8 +213,8 @@ WHERE /* no primary key: fill in the condition */
 ```
 
 For procedures and functions, each input parameter goes in as `:NAME`; the parameters of an external function (UDF),
-which have no name, go in as `?`. **SELECT * FROM …** is for procedures that return rows: if the procedure returns
-nothing, it builds an `EXECUTE PROCEDURE` instead.
+which have no name, go in as `?`. **SELECT * FROM …** is for procedures that return rows with `SUSPEND`: if the
+procedure has no `SUSPEND` or returns nothing, it builds an `EXECUTE PROCEDURE` instead.
 
 ```
 SELECT *
@@ -220,6 +222,30 @@ FROM TURNOS_LIBRES(:DESDE, :HASTA)
 ```
 
 If the object was dropped after the tree was loaded, FbStudio tells you: reload the metadata.
+
+### Executing a procedure
+
+**Execute procedure…** builds the same call as **Generate SQL**, puts it in a new query on that database and runs it
+right away, like `F9`:
+
+- If the procedure returns rows with `SUSPEND`, it builds `SELECT * FROM`; if not, `EXECUTE PROCEDURE`. FbStudio knows
+  it from what Firebird keeps about each procedure: there is nothing to choose.
+- If it has input parameters, the **Query parameters** window asks for their values, with the last one you used for
+  each name (see [The SQL editor](02-editor.md)).
+- What it returns shows up in **Results**: the rows of the `SELECT` or the output values of the `EXECUTE PROCEDURE`.
+- It goes through the same safety net as any statement (see [The safety net](02-editor.md#the-safety-net)). On
+  production, an `EXECUTE PROCEDURE` asks for confirmation. On a read-only registration, FbStudio blocks it.
+- A `SELECT` runs in a read-only transaction: if the procedure tries to change data, it fails. An `EXECUTE PROCEDURE`
+  opens the tab's transaction, which stays open until **Commit** or **Rollback**, unless **Autocommit** is on (see
+  [Transactions](02-editor.md#transactions)).
+- If you cancel the parameters or the confirmation, nothing runs and the call stays in the tab, ready to run again with
+  `F9`.
+
+For example, for a procedure without `SUSPEND`:
+
+```
+EXECUTE PROCEDURE CERRAR_AGENDA(:FECHA, :MEDICO)
+```
 
 ### Where is it used?
 

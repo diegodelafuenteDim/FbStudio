@@ -1,9 +1,12 @@
 using Avalonia.Headless;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Core.Profiles;
-using FbStudio.Firebird.Tests;
+using DbStudio.Core.Profiles;
+using DbStudio.Firebird.Tests;
+using DbStudio.Firebird.Ui.ViewModels;
+using DbStudio.Firebird.Ui.Views;
+using DbStudio.Ui;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
 
 namespace FbStudio.App.Tests;
 
@@ -102,7 +105,7 @@ public sealed class TraceTabTests(FirebirdFixture fb, HeadlessFixture ui) : IDis
         Assert.True(trace.HasBaseline);
         Assert.Equal("traza.log", trace.BaselineName);
         Assert.Equal(trace.Groups.Count, trace.Changes.Count);
-        Assert.All(trace.Changes, c => Assert.Equal(Core.Trace.TraceChangeKind.Same, c.Kind));
+        Assert.All(trace.Changes, c => Assert.Equal(DbStudio.Firebird.Trace.TraceChangeKind.Same, c.Kind));
         Assert.Contains("0 más lentas, 0 más rápidas, 0 nuevas, 0 ya no aparecen", trace.ComparisonSummary);
         Pump();
         Assert.Equal(trace.Changes.Count, view.Comparison.Rows.Count);
@@ -118,7 +121,7 @@ public sealed class TraceTabTests(FirebirdFixture fb, HeadlessFixture ui) : IDis
         var xlsx = Path.Combine(_folder, "analisis.xlsx");
         Assert.Equal(view.Analysis.VisibleRowIndexes().Count, view.ExportAnalysisTo(xlsx));
         Assert.StartsWith("Análisis exportado:", trace.Status);
-        var sheet = Core.Import.ImportFile.Excel(xlsx);
+        var sheet = DbStudio.Core.Import.ImportFile.Excel(xlsx);
         Assert.Equal(view.Analysis.Columns.Select(c => c.Name), sheet.Headers);
         Assert.Contains(sheet.Rows(), r => r[4]?.ToString()?.Contains("FROM TURNOS") == true);
 
@@ -165,7 +168,7 @@ public sealed class TraceTabTests(FirebirdFixture fb, HeadlessFixture ui) : IDis
 
         // Otro la detiene (como si la cortara el servidor): la pestaña deja de mostrarla activa y dice por qué.
         var other = new FirebirdSql.Data.Services.FbTrace(FirebirdSql.Data.Services.FbTraceVersion.Detect,
-            FbStudio.Firebird.FbConnectionFactory.ConnectionString(fb.Profile, fb.Password));
+            DbStudio.Firebird.FbConnectionFactory.ConnectionString(fb.Profile, fb.Password));
         await other.StopAsync(id, CancellationToken.None);
         await WaitFor(() => !trace.IsTracing);
         Assert.Equal("El servidor terminó el trace · 0 eventos · motivo: no lo dijo", trace.Status);

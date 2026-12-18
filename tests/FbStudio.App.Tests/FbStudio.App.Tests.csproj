@@ -14,7 +14,7 @@
   <ItemGroup>
     <Using Include="Xunit" />
     <!-- Mismo Firebird 3.0 en Docker que los tests de la capa Firebird. -->
-    <Compile Include="..\FbStudio.Firebird.Tests\FirebirdFixture.cs" Link="FirebirdFixture.cs" />
+    <Compile Include="..\DbStudio.Firebird.Tests\FirebirdFixture.cs" Link="FirebirdFixture.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\FbStudio.App\FbStudio.App.csproj" />

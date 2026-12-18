@@ -3,13 +3,14 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Threading;
-using FbStudio.App.ResultGrid;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Core.Metadata;
-using FbStudio.Core.Results;
-using FbStudio.Firebird.Tests;
-using FbStudio.Workspace;
+using DbStudio.Core.Metadata;
+using DbStudio.Core.Results;
+using DbStudio.Firebird.Tests;
+using DbStudio.Ui;
+using DbStudio.Ui.ResultGrid;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
+using DbStudio.Workspace;
 
 namespace FbStudio.App.Tests;
 

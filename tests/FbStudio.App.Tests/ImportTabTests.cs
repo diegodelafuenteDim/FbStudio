@@ -1,11 +1,12 @@
 using System.Text;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Core.Profiles;
-using FbStudio.Firebird;
-using FbStudio.Firebird.Tests;
+using DbStudio.Core.Profiles;
+using DbStudio.Firebird;
+using DbStudio.Firebird.Tests;
+using DbStudio.Ui;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
 using FirebirdSql.Data.FirebirdClient;
 
 namespace FbStudio.App.Tests;
@@ -23,32 +24,10 @@ public sealed class ImportTabTests(FirebirdFixture fb, HeadlessFixture ui) : IAs
 
     public async Task DisposeAsync()
     {
-        foreach (var table in _tables) await DropAsync(table);
-        try { Directory.Delete(_folder, recursive: true); } catch (IOException) { }
-    }
-
-    /// <summary>
-    /// DROP TABLE reintentando si sigue «en uso» (una conexión que se está cerrando) y sin cortar si no existe (una
-    /// prueba que falló antes de crearla): que una falle no deja tablas que les cambian los conteos a las demás.
-    /// </summary>
-    private async Task DropAsync(string table)
-    {
-        for (var attempt = 0; ; attempt++)
+        try { await TestDdl.DropTablesAsync(fb, _tables); }
+        finally
         {
-            try
-            {
-                await ScalarAsync($"DROP TABLE {table}");
-                return;
-            }
-            catch (FbException ex) when (attempt < 40 && ex.Message.Contains("in use", StringComparison.OrdinalIgnoreCase))
-            {
-                await Task.Delay(250);
-            }
-            catch (FbException ex) when (ex.Message.Contains("not found", StringComparison.OrdinalIgnoreCase)
-                                         || ex.Message.Contains("does not exist", StringComparison.OrdinalIgnoreCase))
-            {
-                return;
-            }
+            try { Directory.Delete(_folder, recursive: true); } catch (IOException) { }
         }
     }
 
@@ -224,8 +203,8 @@ public sealed class ImportTabTests(FirebirdFixture fb, HeadlessFixture ui) : IAs
             await tab.Working;
             Assert.Same(tab, vm.OpenTestData(vm.Profiles.Single(), table));       // una pestaña por tabla
             Assert.Equal($"Datos de prueba · {table}", tab.BaseTitle);
-            Assert.Equal([Core.Import.TestValueKind.Sequence, Core.Import.TestValueKind.FirstName, Core.Import.TestValueKind.Date,
-                    Core.Import.TestValueKind.Decimal, Core.Import.TestValueKind.Boolean, Core.Import.TestValueKind.Skip],
+            Assert.Equal([DbStudio.Core.Import.TestValueKind.Sequence, DbStudio.Core.Import.TestValueKind.FirstName, DbStudio.Core.Import.TestValueKind.Date,
+                    DbStudio.Core.Import.TestValueKind.Decimal, DbStudio.Core.Import.TestValueKind.Boolean, DbStudio.Core.Import.TestValueKind.Skip],
                 tab.Columns.Select(c => c.Kind));                                   // la calculada no se llena
 
             // La muestra no escribe nada.

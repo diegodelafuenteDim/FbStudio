@@ -1,10 +1,12 @@
 #:package SkiaSharp@3.119.4
 // Uso: copiar este archivo FUERA del repo (adentro choca con Directory.Packages.props) y correr
 //   dotnet run icons.cs -- <carpeta-de-láminas> <repo>/src/FbStudio.App/Assets
-// Escribe fbstudio.ico (Windows), fbstudio.png (Avalonia) y fbstudio.icns (macOS).
+//   dotnet run icons.cs -- <carpeta-de-láminas> <repo>/src/PgWorks.App/Assets pgworks
+// Escribe fbstudio.ico (Windows), fbstudio.png (Avalonia) y fbstudio.icns (macOS); con «pgworks», los de PgWorks.
 #:property PublishAot=false
 
-// Tres opciones de ícono propio para FbStudio (diseño propio, sin el logo de Firebird) y una lámina para comparar.
+// Tres opciones de ícono propio para FbStudio (diseño propio, sin el logo de Firebird), el de PgWorks (otro color y
+// otro símbolo, sin el elefante de PostgreSQL, que es marca registrada) y una lámina para comparar.
 using SkiaSharp;
 
 var outDir = args.Length > 0 ? args[0] : ".";
@@ -15,7 +17,13 @@ var options = new (string Name, Action<SKCanvas> Draw)[]
     ("A-base-y-rayo", DrawA),
     ("B-monograma", DrawB),
     ("C-base-y-consola", DrawC),
+    ("D-base-y-engranaje", DrawD),
 };
+
+// El producto: FbStudio (A) o PgWorks (D).
+var pgworks = args.Length > 2 && args[2] == "pgworks";
+var product = pgworks ? "pgworks" : "fbstudio";
+Action<SKCanvas> chosen = pgworks ? DrawD : DrawA;
 
 foreach (var (name, draw) in options)
 {
@@ -49,14 +57,14 @@ using (var c = new SKCanvas(sheet))
 }
 Save(sheet, Path.Combine(outDir, "iconos-comparacion.png"));
 
-// Ícono elegido (A): .ico con varios tamaños (PNG adentro, Windows Vista+) y un PNG de 256 para Avalonia.
+// Ícono elegido (A para FbStudio, D para PgWorks): .ico con varios tamaños (PNG adentro, Windows Vista+) y un PNG de 256 para Avalonia.
 if (args.Length > 1)
 {
     var assets = args[1];
     Directory.CreateDirectory(assets);
     int[] sizes = [16, 24, 32, 48, 64, 128, 256];
-    var images = sizes.Select(s => { using var b = Render(DrawA, s); using var d = b.Encode(SKEncodedImageFormat.Png, 100); return d.ToArray(); }).ToList();
-    using (var ico = new BinaryWriter(File.Create(Path.Combine(assets, "fbstudio.ico"))))
+    var images = sizes.Select(s => { using var b = Render(chosen, s); using var d = b.Encode(SKEncodedImageFormat.Png, 100); return d.ToArray(); }).ToList();
+    using (var ico = new BinaryWriter(File.Create(Path.Combine(assets, product + ".ico"))))
     {
         ico.Write((short)0); ico.Write((short)1); ico.Write((short)sizes.Length);
         var offset = 6 + 16 * sizes.Length;
@@ -69,12 +77,12 @@ if (args.Length > 1)
         }
         foreach (var img in images) ico.Write(img);
     }
-    using (var big = Render(DrawA, 256)) Save(big, Path.Combine(assets, "fbstudio.png"));
+    using (var big = Render(chosen, 256)) Save(big, Path.Combine(assets, product + ".png"));
 
-    // macOS: .icns con PNG adentro (de 16 a 1024 px) para el paquete FbStudio.app.
+    // macOS: .icns con PNG adentro (de 16 a 1024 px) para el paquete FbStudio.app (o PgWorks.app).
     (string Type, int Size)[] icns = [("icp4", 16), ("icp5", 32), ("icp6", 64), ("ic07", 128), ("ic08", 256), ("ic09", 512), ("ic10", 1024)];
-    var entries = icns.Select(e => { using var b = Render(DrawA, e.Size); using var d = b.Encode(SKEncodedImageFormat.Png, 100); return (e.Type, Data: d.ToArray()); }).ToList();
-    using (var mac = new BinaryWriter(File.Create(Path.Combine(assets, "fbstudio.icns"))))
+    var entries = icns.Select(e => { using var b = Render(chosen, e.Size); using var d = b.Encode(SKEncodedImageFormat.Png, 100); return (e.Type, Data: d.ToArray()); }).ToList();
+    using (var mac = new BinaryWriter(File.Create(Path.Combine(assets, product + ".icns"))))
     {
         void BigEndian(int v) { mac.Write((byte)(v >> 24)); mac.Write((byte)(v >> 16)); mac.Write((byte)(v >> 8)); mac.Write((byte)v); }
         mac.Write("icns"u8);
@@ -171,4 +179,32 @@ static void DrawC(SKCanvas c)
     using var font = new SKFont(SKTypeface.FromFamilyName("Consolas", SKFontStyle.Bold), 56);
     using var green = new SKPaint { IsAntialias = true, Color = new SKColor(22, 163, 74) };
     c.DrawText(">_", 134, 203, font, green);
+}
+
+/// <summary>PgWorks: la base de datos sobre verde azulado y un engranaje ámbar («works»), en vez del rayo de FbStudio.</summary>
+static void DrawD(SKCanvas c)
+{
+    var dark = new SKColor(6, 66, 60);
+    Background(c, new SKColor(17, 128, 112), dark);
+    Database(c, 62, 182, 66, 34, 10, 20, new SKColor(224, 242, 238), SKColors.White);
+
+    // El engranaje: ocho dientes alrededor de un círculo, con el borde oscuro para que se separe de la base.
+    const float cx = 186, cy = 186, ring = 34, tooth = 13, toothW = 18;
+    using var gear = new SKPath();
+    gear.AddCircle(cx, cy, ring);
+    for (var i = 0; i < 8; i++)
+    {
+        var a = i * MathF.PI / 4;
+        using var t = new SKPath();
+        t.AddRoundRect(new SKRoundRect(new SKRect(cx - toothW / 2, cy - ring - tooth, cx + toothW / 2, cy - ring + 6), 4));
+        t.Transform(SKMatrix.CreateRotation(a, cx, cy));
+        gear.AddPath(t);
+    }
+    using var outline = gear.Simplify() ?? gear;
+    using var fill = new SKPaint { IsAntialias = true, Color = new SKColor(255, 176, 32) };
+    using var edge = new SKPaint { IsAntialias = true, Color = dark, Style = SKPaintStyle.Stroke, StrokeWidth = 8, StrokeJoin = SKStrokeJoin.Round };
+    c.DrawPath(outline, edge);
+    c.DrawPath(outline, fill);
+    using var hole = new SKPaint { IsAntialias = true, Color = dark };
+    c.DrawCircle(cx, cy, 13, hole);
 }

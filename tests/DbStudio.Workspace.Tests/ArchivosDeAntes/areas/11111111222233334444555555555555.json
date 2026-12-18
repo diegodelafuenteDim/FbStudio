@@ -1,0 +1,18 @@
+{
+  "Version": 1,
+  "Areas": [
+    {
+      "Name": "Turnos",
+      "Description": "Agenda",
+      "Rules": [
+        "TURNO*",
+        "AGENDA"
+      ],
+      "Exclude": [
+        "TURNO_LOG"
+      ],
+      "IncludeDependents": true,
+      "Color": null
+    }
+  ]
+}

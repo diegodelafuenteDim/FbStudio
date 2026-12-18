@@ -1,8 +1,9 @@
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using FbStudio.App.Views;
-using FbStudio.Firebird.Tests;
+using DbStudio.Firebird.Tests;
+using DbStudio.Ui;
+using DbStudio.Ui.Views;
 
 namespace FbStudio.App.Tests;
 

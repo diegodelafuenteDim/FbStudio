@@ -1,0 +1,10 @@
+[
+  {
+    "Id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+    "Name": "Largas",
+    "Sql": "SELECT * FROM MON$STATEMENTS",
+    "AttachmentColumn": "MON$ATTACHMENT_ID",
+    "StatementColumn": null,
+    "SqlColumn": null
+  }
+]

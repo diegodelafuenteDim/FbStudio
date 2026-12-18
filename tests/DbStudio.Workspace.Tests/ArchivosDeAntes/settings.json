@@ -1,0 +1,50 @@
+{
+  "HistoryRetentionDays": 30,
+  "DefaultRowLimit": 100000,
+  "PreviewDataChanges": true,
+  "DataScriptWithCommit": false,
+  "DataCountOnFilter": false,
+  "ScriptStopOnError": true,
+  "OatWarnMinutes": 2,
+  "OatDangerMinutes": 10,
+  "OatIgnoreMaintenance": true,
+  "TransactionWarnMinutes": 5,
+  "TransactionDangerMinutes": 15,
+  "LockTimeoutSeconds": 10,
+  "Theme": "Dark",
+  "EnvironmentColors": {
+    "Produccion": "#8E2424"
+  },
+  "FolderColors": {
+    "Clientes": "#00796B"
+  },
+  "Language": "en",
+  "LastSeenVersion": "0.5.1",
+  "EditorFontFamily": "Cascadia Mono",
+  "EditorFontSize": 15,
+  "TabSize": 4,
+  "ConvertTabsToSpaces": true,
+  "ShowLineNumbers": true,
+  "HighlightCurrentLine": true,
+  "ScrollPastEnd": true,
+  "ZoomWithCtrlWheel": true,
+  "ShowFolding": true,
+  "FormatUppercaseKeywords": true,
+  "RestoreTabs": true,
+  "McpResponseLimit": 40000,
+  "McpShowClients": true,
+  "RecentFiles": [
+    "C:/sql/uno.sql",
+    "C:/sql/dos.sql"
+  ],
+  "Templates": [
+    {
+      "Abbreviation": "sel",
+      "Name": "Select",
+      "Text": "SELECT * FROM ${cursor}"
+    }
+  ],
+  "EngineOptions": {
+    "pg_dump": "C:/pg/bin/pg_dump.exe"
+  }
+}

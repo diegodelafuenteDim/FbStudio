@@ -1,0 +1,1880 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de las pantallas de Firebird en inglés; el español (idioma neutral) va en FirebirdStrings.resx. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="IsqlAutoDdl" xml:space="preserve">
+    <value>{0}: not run; FbStudio doesn't commit DDL by itself: it stays in the transaction until the COMMIT (like AUTODDL OFF).</value>
+  </data>
+  <data name="IsqlBailOff" xml:space="preserve">
+    <value>{0}: from here on, the script goes on even if there are errors.</value>
+  </data>
+  <data name="IsqlBailOn" xml:space="preserve">
+    <value>{0}: from here on, the script stops at the first error.</value>
+  </data>
+  <data name="IsqlClientLib" xml:space="preserve">
+    <value>{0}: a command of other tools, not of isql; not run.</value>
+  </data>
+  <data name="IsqlDialect" xml:space="preserve">
+    <value>{0}: not run; FbStudio already works in dialect 3.</value>
+  </data>
+  <data name="IsqlDisplay" xml:space="preserve">
+    <value>{0}: changes how isql shows results; not run.</value>
+  </data>
+  <data name="IsqlEnd" xml:space="preserve">
+    <value>{0}: the script ends here; what is pending stays in the transaction (Commit/Rollback).</value>
+  </data>
+  <data name="IsqlInput" xml:space="preserve">
+    <value>{0}: FbStudio doesn't run other files from a script; run each one with Query › Run script from file…</value>
+  </data>
+  <data name="IsqlInteractive" xml:space="preserve">
+    <value>{0}: an interactive isql command; FbStudio doesn't run it.</value>
+  </data>
+  <data name="IsqlNames" xml:space="preserve">
+    <value>{0}: not run; the connection uses the registration's charset ({1}).</value>
+  </data>
+  <data name="IsqlNamesDiffers" xml:space="preserve">
+    <value>{0}: not run; ⚠ the connection uses {1}, not the charset the script asks for (text with accents may come out different).</value>
+  </data>
+  <data name="IsqlOnlyInScript" xml:space="preserve">
+    <value>{0}: an isql command; it applies inside a script (several statements with F9, Ctrl+F9 or from a file).</value>
+  </data>
+  <data name="IsqlOtherDatabase" xml:space="preserve">
+    <value>{0}: the script runs on the tab's database; FbStudio doesn't connect to, create or drop databases from a script.</value>
+  </data>
+  <data name="IsqlOtherDialect" xml:space="preserve">
+    <value>{0}: the script is for another dialect; FbStudio works in dialect 3.</value>
+  </data>
+  <data name="IsqlOutput" xml:space="preserve">
+    <value>{0}: FbStudio doesn't write the output to a file; the log stays in Messages and can be saved.</value>
+  </data>
+  <data name="IsqlOutputOff" xml:space="preserve">
+    <value>{0}: not run; the log stays in Messages.</value>
+  </data>
+  <data name="IsqlPlanOnly" xml:space="preserve">
+    <value>{0}: isql would only prepare the statements and FbStudio would run them; to see the plan without running, Ctrl+Shift+E.</value>
+  </data>
+  <data name="IsqlShell" xml:space="preserve">
+    <value>{0}: FbStudio doesn't run system commands.</value>
+  </data>
+  <data name="IsqlShow" xml:space="preserve">
+    <value>{0}: lists things in the isql console; not run (see the tree).</value>
+  </data>
+  <data name="MaintBackupDone" xml:space="preserve">
+    <value>Backup finished: {0} ({1:N1} s).</value>
+  </data>
+  <data name="MaintBackupFile" xml:space="preserve">
+    <value>Backup file (path on the server)</value>
+  </data>
+  <data name="MaintBackupIgnoreChecksums" xml:space="preserve">
+    <value>Ignore checksum errors (to rescue a damaged database)</value>
+  </data>
+  <data name="MaintBackupIgnoreChecksumsTip" xml:space="preserve">
+    <value>Goes on even with damaged pages: the backup may be incomplete. It is for getting what you can out of a database a normal backup cannot finish.</value>
+  </data>
+  <data name="MaintBackupMetadataOnly" xml:space="preserve">
+    <value>Structure only (no data)</value>
+  </data>
+  <data name="MaintBackupMetadataOnlyTip" xml:space="preserve">
+    <value>gbak -m. When restored, generators go back to 0 and identities to 1: for an empty database that keeps the same numbering, use "Empty database".</value>
+  </data>
+  <data name="MaintBackupNoGc" xml:space="preserve">
+    <value>No garbage collection (-g): faster</value>
+  </data>
+  <data name="MaintBackupNonTransportable" xml:space="preserve">
+    <value>Non-transportable format (faster; restores only on the same kind of system)</value>
+  </data>
+  <data name="MaintBackupNote" xml:space="preserve">
+    <value>The server does it: if you close FbStudio or the network drops, the backup runs to the end. If the file already exists, it is replaced.</value>
+  </data>
+  <data name="MaintBackupNotRunning" xml:space="preserve">
+    <value>No backup by {0} is running: if you started one, it has finished.</value>
+  </data>
+  <data name="MaintBackupRunning" xml:space="preserve">
+    <value>Running the backup on the server…</value>
+  </data>
+  <data name="MaintBackupRunningNow" xml:space="preserve">
+    <value>The server is still running a backup by {0}.</value>
+  </data>
+  <data name="MaintBackupStart" xml:space="preserve">
+    <value>Backup of {0} to {1} (run by the server)</value>
+  </data>
+  <data name="MaintBackupStillRunning" xml:space="preserve">
+    <value>The server is still running the backup; waiting for it to finish…</value>
+  </data>
+  <data name="MaintBackupStopWatching" xml:space="preserve">
+    <value>Stopped watching: the server keeps running the backup. "Check status" tells you when it has finished.</value>
+  </data>
+  <data name="MaintBackupTargetIsDatabase" xml:space="preserve">
+    <value>The backup target must be a backup file (.fbk or .gbk), not a database: gbak would overwrite it.</value>
+  </data>
+  <data name="MaintCancelled" xml:space="preserve">
+    <value>Cancelled.</value>
+  </data>
+  <data name="MaintCheckState" xml:space="preserve">
+    <value>Check status</value>
+  </data>
+  <data name="MaintCheckStateTip" xml:space="preserve">
+    <value>Backup: whether one of yours is still running. Restore: how the new database ended up.</value>
+  </data>
+  <data name="MaintCopyLog" xml:space="preserve">
+    <value>Copy log</value>
+  </data>
+  <data name="MaintDatabaseInfo" xml:space="preserve">
+    <value>Database {0} · {1:N0}-byte pages · {2}</value>
+  </data>
+  <data name="MaintEmptyClear" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="MaintEmptyCopyCancelled" xml:space="preserve">
+    <value>Cancelled: the new database is half built. Delete it or build it again under another name.</value>
+  </data>
+  <data name="MaintEmptyCopyDone" xml:space="preserve">
+    <value>Empty database created at {0}: {1} table(s) copied with {2:N0} rows ({3:N0} s).</value>
+  </data>
+  <data name="MaintEmptyCopyDoneWithErrors" xml:space="preserve">
+    <value>Database created at {0}, with {1} failed statement(s) and {2} table(s) not copied: see the log ({3:N0} s).</value>
+  </data>
+  <data name="MaintEmptyCopyRunning" xml:space="preserve">
+    <value>Building the empty database…</value>
+  </data>
+  <data name="MaintEmptyCopyStart" xml:space="preserve">
+    <value>Empty database from {0} at {1}</value>
+  </data>
+  <data name="MaintEmptyFilter" xml:space="preserve">
+    <value>Filter tables</value>
+  </data>
+  <data name="MaintEmptyGenerators" xml:space="preserve">
+    <value>Generators and identities with their current value</value>
+  </data>
+  <data name="MaintEmptyGeneratorsTip" xml:space="preserve">
+    <value>So the new database keeps numbering like this one. Without it they start from zero (if you copy tables with data, their keys may clash).</value>
+  </data>
+  <data name="MaintEmptyNote" xml:space="preserve">
+    <value>Creates the database with the whole structure (same charset and page size) from the database script: tables, views, procedures, triggers and permissions. Data is copied before foreign keys and triggers are created. FbStudio does it: if you close it, it stops. It never overwrites an existing file.</value>
+  </data>
+  <data name="MaintEmptyTables" xml:space="preserve">
+    <value>Tables to copy with their data</value>
+  </data>
+  <data name="MaintEmptyTarget" xml:space="preserve">
+    <value>New database (path on the server)</value>
+  </data>
+  <data name="MaintFailed" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="MaintFileHint" xml:space="preserve">
+    <value>File on the server, with the full path: D:\Backups\base.fbk or /backups/base.fbk</value>
+  </data>
+  <data name="MaintIntro" xml:space="preserve">
+    <value>Backup, restore, empty database, validation and sweep. Paths are on the server (as Firebird sees them), not on this PC.</value>
+  </data>
+  <data name="MaintLoadingTables" xml:space="preserve">
+    <value>Reading the tables…</value>
+  </data>
+  <data name="MaintLogCopied" xml:space="preserve">
+    <value>Log copied.</value>
+  </data>
+  <data name="MaintNBackupColDate" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="MaintNBackupColFile" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="MaintNBackupColLevel" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="MaintNBackupDeltaCustom" xml:space="preserve">
+    <value>The delta goes to another file defined in the database (ALTER DATABASE ADD DIFFERENCE FILE).</value>
+  </data>
+  <data name="MaintNBackupDeltaDefault" xml:space="preserve">
+    <value>The delta file goes next to the database (the default).</value>
+  </data>
+  <data name="MaintNBackupHistory" xml:space="preserve">
+    <value>nbackup backups recorded in the database ({0})</value>
+  </data>
+  <data name="MaintNBackupNoHistory" xml:space="preserve">
+    <value>This database has no recorded nbackup backups.</value>
+  </data>
+  <data name="MaintNBackupNote" xml:space="preserve">
+    <value>For now FbStudio only looks: nbackup is still run on the server. A level N backup is based on the last level N − 1 one, so incrementals depend on the last level 0.</value>
+  </data>
+  <data name="MaintNBackupRead" xml:space="preserve">
+    <value>nbackup: {0}</value>
+  </data>
+  <data name="MaintNBackupRefresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="MaintNBackupStateNormal" xml:space="preserve">
+    <value>The database is not in backup mode.</value>
+  </data>
+  <data name="MaintNewDatabaseHint" xml:space="preserve">
+    <value>New database on the server: full path (D:\Bases\new.fdb) or alias</value>
+  </data>
+  <data name="MaintNoTablesChosen" xml:space="preserve">
+    <value>None: structure only</value>
+  </data>
+  <data name="MaintOptionsUsed" xml:space="preserve">
+    <value>Options: {0}</value>
+  </data>
+  <data name="MaintPageSizeSame" xml:space="preserve">
+    <value>Same as before</value>
+  </data>
+  <data name="MaintPathMissing" xml:space="preserve">
+    <value>The file path (on the server) is missing.</value>
+  </data>
+  <data name="MaintPickDatabase" xml:space="preserve">
+    <value>Pick a database in the tree for maintenance.</value>
+  </data>
+  <data name="MaintPropForcedWrites" xml:space="preserve">
+    <value>Forced writes (each change goes to disk on commit)</value>
+  </data>
+  <data name="MaintPropForcedWritesOff" xml:space="preserve">
+    <value>Without forced writes, a power cut or a server crash can damage the database.</value>
+  </data>
+  <data name="MaintPropForcedWritesShort" xml:space="preserve">
+    <value>Forced writes</value>
+  </data>
+  <data name="MaintPropNote" xml:space="preserve">
+    <value>The server changes them, like gfix: it takes SYSDBA, the database owner or the RDB$ADMIN role. To switch to read-only nobody else may be connected.</value>
+  </data>
+  <data name="MaintPropPageBuffers" xml:space="preserve">
+    <value>Cache pages (0 = the server's)</value>
+  </data>
+  <data name="MaintPropPageBuffersShort" xml:space="preserve">
+    <value>Cache pages</value>
+  </data>
+  <data name="MaintPropReadOnly" xml:space="preserve">
+    <value>Read-only (nobody can write)</value>
+  </data>
+  <data name="MaintPropReadOnlyShort" xml:space="preserve">
+    <value>Read-only</value>
+  </data>
+  <data name="MaintPropsApplied" xml:space="preserve">
+    <value>Properties applied to {0}.</value>
+  </data>
+  <data name="MaintPropsChange" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="MaintPropsConfirm" xml:space="preserve">
+    <value>These properties of {0} will change:</value>
+  </data>
+  <data name="MaintPropsNo" xml:space="preserve">
+    <value>no</value>
+  </data>
+  <data name="MaintPropsOff" xml:space="preserve">
+    <value>off</value>
+  </data>
+  <data name="MaintPropsProduction" xml:space="preserve">
+    <value>It is a PRODUCTION database.</value>
+  </data>
+  <data name="MaintPropsRead" xml:space="preserve">
+    <value>Properties of {0}: sweep {1}, forced writes {2}, read-only {3}, cache {4}.</value>
+  </data>
+  <data name="MaintPropsReadOnlyHint" xml:space="preserve">
+    <value>To switch to read-only nobody else may be connected (FbStudio in another tab neither).</value>
+  </data>
+  <data name="MaintPropsReadOnlyWarn" xml:space="preserve">
+    <value>In read-only mode nobody will be able to write to the database until it is changed back.</value>
+  </data>
+  <data name="MaintPropsServer" xml:space="preserve">
+    <value>the server's</value>
+  </data>
+  <data name="MaintPropsTitle" xml:space="preserve">
+    <value>Change the database properties</value>
+  </data>
+  <data name="MaintPropsUnchanged" xml:space="preserve">
+    <value>Nothing changed.</value>
+  </data>
+  <data name="MaintPropSweep" xml:space="preserve">
+    <value>Automatic sweep (0 = off)</value>
+  </data>
+  <data name="MaintPropSweepShort" xml:space="preserve">
+    <value>Automatic sweep</value>
+  </data>
+  <data name="MaintPropSweepTip" xml:space="preserve">
+    <value>The server runs a sweep when OST − OIT goes past this number. 20,000 is the default.</value>
+  </data>
+  <data name="MaintPropsYes" xml:space="preserve">
+    <value>yes</value>
+  </data>
+  <data name="MaintReadOnlyNote" xml:space="preserve">
+    <value>This registration is read-only: restore, empty database and sweep are not offered.</value>
+  </data>
+  <data name="MaintRegistered" xml:space="preserve">
+    <value>Registered as "{0}" ({1}). Edit it from the tree like any other.</value>
+  </data>
+  <data name="MaintRegisterNew" xml:space="preserve">
+    <value>Register the new database</value>
+  </data>
+  <data name="MaintRegisterNewTip" xml:space="preserve">
+    <value>Registers it like this one (a copy of production becomes test).</value>
+  </data>
+  <data name="MaintReplaceConfirm" xml:space="preserve">
+    <value>{0} will be REPLACED: everything in that file is lost.</value>
+  </data>
+  <data name="MaintReplaceTitle" xml:space="preserve">
+    <value>Replace a database</value>
+  </data>
+  <data name="MaintRestoreDeactivateIndexes" xml:space="preserve">
+    <value>Without activating indexes (-i): faster; activate them later</value>
+  </data>
+  <data name="MaintRestoreDone" xml:space="preserve">
+    <value>Restore finished: {0} is ready to use ({1:hh\:mm\:ss}).</value>
+  </data>
+  <data name="MaintRestoreFailedMissing" xml:space="preserve">
+    <value>The restore left no database at {0}: it failed (see the details above).</value>
+  </data>
+  <data name="MaintRestoreMetadataOnly" xml:space="preserve">
+    <value>Structure only</value>
+  </data>
+  <data name="MaintRestoreNoShadow" xml:space="preserve">
+    <value>Without shadow files</value>
+  </data>
+  <data name="MaintRestoreNote" xml:space="preserve">
+    <value>Always to a new file: this registration's database is never overwritten. The server does it even if you close FbStudio; a large database can take hours. "Check status" tells you whether it has finished.</value>
+  </data>
+  <data name="MaintRestoreNoValidity" xml:space="preserve">
+    <value>Without the columns' NOT NULL rules (to rescue old data)</value>
+  </data>
+  <data name="MaintRestoreNoValidityTip" xml:space="preserve">
+    <value>Restores even with rows holding NULL in a NOT NULL column, which make a normal restore fail. The database is left WITHOUT those NOT NULL rules (CHECKs are kept): fix the data and put them back afterwards.</value>
+  </data>
+  <data name="MaintRestoreOneAtATime" xml:space="preserve">
+    <value>Commit table by table (if one table's data fails, the others stay)</value>
+  </data>
+  <data name="MaintRestorePageSize" xml:space="preserve">
+    <value>Page size</value>
+  </data>
+  <data name="MaintRestoreReplace" xml:space="preserve">
+    <value>Replace if it exists (asks you to type the file name)</value>
+  </data>
+  <data name="MaintRestoreRunning" xml:space="preserve">
+    <value>Restoring on the server…</value>
+  </data>
+  <data name="MaintRestoreSource" xml:space="preserve">
+    <value>Backup to restore (path on the server)</value>
+  </data>
+  <data name="MaintRestoreStart" xml:space="preserve">
+    <value>Restore of {0} to {1} (run by the server)</value>
+  </data>
+  <data name="MaintRestoreStillRunning" xml:space="preserve">
+    <value>Still restoring… ({0:hh\:mm\:ss})</value>
+  </data>
+  <data name="MaintRestoreStopWatching" xml:space="preserve">
+    <value>Stopped watching: the server keeps running the restore. "Check status" tells you how the database ended up.</value>
+  </data>
+  <data name="MaintRestoreTarget" xml:space="preserve">
+    <value>New database (path on the server)</value>
+  </data>
+  <data name="MaintRunBackup" xml:space="preserve">
+    <value>Back up</value>
+  </data>
+  <data name="MaintRunEmptyCopy" xml:space="preserve">
+    <value>Create the empty database</value>
+  </data>
+  <data name="MaintRunProperties" xml:space="preserve">
+    <value>Apply changes</value>
+  </data>
+  <data name="MaintRunRestore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="MaintRunSweep" xml:space="preserve">
+    <value>Run sweep</value>
+  </data>
+  <data name="MaintRunValidate" xml:space="preserve">
+    <value>Validate</value>
+  </data>
+  <data name="MaintSkipData" xml:space="preserve">
+    <value>Without the data of these tables (the structure is kept):</value>
+  </data>
+  <data name="MaintSkipDataHint" xml:space="preserve">
+    <value>None. Comma-separated: ACCESS_LOG, AUDIT</value>
+  </data>
+  <data name="MaintStateInProgress" xml:space="preserve">
+    <value>{0} is still being restored (or was left half restored if the restore failed).</value>
+  </data>
+  <data name="MaintStateMissing" xml:space="preserve">
+    <value>There is no database at {0} (the restore has not started, or it failed and was deleted).</value>
+  </data>
+  <data name="MaintStateOnline" xml:space="preserve">
+    <value>{0} is ready to use.</value>
+  </data>
+  <data name="MaintStateUnknown" xml:space="preserve">
+    <value>Could not tell how {0} ended up: {1}</value>
+  </data>
+  <data name="MaintStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="MaintStopTip" xml:space="preserve">
+    <value>For backup and restore it only stops watching: the server keeps going to the end.</value>
+  </data>
+  <data name="MaintSweepConfirm" xml:space="preserve">
+    <value>The sweep goes through the whole {0} database and removes old record versions: on a large database it loads the server for quite a while.</value>
+  </data>
+  <data name="MaintSweepDone" xml:space="preserve">
+    <value>Sweep finished ({0:N1} s). "Statistics" shows where OIT and OAT ended up.</value>
+  </data>
+  <data name="MaintSweepNote" xml:space="preserve">
+    <value>Removes old record versions across the whole database (same as gfix -sweep).</value>
+  </data>
+  <data name="MaintSweepProduction" xml:space="preserve">
+    <value>It is a PRODUCTION database.</value>
+  </data>
+  <data name="MaintSweepRunning" xml:space="preserve">
+    <value>Running the sweep…</value>
+  </data>
+  <data name="MaintSweepStart" xml:space="preserve">
+    <value>Sweep of {0}</value>
+  </data>
+  <data name="MaintSweepTitle" xml:space="preserve">
+    <value>Sweep</value>
+  </data>
+  <data name="MaintTablesChosen" xml:space="preserve">
+    <value>{0} chosen; the tables their foreign keys reference are added automatically</value>
+  </data>
+  <data name="MaintTabTitle" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="MaintTaskBackup" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="MaintTaskEmptyCopy" xml:space="preserve">
+    <value>Empty database</value>
+  </data>
+  <data name="MaintTaskNBackup" xml:space="preserve">
+    <value>nbackup</value>
+  </data>
+  <data name="MaintTaskProperties" xml:space="preserve">
+    <value>Properties</value>
+  </data>
+  <data name="MaintTaskRestore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="MaintTaskSweep" xml:space="preserve">
+    <value>Sweep</value>
+  </data>
+  <data name="MaintTaskValidate" xml:space="preserve">
+    <value>Validation</value>
+  </data>
+  <data name="MaintValidateIncomplete" xml:space="preserve">
+    <value>The validation did not reach the end: see the log.</value>
+  </data>
+  <data name="MaintValidateNote" xml:space="preserve">
+    <value>Online validation: with the database in use, no exclusive connection. Checks the pages and indexes of each table (locking it briefly). It fixes nothing: it only reports.</value>
+  </data>
+  <data name="MaintValidateOk" xml:space="preserve">
+    <value>Validation finished with no errors ({0:N1} s).</value>
+  </data>
+  <data name="MaintValidateProblems" xml:space="preserve">
+    <value>Validation found {0} error(s) and {1} warning(s): see the log.</value>
+  </data>
+  <data name="MaintValidateProduction" xml:space="preserve">
+    <value>{0} is a PRODUCTION database: online validation locks each table briefly while checking it. Better run it off-hours.</value>
+  </data>
+  <data name="MaintValidateProductionTables" xml:space="preserve">
+    <value>{1} will be validated in {0}, a PRODUCTION database: each table is locked for a while as it is checked.</value>
+  </data>
+  <data name="MaintValidateRunning" xml:space="preserve">
+    <value>Validating…</value>
+  </data>
+  <data name="MaintValidateStart" xml:space="preserve">
+    <value>Online validation of {0}</value>
+  </data>
+  <data name="MaintValidateStartTables" xml:space="preserve">
+    <value>Validation of {0}, only {1}</value>
+  </data>
+  <data name="MaintValidateTables" xml:space="preserve">
+    <value>Only these tables, with their indexes (empty: the whole database):</value>
+  </data>
+  <data name="MaintValidateTablesHint" xml:space="preserve">
+    <value>All. Comma-separated: ORDERS, CUSTOMERS</value>
+  </data>
+  <data name="MaintValidateTitle" xml:space="preserve">
+    <value>Validate the database</value>
+  </data>
+  <data name="MenuMaintenance" xml:space="preserve">
+    <value>Maintenance (backup, restore…)</value>
+  </data>
+  <data name="MenuMonitor" xml:space="preserve">
+    <value>_Monitoring (connections and transactions)</value>
+  </data>
+  <data name="MenuSecurity" xml:space="preserve">
+    <value>Users and permissions</value>
+  </data>
+  <data name="MenuStatistics" xml:space="preserve">
+    <value>Database _statistics</value>
+  </data>
+  <data name="MenuTrace" xml:space="preserve">
+    <value>Trace (live statements)…</value>
+  </data>
+  <data name="MonAgeDays" xml:space="preserve">
+    <value>{0} days {1} h</value>
+  </data>
+  <data name="MonAgeHours" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="MonAgeMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="MonAgeSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="MonAutoRefresh" xml:space="preserve">
+    <value> · refreshes every {0} s while this tab is visible</value>
+  </data>
+  <data name="MonCancelConfirm" xml:space="preserve">
+    <value>You are about to cancel statement {0} of {1}: whoever runs it gets an error. {2}</value>
+  </data>
+  <data name="MonCancelled" xml:space="preserve">
+    <value>Statement {0} cancelled.</value>
+  </data>
+  <data name="MonCancelNotFound" xml:space="preserve">
+    <value>Statement {0} had already finished.</value>
+  </data>
+  <data name="MonCancelStatement" xml:space="preserve">
+    <value>Cancel statement</value>
+  </data>
+  <data name="MonCancelTip" xml:space="preserve">
+    <value>Cancels the selected statement without killing the connection (DELETE FROM MON$STATEMENTS)</value>
+  </data>
+  <data name="MonCancelTitle" xml:space="preserve">
+    <value>Cancel a statement</value>
+  </data>
+  <data name="MonClassicNote" xml:space="preserve">
+    <value>Classic server: every refresh asks each server process, one per connection, for its data. With many connections, refreshing every {0} s loads the server; every {1} s or more is better.</value>
+  </data>
+  <data name="MonClassicRefresh" xml:space="preserve">
+    <value>On Classic, automatic refresh starts at every {0} s.</value>
+  </data>
+  <data name="MonCloneQuery" xml:space="preserve">
+    <value>Clone “{0}” as a custom query…</value>
+  </data>
+  <data name="MonCopyOf" xml:space="preserve">
+    <value>{0} (copy)</value>
+  </data>
+  <data name="MonCopyQueryTip" xml:space="preserve">
+    <value>Clone the selected query as a custom one (works with built-in and custom queries)</value>
+  </data>
+  <data name="MonCounts" xml:space="preserve">
+    <value>{0} connections · {1} transactions · {2} running</value>
+  </data>
+  <data name="MonCustomGroup" xml:space="preserve">
+    <value>Custom ({0})</value>
+  </data>
+  <data name="MonDeleteQueryConfirm" xml:space="preserve">
+    <value>You are about to delete the custom query “{0}”.</value>
+  </data>
+  <data name="MonDeleteQueryNamed" xml:space="preserve">
+    <value>Delete “{0}”</value>
+  </data>
+  <data name="MonDeleteQueryTip" xml:space="preserve">
+    <value>Delete the selected custom query</value>
+  </data>
+  <data name="MonDeleteQueryTitle" xml:space="preserve">
+    <value>Delete a query</value>
+  </data>
+  <data name="MonDontCancel" xml:space="preserve">
+    <value>Don't cancel</value>
+  </data>
+  <data name="MonDontKill" xml:space="preserve">
+    <value>Don't kill</value>
+  </data>
+  <data name="MonEditQueryNamed" xml:space="preserve">
+    <value>Edit “{0}”…</value>
+  </data>
+  <data name="MonEditQueryTip" xml:space="preserve">
+    <value>Edit the selected custom query (or double-click)</value>
+  </data>
+  <data name="MonEvery" xml:space="preserve">
+    <value>Every {0} s</value>
+  </data>
+  <data name="MonExported" xml:space="preserve">
+    <value>{0} custom query(ies) exported to {1}.</value>
+  </data>
+  <data name="MonExportQueries" xml:space="preserve">
+    <value>Export custom queries…</value>
+  </data>
+  <data name="MonFailed" xml:space="preserve">
+    <value>Could not read the monitor: {0}</value>
+  </data>
+  <data name="MonGap" xml:space="preserve">
+    <value>Gap (next − OAT)</value>
+  </data>
+  <data name="MonGapTip" xml:space="preserve">
+    <value>How many transactions have started since the OAT. If it keeps growing, someone has had a transaction open for a long time.</value>
+  </data>
+  <data name="MonImported" xml:space="preserve">
+    <value>{0} query(ies) imported from {1}.</value>
+  </data>
+  <data name="MonImportFailed" xml:space="preserve">
+    <value>Could not import: {0}</value>
+  </data>
+  <data name="MonImportQueries" xml:space="preserve">
+    <value>Import queries…</value>
+  </data>
+  <data name="MonIntervalTip" xml:space="preserve">
+    <value>Automatic refresh (only while the tab is visible)</value>
+  </data>
+  <data name="MonitorIntro" xml:space="preserve">
+    <value>Connections, transactions and statements of the database. Each refresh is a new transaction that is committed right away.</value>
+  </data>
+  <data name="MonitorPickDatabase" xml:space="preserve">
+    <value>Pick a database in the tree to monitor it.</value>
+  </data>
+  <data name="MonitorTabTitle" xml:space="preserve">
+    <value>Monitoring</value>
+  </data>
+  <data name="MonKill" xml:space="preserve">
+    <value>Kill connection</value>
+  </data>
+  <data name="MonKillConfirm" xml:space="preserve">
+    <value>You are about to kill connection {0} ({1}). If it has an open transaction, it is rolled back, and the program will get an error.</value>
+  </data>
+  <data name="MonKilled" xml:space="preserve">
+    <value>Connection {0} killed.</value>
+  </data>
+  <data name="MonKillFbStudio" xml:space="preserve">
+    <value>It is an FbStudio connection on this PC: that tab will lose its connection.</value>
+  </data>
+  <data name="MonKillNotFound" xml:space="preserve">
+    <value>Connection {0} no longer existed (or is not visible without RDB$ADMIN).</value>
+  </data>
+  <data name="MonKillProduction" xml:space="preserve">
+    <value>The database is PRODUCTION ({0}).</value>
+  </data>
+  <data name="MonKillTip" xml:space="preserve">
+    <value>Kills the selected connection (DELETE FROM MON$ATTACHMENTS): its open transaction is rolled back</value>
+  </data>
+  <data name="MonKillTitle" xml:space="preserve">
+    <value>Kill a connection</value>
+  </data>
+  <data name="MonManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="MonNewQuery" xml:space="preserve">
+    <value>New custom query…</value>
+  </data>
+  <data name="MonNewQuerySql" xml:space="preserve">
+    <value>SELECT a.MON$ATTACHMENT_ID, a.MON$USER, a.MON$REMOTE_ADDRESS, a.MON$REMOTE_PROCESS, a.MON$TIMESTAMP
+FROM MON$ATTACHMENTS a
+WHERE a.MON$SYSTEM_FLAG = 0
+ORDER BY a.MON$TIMESTAMP</value>
+  </data>
+  <data name="MonNewQueryTip" xml:space="preserve">
+    <value>New custom query</value>
+  </data>
+  <data name="MonNext" xml:space="preserve">
+    <value>Next transaction</value>
+  </data>
+  <data name="MonNextTip" xml:space="preserve">
+    <value>Number the next transaction will take.</value>
+  </data>
+  <data name="MonNow" xml:space="preserve">
+    <value>Now</value>
+  </data>
+  <data name="MonOat" xml:space="preserve">
+    <value>OAT (oldest active)</value>
+  </data>
+  <data name="MonOatAge" xml:space="preserve">
+    <value>OAT open for</value>
+  </data>
+  <data name="MonOatAgeTip" xml:space="preserve">
+    <value>How long ago the oldest active transaction started.</value>
+  </data>
+  <data name="MonOatHolder" xml:space="preserve">
+    <value>It is held by {0} (marked “holds the OAT” in “Connections”).</value>
+  </data>
+  <data name="MonOatMaintenance" xml:space="preserve">
+    <value>The OAT (transaction {0}) has been open for {1}, but it belongs to a backup or a sweep ({2}): that is expected while it runs.</value>
+  </data>
+  <data name="MonOatNotVisible" xml:space="preserve">
+    <value>not visible</value>
+  </data>
+  <data name="MonOatTip" xml:space="preserve">
+    <value>Oldest Active Transaction: the oldest open transaction. While it stays open, Firebird cannot clean up old record versions (garbage).</value>
+  </data>
+  <data name="MonOatWarning" xml:space="preserve">
+    <value>⚠ The OAT (transaction {0}) has been open for {1} and {2} transactions have started since: it blocks garbage collection.</value>
+  </data>
+  <data name="MonOitTip" xml:space="preserve">
+    <value>Oldest Interesting Transaction: the oldest one that did not finish cleanly (active, rolled back or in limbo).</value>
+  </data>
+  <data name="MonOnlyYours" xml:space="preserve">
+    <value>You only see your own connections: to see everyone, connect with the RDB$ADMIN role, as SYSDBA or as the user who owns the database.</value>
+  </data>
+  <data name="MonOstTip" xml:space="preserve">
+    <value>Oldest Snapshot Transaction: how far garbage can be collected.</value>
+  </data>
+  <data name="MonPredefined" xml:space="preserve">
+    <value>Built-in</value>
+  </data>
+  <data name="MonQueryAttachmentColumn" xml:space="preserve">
+    <value>Connection no.</value>
+  </data>
+  <data name="MonQueryAutoDetect" xml:space="preserve">
+    <value>(auto-detected)</value>
+  </data>
+  <data name="MonQueryColumnsNote" xml:space="preserve">
+    <value>These columns enable “Kill connection”, “Cancel statement” and the SQL below. If they are named as in MON$ (MON$ATTACHMENT_ID, ATTACHMENT_ID, "Attachment ID", MON$STATEMENT_ID, MON$SQL_TEXT…) they are recognized automatically.</value>
+  </data>
+  <data name="MonQueryDeleted" xml:space="preserve">
+    <value>Query “{0}” deleted.</value>
+  </data>
+  <data name="MonQueryEditTitle" xml:space="preserve">
+    <value>Edit monitoring query</value>
+  </data>
+  <data name="MonQueryName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="MonQueryNamePlaceholder" xml:space="preserve">
+    <value>For example: Connections by IP, 192.0.2.21, not APP_WEB</value>
+  </data>
+  <data name="MonQueryNewTitle" xml:space="preserve">
+    <value>New monitoring query</value>
+  </data>
+  <data name="MonQueryNoName" xml:space="preserve">
+    <value>The name is missing.</value>
+  </data>
+  <data name="MonQueryNoSql" xml:space="preserve">
+    <value>The SQL is missing.</value>
+  </data>
+  <data name="MonQueryOnlySelect" xml:space="preserve">
+    <value>It must be a single SELECT (the monitor runs it every few seconds, in a read-only transaction).</value>
+  </data>
+  <data name="MonQuerySaved" xml:space="preserve">
+    <value>Query “{0}” saved.</value>
+  </data>
+  <data name="MonQuerySqlColumn" xml:space="preserve">
+    <value>SQL text</value>
+  </data>
+  <data name="MonQueryStatementColumn" xml:space="preserve">
+    <value>Statement no.</value>
+  </data>
+  <data name="MonQueryTest" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="MonQueryTested" xml:space="preserve">
+    <value>Works: {0:N0} rows. Columns: {1}</value>
+  </data>
+  <data name="MonQueryTesting" xml:space="preserve">
+    <value>Testing…</value>
+  </data>
+  <data name="MonRefresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="MonRefreshedAt" xml:space="preserve">
+    <value>updated {0:HH:mm:ss}</value>
+  </data>
+  <data name="MonRefreshTip" xml:space="preserve">
+    <value>Read again now (F9)</value>
+  </data>
+  <data name="MonServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="MonShareTip" xml:space="preserve">
+    <value>Share custom queries with the team: export or import a file</value>
+  </data>
+  <data name="MonStatus" xml:space="preserve">
+    <value>{0}: {1:N0} rows</value>
+  </data>
+  <data name="MonWaiting" xml:space="preserve">
+    <value>Waiting on a lock</value>
+  </data>
+  <data name="MonWaitingText" xml:space="preserve">
+    <value>{0} · longest {1}</value>
+  </data>
+  <data name="MonWaitingTip" xml:space="preserve">
+    <value>Statements waiting for a record locked by another transaction (click: “Locks” query, with the possible holders).</value>
+  </data>
+  <data name="SecAdminFlag" xml:space="preserve">
+    <value>manages users</value>
+  </data>
+  <data name="SecAdminNote" xml:space="preserve">
+    <value>To see all users and create, change or delete them, connect as SYSDBA or with the RDB$ADMIN role.</value>
+  </data>
+  <data name="SecApplied" xml:space="preserve">
+    <value>Applied: {0} statements.</value>
+  </data>
+  <data name="SecApply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="SecApplyConfirm" xml:space="preserve">
+    <value>{0} GRANT/REVOKE statements will run on {1}, all together (if one fails, none is applied). The SQL is shown below.</value>
+  </data>
+  <data name="SecApplyTitle" xml:space="preserve">
+    <value>Apply permissions</value>
+  </data>
+  <data name="SecColGrantee" xml:space="preserve">
+    <value>User or role</value>
+  </data>
+  <data name="SecColGrantOption" xml:space="preserve">
+    <value>Can grant</value>
+  </data>
+  <data name="SecColGrantOptionTip" xml:space="preserve">
+    <value>WITH GRANT OPTION: can give these permissions to others. Applies to the whole row.</value>
+  </data>
+  <data name="SecColKind" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="SecColObject" xml:space="preserve">
+    <value>Object</value>
+  </data>
+  <data name="SecColumnsNote" xml:space="preserve">
+    <value>Only some columns: {0}</value>
+  </data>
+  <data name="SecDdlCharsets" xml:space="preserve">
+    <value>Character sets</value>
+  </data>
+  <data name="SecDdlColClass" xml:space="preserve">
+    <value>Objects</value>
+  </data>
+  <data name="SecDdlCollations" xml:space="preserve">
+    <value>Collations</value>
+  </data>
+  <data name="SecDdlDatabase" xml:space="preserve">
+    <value>The database (ALTER DATABASE)</value>
+  </data>
+  <data name="SecDdlDomains" xml:space="preserve">
+    <value>Domains</value>
+  </data>
+  <data name="SecDdlExceptions" xml:space="preserve">
+    <value>Exceptions</value>
+  </data>
+  <data name="SecDdlFilters" xml:space="preserve">
+    <value>BLOB filters</value>
+  </data>
+  <data name="SecDdlFunctions" xml:space="preserve">
+    <value>Functions</value>
+  </data>
+  <data name="SecDdlGenerators" xml:space="preserve">
+    <value>Generators</value>
+  </data>
+  <data name="SecDdlHeader" xml:space="preserve">
+    <value>Structure permissions (create, alter and drop objects)</value>
+  </data>
+  <data name="SecDdlPackages" xml:space="preserve">
+    <value>Packages</value>
+  </data>
+  <data name="SecDdlProcedures" xml:space="preserve">
+    <value>Procedures</value>
+  </data>
+  <data name="SecDdlRoles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="SecDdlTables" xml:space="preserve">
+    <value>Tables</value>
+  </data>
+  <data name="SecDdlTip" xml:space="preserve">
+    <value>Firebird 3 DDL permissions: create tables, alter any procedure, drop any domain… The owner of an object can always change it.</value>
+  </data>
+  <data name="SecDdlViews" xml:space="preserve">
+    <value>Views</value>
+  </data>
+  <data name="SecDeleteRole" xml:space="preserve">
+    <value>Delete role…</value>
+  </data>
+  <data name="SecDeleteRoleConfirm" xml:space="preserve">
+    <value>Role {0} will be DELETED from {1}, with its permissions: users who have it lose them.</value>
+  </data>
+  <data name="SecDeleteRoleTitle" xml:space="preserve">
+    <value>Delete role</value>
+  </data>
+  <data name="SecDeleteUser" xml:space="preserve">
+    <value>Delete user…</value>
+  </data>
+  <data name="SecDeleteUserConfirm" xml:space="preserve">
+    <value>User {0} will be DELETED from the server of {1}: it will not be able to connect to any of its databases. Its permissions in the databases remain (shown as "not on the server").</value>
+  </data>
+  <data name="SecDeleteUserTitle" xml:space="preserve">
+    <value>Delete user</value>
+  </data>
+  <data name="SecDiscard" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="SecDiscardPending" xml:space="preserve">
+    <value>There are {0} pending permission changes: they will be discarded.</value>
+  </data>
+  <data name="SecDiscardPendingTitle" xml:space="preserve">
+    <value>Pending changes</value>
+  </data>
+  <data name="SecDiscardRun" xml:space="preserve">
+    <value>Discard and go on</value>
+  </data>
+  <data name="SecEditUser" xml:space="preserve">
+    <value>Edit user…</value>
+  </data>
+  <data name="SecFailed" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="SecFilter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="SecGranteeScopeObjects" xml:space="preserve">
+    <value>By object: who has permissions</value>
+  </data>
+  <data name="SecGranteeScopePsql" xml:space="preserve">
+    <value>Procedures, functions, packages, triggers and views</value>
+  </data>
+  <data name="SecGranteeScopeUsers" xml:space="preserve">
+    <value>Users and roles</value>
+  </data>
+  <data name="SecInactive" xml:space="preserve">
+    <value>inactive</value>
+  </data>
+  <data name="SecIntro" xml:space="preserve">
+    <value>Server users, database roles and permissions.</value>
+  </data>
+  <data name="SecKindException" xml:space="preserve">
+    <value>Exception</value>
+  </data>
+  <data name="SecKindFunction" xml:space="preserve">
+    <value>Function</value>
+  </data>
+  <data name="SecKindGenerator" xml:space="preserve">
+    <value>Generator</value>
+  </data>
+  <data name="SecKindPackage" xml:space="preserve">
+    <value>Package</value>
+  </data>
+  <data name="SecKindProcedure" xml:space="preserve">
+    <value>Procedure</value>
+  </data>
+  <data name="SecKindRole" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="SecKindTable" xml:space="preserve">
+    <value>Table</value>
+  </data>
+  <data name="SecKindTrigger" xml:space="preserve">
+    <value>Trigger</value>
+  </data>
+  <data name="SecKindUser" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="SecKindView" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="SecLoaded" xml:space="preserve">
+    <value>{0} users, {1} roles and {2} permissions.</value>
+  </data>
+  <data name="SecLoading" xml:space="preserve">
+    <value>Reading users, roles and permissions…</value>
+  </data>
+  <data name="SecNewRole" xml:space="preserve">
+    <value>New role…</value>
+  </data>
+  <data name="SecNewUser" xml:space="preserve">
+    <value>New user…</value>
+  </data>
+  <data name="SecNoPending" xml:space="preserve">
+    <value>No changes</value>
+  </data>
+  <data name="SecNotApplied" xml:space="preserve">
+    <value>Nothing was applied. "{0}" failed: {1}</value>
+  </data>
+  <data name="SecNotAppliedCommit" xml:space="preserve">
+    <value>Nothing was applied: Firebird rejected it on commit: {0}</value>
+  </data>
+  <data name="SecNotOnServer" xml:space="preserve">
+    <value>not on the server</value>
+  </data>
+  <data name="SecObjectGranted" xml:space="preserve">
+    <value>{0} with permissions</value>
+  </data>
+  <data name="SecObjectKindAll" xml:space="preserve">
+    <value>All objects</value>
+  </data>
+  <data name="SecObjectKindExceptions" xml:space="preserve">
+    <value>Exceptions</value>
+  </data>
+  <data name="SecObjectKindFunctions" xml:space="preserve">
+    <value>Functions</value>
+  </data>
+  <data name="SecObjectKindGenerators" xml:space="preserve">
+    <value>Generators</value>
+  </data>
+  <data name="SecObjectKindPackages" xml:space="preserve">
+    <value>Packages</value>
+  </data>
+  <data name="SecObjectKindProcedures" xml:space="preserve">
+    <value>Procedures</value>
+  </data>
+  <data name="SecObjectKindTables" xml:space="preserve">
+    <value>Tables</value>
+  </data>
+  <data name="SecObjectKindViews" xml:space="preserve">
+    <value>Views</value>
+  </data>
+  <data name="SecOnlyGranted" xml:space="preserve">
+    <value>Only granted</value>
+  </data>
+  <data name="SecPending" xml:space="preserve">
+    <value>{0} pending changes</value>
+  </data>
+  <data name="SecPermissions" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="SecPickDatabase" xml:space="preserve">
+    <value>Pick a database in the tree to see its users and permissions.</value>
+  </data>
+  <data name="SecPickGrantee" xml:space="preserve">
+    <value>Pick a user or role from the list to see and change its permissions.</value>
+  </data>
+  <data name="SecPickObject" xml:space="preserve">
+    <value>Pick an object on the left to see who has permissions on it, and grant or revoke them.</value>
+  </data>
+  <data name="SecProduction" xml:space="preserve">
+    <value>It is a PRODUCTION database.</value>
+  </data>
+  <data name="SecPublicNote" xml:space="preserve">
+    <value>all users</value>
+  </data>
+  <data name="SecReadOnly" xml:space="preserve">
+    <value>Read-only registration: you can look, but not change anything.</value>
+  </data>
+  <data name="SecRefresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="SecRoleAdminOption" xml:space="preserve">
+    <value>{0} (can give it to others)</value>
+  </data>
+  <data name="SecRoleCreated" xml:space="preserve">
+    <value>Role {0} created.</value>
+  </data>
+  <data name="SecRoleDbAdmin" xml:space="preserve">
+    <value>RDB$ADMIN (database administrator)</value>
+  </data>
+  <data name="SecRoleDeleted" xml:space="preserve">
+    <value>Role {0} deleted.</value>
+  </data>
+  <data name="SecRoleProduction" xml:space="preserve">
+    <value>Role {0} will be created in {1}, a PRODUCTION database.</value>
+  </data>
+  <data name="SecRoleProductionTitle" xml:space="preserve">
+    <value>Roles in production</value>
+  </data>
+  <data name="SecRolePrompt" xml:space="preserve">
+    <value>Role name:</value>
+  </data>
+  <data name="SecRoles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="SecRoleTitle" xml:space="preserve">
+    <value>New role</value>
+  </data>
+  <data name="SecRun" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="SecScopeNote" xml:space="preserve">
+    <value>Users belong to the server (they work for all its databases); roles and permissions belong to this database.</value>
+  </data>
+  <data name="SecShowSql" xml:space="preserve">
+    <value>Show SQL</value>
+  </data>
+  <data name="SecSqlHeader" xml:space="preserve">
+    <value>-- {0} statements (not run yet)</value>
+  </data>
+  <data name="SecTabTitle" xml:space="preserve">
+    <value>Users and permissions</value>
+  </data>
+  <data name="SecUserActive" xml:space="preserve">
+    <value>Active (can connect)</value>
+  </data>
+  <data name="SecUserAdmin" xml:space="preserve">
+    <value>Manages users (GRANT ADMIN ROLE)</value>
+  </data>
+  <data name="SecUserChanged" xml:space="preserve">
+    <value>User {0} changed.</value>
+  </data>
+  <data name="SecUserCreated" xml:space="preserve">
+    <value>User {0} created.</value>
+  </data>
+  <data name="SecUserDeleted" xml:space="preserve">
+    <value>User {0} deleted.</value>
+  </data>
+  <data name="SecUserDescription" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="SecUserFirstName" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="SecUserLastName" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="SecUserMiddleName" xml:space="preserve">
+    <value>Middle name</value>
+  </data>
+  <data name="SecUserName" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="SecUserNameRequired" xml:space="preserve">
+    <value>The user name is missing.</value>
+  </data>
+  <data name="SecUserPassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="SecUserPasswordKeep" xml:space="preserve">
+    <value>Empty: unchanged</value>
+  </data>
+  <data name="SecUserPasswordMismatch" xml:space="preserve">
+    <value>The two passwords are different.</value>
+  </data>
+  <data name="SecUserPasswordRepeat" xml:space="preserve">
+    <value>Repeat the password</value>
+  </data>
+  <data name="SecUserPasswordRequired" xml:space="preserve">
+    <value>The password is missing.</value>
+  </data>
+  <data name="SecUserPlugin" xml:space="preserve">
+    <value>User manager</value>
+  </data>
+  <data name="SecUserPluginDefault" xml:space="preserve">
+    <value>(the server's)</value>
+  </data>
+  <data name="SecUserProduction" xml:space="preserve">
+    <value>The server of {0} is PRODUCTION: the change applies to all its databases.</value>
+  </data>
+  <data name="SecUserProductionTitle" xml:space="preserve">
+    <value>Users in production</value>
+  </data>
+  <data name="SecUserSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SecUserServerNote" xml:space="preserve">
+    <value>The user belongs to the server: it works for all its databases.</value>
+  </data>
+  <data name="SecUserTitleEdit" xml:space="preserve">
+    <value>Edit user {0}</value>
+  </data>
+  <data name="SecUserTitleNew" xml:space="preserve">
+    <value>New user</value>
+  </data>
+  <data name="SecUserUnchanged" xml:space="preserve">
+    <value>Nothing changed.</value>
+  </data>
+  <data name="ServerDialogTitle" xml:space="preserve">
+    <value>Server details · {0}</value>
+  </data>
+  <data name="ServerReadFailed" xml:space="preserve">
+    <value>The server details could not be read: {0}</value>
+  </data>
+  <data name="ServerReading" xml:space="preserve">
+    <value>Reading the server details…</value>
+  </data>
+  <data name="StatHdrAttributes" xml:space="preserve">
+    <value>Attributes</value>
+  </data>
+  <data name="StatHdrCreated" xml:space="preserve">
+    <value>Creation date</value>
+  </data>
+  <data name="StatHdrDialect" xml:space="preserve">
+    <value>Dialect</value>
+  </data>
+  <data name="StatHdrFlags" xml:space="preserve">
+    <value>Flags</value>
+  </data>
+  <data name="StatHdrGeneration" xml:space="preserve">
+    <value>Generation</value>
+  </data>
+  <data name="StatHdrImplementation" xml:space="preserve">
+    <value>Implementation</value>
+  </data>
+  <data name="StatHdrNext" xml:space="preserve">
+    <value>Next transaction</value>
+  </data>
+  <data name="StatHdrNextAttachment" xml:space="preserve">
+    <value>Next attachment ID</value>
+  </data>
+  <data name="StatHdrNextHeader" xml:space="preserve">
+    <value>Next header page</value>
+  </data>
+  <data name="StatHdrOat" xml:space="preserve">
+    <value>Oldest active transaction (OAT)</value>
+  </data>
+  <data name="StatHdrOds" xml:space="preserve">
+    <value>ODS version</value>
+  </data>
+  <data name="StatHdrOit" xml:space="preserve">
+    <value>Oldest interesting transaction (OIT)</value>
+  </data>
+  <data name="StatHdrOst" xml:space="preserve">
+    <value>Oldest snapshot (OST)</value>
+  </data>
+  <data name="StatHdrPageBuffers" xml:space="preserve">
+    <value>Page buffers (0 = server default)</value>
+  </data>
+  <data name="StatHdrPageSize" xml:space="preserve">
+    <value>Page size</value>
+  </data>
+  <data name="StatHdrScn" xml:space="preserve">
+    <value>System change number</value>
+  </data>
+  <data name="StatHdrSequence" xml:space="preserve">
+    <value>Sequence number</value>
+  </data>
+  <data name="StatHdrShadows" xml:space="preserve">
+    <value>Shadow count</value>
+  </data>
+  <data name="StatHdrSweep" xml:space="preserve">
+    <value>Sweep interval</value>
+  </data>
+  <data name="StatsActiveGap" xml:space="preserve">
+    <value>Next − OAT</value>
+  </data>
+  <data name="StatsActiveGapTip" xml:space="preserve">
+    <value>Transactions started after the oldest active one. If it keeps growing, something has kept a transaction open for long (see Monitoring).</value>
+  </data>
+  <data name="StatsAnalysisSummary" xml:space="preserve">
+    <value>{0} tables, {1} indexes</value>
+  </data>
+  <data name="StatsAnalysisWarnings" xml:space="preserve">
+    <value>{0} with warnings (column «Warning»)</value>
+  </data>
+  <data name="StatsAreaChosen" xml:space="preserve">
+    <value>Ticked the {0} tables of area "{1}".</value>
+  </data>
+  <data name="StatsCancelled" xml:space="preserve">
+    <value>Statistics cancelled.</value>
+  </data>
+  <data name="StatsChooseArea" xml:space="preserve">
+    <value>Tick the tables of an area…</value>
+  </data>
+  <data name="StatsColClustering" xml:space="preserve">
+    <value>Clustering</value>
+  </data>
+  <data name="StatsColCompression" xml:space="preserve">
+    <value>Compression</value>
+  </data>
+  <data name="StatsColDataPages" xml:space="preserve">
+    <value>Data pages</value>
+  </data>
+  <data name="StatsColDepth" xml:space="preserve">
+    <value>Depth</value>
+  </data>
+  <data name="StatsColDepthA" xml:space="preserve">
+    <value>Depth (A)</value>
+  </data>
+  <data name="StatsColDepthB" xml:space="preserve">
+    <value>Depth (B)</value>
+  </data>
+  <data name="StatsColDupA" xml:space="preserve">
+    <value>Duplicates % (A)</value>
+  </data>
+  <data name="StatsColDupB" xml:space="preserve">
+    <value>Duplicates % (B)</value>
+  </data>
+  <data name="StatsColDuplicatePct" xml:space="preserve">
+    <value>% duplicated</value>
+  </data>
+  <data name="StatsColDuplicates" xml:space="preserve">
+    <value>Duplicates</value>
+  </data>
+  <data name="StatsColEmptyPages" xml:space="preserve">
+    <value>Empty pages</value>
+  </data>
+  <data name="StatsColFill" xml:space="preserve">
+    <value>Fill %</value>
+  </data>
+  <data name="StatsColFillA" xml:space="preserve">
+    <value>Fill % (A)</value>
+  </data>
+  <data name="StatsColFillB" xml:space="preserve">
+    <value>Fill % (B)</value>
+  </data>
+  <data name="StatsColFormats" xml:space="preserve">
+    <value>Formats</value>
+  </data>
+  <data name="StatsColFragments" xml:space="preserve">
+    <value>Fragments</value>
+  </data>
+  <data name="StatsColFullPages" xml:space="preserve">
+    <value>Full pages</value>
+  </data>
+  <data name="StatsColIndex" xml:space="preserve">
+    <value>Index</value>
+  </data>
+  <data name="StatsColKeyLength" xml:space="preserve">
+    <value>Key length</value>
+  </data>
+  <data name="StatsColLeafBuckets" xml:space="preserve">
+    <value>Leaf buckets</value>
+  </data>
+  <data name="StatsColMaxDuplicates" xml:space="preserve">
+    <value>Max duplicates</value>
+  </data>
+  <data name="StatsColMaxVersions" xml:space="preserve">
+    <value>Max versions</value>
+  </data>
+  <data name="StatsColNodes" xml:space="preserve">
+    <value>Nodes</value>
+  </data>
+  <data name="StatsColNodesA" xml:space="preserve">
+    <value>Nodes (A)</value>
+  </data>
+  <data name="StatsColNodesB" xml:space="preserve">
+    <value>Nodes (B)</value>
+  </data>
+  <data name="StatsColNote" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="StatsColPagesA" xml:space="preserve">
+    <value>Pages (A)</value>
+  </data>
+  <data name="StatsColPagesB" xml:space="preserve">
+    <value>Pages (B)</value>
+  </data>
+  <data name="StatsColPagesDiff" xml:space="preserve">
+    <value>Pages diff.</value>
+  </data>
+  <data name="StatsColRecordLength" xml:space="preserve">
+    <value>Record length</value>
+  </data>
+  <data name="StatsColRecords" xml:space="preserve">
+    <value>Records</value>
+  </data>
+  <data name="StatsColRecordsA" xml:space="preserve">
+    <value>Records (A)</value>
+  </data>
+  <data name="StatsColRecordsB" xml:space="preserve">
+    <value>Records (B)</value>
+  </data>
+  <data name="StatsColRecordsDiff" xml:space="preserve">
+    <value>Difference</value>
+  </data>
+  <data name="StatsColTable" xml:space="preserve">
+    <value>Table</value>
+  </data>
+  <data name="StatsColVersionLength" xml:space="preserve">
+    <value>Version length</value>
+  </data>
+  <data name="StatsColVersions" xml:space="preserve">
+    <value>Versions</value>
+  </data>
+  <data name="StatsColVersionsA" xml:space="preserve">
+    <value>Versions (A)</value>
+  </data>
+  <data name="StatsColVersionsB" xml:space="preserve">
+    <value>Versions (B)</value>
+  </data>
+  <data name="StatsColWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="StatsCompareConfirm" xml:space="preserve">
+    <value>Then the same is read on "{0}", to compare them.</value>
+  </data>
+  <data name="StatsCompareDone" xml:space="preserve">
+    <value>Compared with "{0}" ({1:0.0} s): {2} tables and {3} indexes.</value>
+  </data>
+  <data name="StatsCompareFailed" xml:space="preserve">
+    <value>"{0}" could not be read to compare: {1}</value>
+  </data>
+  <data name="StatsCompareIndexesTab" xml:space="preserve">
+    <value>Compare indexes ({0})</value>
+  </data>
+  <data name="StatsCompareLegend" xml:space="preserve">
+    <value>A = {0} · B = {1}. Difference = B − A.</value>
+  </data>
+  <data name="StatsCompareNone" xml:space="preserve">
+    <value>(do not compare)</value>
+  </data>
+  <data name="StatsCompareProduction" xml:space="preserve">
+    <value>"{0}" is a PRODUCTION database: better outside business hours.</value>
+  </data>
+  <data name="StatsCompareReading" xml:space="preserve">
+    <value>Reading the same on "{0}" to compare… (can be cancelled)</value>
+  </data>
+  <data name="StatsCompareTablesTab" xml:space="preserve">
+    <value>Compare tables ({0})</value>
+  </data>
+  <data name="StatsCompareTextHeader" xml:space="preserve">
+    <value>── {0} ──</value>
+  </data>
+  <data name="StatsCompareTip" xml:space="preserve">
+    <value>Reads the same on another database (for example, test against production) and shows them side by side.</value>
+  </data>
+  <data name="StatsCompareWith" xml:space="preserve">
+    <value>Compare with</value>
+  </data>
+  <data name="StatsCopied" xml:space="preserve">
+    <value>Statistics text copied.</value>
+  </data>
+  <data name="StatsCopy" xml:space="preserve">
+    <value>Copy text</value>
+  </data>
+  <data name="StatsCopyTip" xml:space="preserve">
+    <value>Copies the gstat output as is (to paste in a mail or a ticket).</value>
+  </data>
+  <data name="StatsDeeperIn" xml:space="preserve">
+    <value>Deeper in {0}</value>
+  </data>
+  <data name="StatsFailed" xml:space="preserve">
+    <value>Could not read statistics: {0}</value>
+  </data>
+  <data name="StatsForcedWrites" xml:space="preserve">
+    <value>Forced writes</value>
+  </data>
+  <data name="StatsForcedWritesOff" xml:space="preserve">
+    <value>No (risky)</value>
+  </data>
+  <data name="StatsForcedWritesOn" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="StatsForcedWritesTip" xml:space="preserve">
+    <value>With forced writes every change reaches the disk before commit. Off, a power cut can corrupt the database.</value>
+  </data>
+  <data name="StatsFullConfirm" xml:space="preserve">
+    <value>Full statistics of {0} reads every data and index page: on a large database it can take minutes and loads the server disk. It blocks nobody and can be cancelled.</value>
+  </data>
+  <data name="StatsFullDone" xml:space="preserve">
+    <value>Full statistics read: {0:N0} lines in {1:0.0} s.</value>
+  </data>
+  <data name="StatsFullProduction" xml:space="preserve">
+    <value>This is a PRODUCTION database: better outside business hours.</value>
+  </data>
+  <data name="StatsFullRun" xml:space="preserve">
+    <value>Read everything</value>
+  </data>
+  <data name="StatsFullTitle" xml:space="preserve">
+    <value>Full statistics</value>
+  </data>
+  <data name="StatsHeaderDone" xml:space="preserve">
+    <value>Header of {0} read.</value>
+  </data>
+  <data name="StatsIndexesTab" xml:space="preserve">
+    <value>Indexes ({0})</value>
+  </data>
+  <data name="StatsIndexesTabEmpty" xml:space="preserve">
+    <value>Indexes</value>
+  </data>
+  <data name="StatsIntro" xml:space="preserve">
+    <value>Database header (like gstat -h): reads a single page, opens no transactions.</value>
+  </data>
+  <data name="StatsNeedsFull" xml:space="preserve">
+    <value>Tables and indexes come from «Full statistics…» (it scans the whole database). The header only has the general data.</value>
+  </data>
+  <data name="StatsNext" xml:space="preserve">
+    <value>Next transaction</value>
+  </data>
+  <data name="StatsOatTip" xml:space="preserve">
+    <value>OAT: oldest active transaction.</value>
+  </data>
+  <data name="StatsOitTip" xml:space="preserve">
+    <value>OIT: oldest interesting transaction. Everything below it is committed or cleaned up.</value>
+  </data>
+  <data name="StatsOnlyIn" xml:space="preserve">
+    <value>Only in {0}</value>
+  </data>
+  <data name="StatsOstTip" xml:space="preserve">
+    <value>OST: oldest snapshot someone can still see; garbage collection can clean up to it.</value>
+  </data>
+  <data name="StatsPage" xml:space="preserve">
+    <value>{0} · ODS {1}</value>
+  </data>
+  <data name="StatsPageCaption" xml:space="preserve">
+    <value>Page · ODS</value>
+  </data>
+  <data name="StatsPickDatabase" xml:space="preserve">
+    <value>Pick a database in the tree to see its statistics.</value>
+  </data>
+  <data name="StatsReadAt" xml:space="preserve">
+    <value>Read at {0:HH:mm:ss} ({1:0.0} s)</value>
+  </data>
+  <data name="StatsReadFull" xml:space="preserve">
+    <value>Full statistics…</value>
+  </data>
+  <data name="StatsReadFullTip" xml:space="preserve">
+    <value>Data and index pages of every table (gstat -a): scans the whole database, may take a while.</value>
+  </data>
+  <data name="StatsReadHeader" xml:space="preserve">
+    <value>Read header</value>
+  </data>
+  <data name="StatsReadHeaderTip" xml:space="preserve">
+    <value>Reads the header page again (gstat -h): instant even on a large database.</value>
+  </data>
+  <data name="StatsReadingFull" xml:space="preserve">
+    <value>Reading full statistics… (can be cancelled)</value>
+  </data>
+  <data name="StatsReadingHeader" xml:space="preserve">
+    <value>Reading the header…</value>
+  </data>
+  <data name="StatsReadingLines" xml:space="preserve">
+    <value>Reading full statistics… {0:N0} lines</value>
+  </data>
+  <data name="StatsReadingTables" xml:space="preserve">
+    <value>Reading the statistics of {0} tables… (can be cancelled)</value>
+  </data>
+  <data name="StatsReadTables" xml:space="preserve">
+    <value>Statistics of {0} tables…</value>
+  </data>
+  <data name="StatsSweep" xml:space="preserve">
+    <value>Automatic sweep</value>
+  </data>
+  <data name="StatsSweepDefault" xml:space="preserve">
+    <value>{0} (default)</value>
+  </data>
+  <data name="StatsSweepDue" xml:space="preserve">
+    <value>OST − OIT is {0}, more than the sweep interval ({1}): the automatic sweep should already have run. If the gap keeps growing, an old transaction is holding it back (see the OAT in Monitoring).</value>
+  </data>
+  <data name="StatsSweepGap" xml:space="preserve">
+    <value>OST − OIT: {0}</value>
+  </data>
+  <data name="StatsSweepOff" xml:space="preserve">
+    <value>off</value>
+  </data>
+  <data name="StatsSweepTip" xml:space="preserve">
+    <value>The automatic sweep runs when OST − OIT exceeds this interval (0 = off; changed with gfix -h).</value>
+  </data>
+  <data name="StatsTablesAll" xml:space="preserve">
+    <value>Tables: all</value>
+  </data>
+  <data name="StatsTablesChosen" xml:space="preserve">
+    <value>Tables: {0} chosen</value>
+  </data>
+  <data name="StatsTablesClear" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="StatsTablesConfirm" xml:space="preserve">
+    <value>The data and index pages of {0} tables of {1} will be read: {2}. It loads the server disk while it lasts; it blocks nobody and can be cancelled.</value>
+  </data>
+  <data name="StatsTablesDone" xml:space="preserve">
+    <value>Statistics of {0} tables read: {1:N0} lines in {2:0.0} s.</value>
+  </data>
+  <data name="StatsTablesFilter" xml:space="preserve">
+    <value>Filter tables</value>
+  </data>
+  <data name="StatsTablesLoading" xml:space="preserve">
+    <value>Reading the tables…</value>
+  </data>
+  <data name="StatsTablesNote" xml:space="preserve">
+    <value>With none ticked, all are read.</value>
+  </data>
+  <data name="StatsTablesRun" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="StatsTablesTab" xml:space="preserve">
+    <value>Tables ({0})</value>
+  </data>
+  <data name="StatsTablesTabEmpty" xml:space="preserve">
+    <value>Tables</value>
+  </data>
+  <data name="StatsTablesTip" xml:space="preserve">
+    <value>Choose tables to read only their statistics and their indexes' (gstat -t): much faster on a large database.</value>
+  </data>
+  <data name="StatsTablesTitle" xml:space="preserve">
+    <value>Statistics of chosen tables</value>
+  </data>
+  <data name="StatsTabTitle" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="StatsTextTab" xml:space="preserve">
+    <value>gstat text</value>
+  </data>
+  <data name="StatsWarnDeep" xml:space="preserve">
+    <value>depth {0}: worth rebuilding</value>
+  </data>
+  <data name="StatsWarnSelectivity" xml:space="preserve">
+    <value>poorly selective ({0:P0} duplicated)</value>
+  </data>
+  <data name="StatsWarnVersions" xml:space="preserve">
+    <value>many old versions: garbage is not being collected (a long-open transaction?)</value>
+  </data>
+  <data name="TraceAnalysisExported" xml:space="preserve">
+    <value>Analysis exported: {0} queries, to {1}.</value>
+  </data>
+  <data name="TraceAnalysisTab" xml:space="preserve">
+    <value>Analysis by query</value>
+  </data>
+  <data name="TraceAutoStop" xml:space="preserve">
+    <value>Stops after {0} min</value>
+  </data>
+  <data name="TraceAutoStopNever" xml:space="preserve">
+    <value>No time limit</value>
+  </data>
+  <data name="TraceAutoStopped" xml:space="preserve">
+    <value>The trace stopped by itself after {0} minutes · {1:N0} events.</value>
+  </data>
+  <data name="TraceBefore" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="TraceChangeFaster" xml:space="preserve">
+    <value>faster</value>
+  </data>
+  <data name="TraceChangeGone" xml:space="preserve">
+    <value>gone</value>
+  </data>
+  <data name="TraceChangeNew" xml:space="preserve">
+    <value>new</value>
+  </data>
+  <data name="TraceChangeSame" xml:space="preserve">
+    <value>same</value>
+  </data>
+  <data name="TraceChangeSlower" xml:space="preserve">
+    <value>slower</value>
+  </data>
+  <data name="TraceClear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="TraceClearComparison" xml:space="preserve">
+    <value>Remove the comparison</value>
+  </data>
+  <data name="TraceColAddress" xml:space="preserve">
+    <value>IP</value>
+  </data>
+  <data name="TraceColAvgBefore" xml:space="preserve">
+    <value>Avg ms before</value>
+  </data>
+  <data name="TraceColAvgChange" xml:space="preserve">
+    <value>% avg</value>
+  </data>
+  <data name="TraceColAvgMs" xml:space="preserve">
+    <value>Avg ms</value>
+  </data>
+  <data name="TraceColAvgNow" xml:space="preserve">
+    <value>Avg ms now</value>
+  </data>
+  <data name="TraceColChange" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="TraceColCount" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="TraceColCountBefore" xml:space="preserve">
+    <value>Runs before</value>
+  </data>
+  <data name="TraceColCountNow" xml:space="preserve">
+    <value>Runs now</value>
+  </data>
+  <data name="TraceColFailed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="TraceColFetches" xml:space="preserve">
+    <value>Fetches</value>
+  </data>
+  <data name="TraceColMaxMs" xml:space="preserve">
+    <value>Max ms</value>
+  </data>
+  <data name="TraceColMs" xml:space="preserve">
+    <value>ms</value>
+  </data>
+  <data name="TraceColProcess" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="TraceColQuery" xml:space="preserve">
+    <value>Query</value>
+  </data>
+  <data name="TraceColReads" xml:space="preserve">
+    <value>Reads</value>
+  </data>
+  <data name="TraceColReadsBefore" xml:space="preserve">
+    <value>Reads/run before</value>
+  </data>
+  <data name="TraceColReadsNow" xml:space="preserve">
+    <value>Reads/run now</value>
+  </data>
+  <data name="TraceColRecords" xml:space="preserve">
+    <value>Rows</value>
+  </data>
+  <data name="TraceColSql" xml:space="preserve">
+    <value>SQL</value>
+  </data>
+  <data name="TraceColTime" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="TraceColTotalBefore" xml:space="preserve">
+    <value>Total ms before</value>
+  </data>
+  <data name="TraceColTotalDifference" xml:space="preserve">
+    <value>Difference ms</value>
+  </data>
+  <data name="TraceColTotalMs" xml:space="preserve">
+    <value>Total ms</value>
+  </data>
+  <data name="TraceColTotalNow" xml:space="preserve">
+    <value>Total ms now</value>
+  </data>
+  <data name="TraceColUser" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="TraceColWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="TraceColWrites" xml:space="preserve">
+    <value>Writes</value>
+  </data>
+  <data name="TraceCompare" xml:space="preserve">
+    <value>Compare with a log…</value>
+  </data>
+  <data name="TraceCompareTip" xml:space="preserve">
+    <value>Another period (a log saved earlier) against now, query by query: which got slower, faster, are new or no longer appear</value>
+  </data>
+  <data name="TraceComparisonSummary" xml:space="preserve">
+    <value>Before: {0} ({1} queries) · now: {2} queries · {3} slower, {4} faster, {5} new, {6} gone. The average per run is compared; the order is by how much the total time changed.</value>
+  </data>
+  <data name="TraceComparisonTab" xml:space="preserve">
+    <value>Comparison</value>
+  </data>
+  <data name="TraceDetailError" xml:space="preserve">
+    <value>Error:</value>
+  </data>
+  <data name="TraceDetailGroup" xml:space="preserve">
+    <value>Ran {0:N0} times · {1:N0} total ms · {2:N1} avg ms · {3:N0} ms the slowest (this one):</value>
+  </data>
+  <data name="TraceDetailHeader" xml:space="preserve">
+    <value>{0:dd/MM HH:mm:ss.fff} · {1} · attachment {2} · {3} · {4} · {5}</value>
+  </data>
+  <data name="TraceDetailParams" xml:space="preserve">
+    <value>Parameters:</value>
+  </data>
+  <data name="TraceDetailPerf" xml:space="preserve">
+    <value>{0:N0} ms · {1:N0} reads · {2:N0} fetches · {3:N0} writes · {4:N0} rows</value>
+  </data>
+  <data name="TraceDetailPeriod" xml:space="preserve">
+    <value>{0}: {1:N0} runs · total {2:N0} ms · average {3:N1} ms · slowest {4:N0} ms</value>
+  </data>
+  <data name="TraceDetailPeriodMissing" xml:space="preserve">
+    <value>{0}: not present</value>
+  </data>
+  <data name="TraceDetailPlan" xml:space="preserve">
+    <value>Plan:</value>
+  </data>
+  <data name="TraceDetailTable" xml:space="preserve">
+    <value>{0}: {1:N0} without index · {2:N0} by index · {3:N0} updated · {4:N0} inserted · {5:N0} deleted</value>
+  </data>
+  <data name="TraceDetailTables" xml:space="preserve">
+    <value>Tables:</value>
+  </data>
+  <data name="TraceEndedByServer" xml:space="preserve">
+    <value>The server ended the trace · {0:N0} events · reason: {1}</value>
+  </data>
+  <data name="TraceErrors" xml:space="preserve">
+    <value>Errors</value>
+  </data>
+  <data name="TraceEventsTab" xml:space="preserve">
+    <value>Events</value>
+  </data>
+  <data name="TraceExportAnalysis" xml:space="preserve">
+    <value>Export analysis to Excel…</value>
+  </data>
+  <data name="TraceFailed" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="TraceFilter" xml:space="preserve">
+    <value>Only SQL containing… (e.g. ORDERS)</value>
+  </data>
+  <data name="TraceIntro" xml:space="preserve">
+    <value>Start the trace to see, from any program, the statements that take longer than the threshold. The analysis groups the same ones and sorts them by total time: what loads the server most is on top.</value>
+  </data>
+  <data name="TraceLogFiles" xml:space="preserve">
+    <value>Trace logs</value>
+  </data>
+  <data name="TraceLogOpened" xml:space="preserve">
+    <value>Log opened: {0:N0} events from {1}.</value>
+  </data>
+  <data name="TraceNoReason" xml:space="preserve">
+    <value>not given</value>
+  </data>
+  <data name="TraceNothingToExport" xml:space="preserve">
+    <value>There are no queries in the analysis to export.</value>
+  </data>
+  <data name="TraceNothingToSave" xml:space="preserve">
+    <value>There is nothing to save: the log is built while the trace runs.</value>
+  </data>
+  <data name="TraceNow" xml:space="preserve">
+    <value>Now</value>
+  </data>
+  <data name="TraceOnlyYours" xml:space="preserve">
+    <value>Unless you connect as SYSDBA, the trace may only see your own connections: Firebird 3 does not accept the role (RDB$ADMIN) when starting a trace.</value>
+  </data>
+  <data name="TraceOpenLog" xml:space="preserve">
+    <value>Open log…</value>
+  </data>
+  <data name="TracePickDatabase" xml:space="preserve">
+    <value>Pick a database in the tree for the trace.</value>
+  </data>
+  <data name="TraceProcedures" xml:space="preserve">
+    <value>Procedures and functions</value>
+  </data>
+  <data name="TraceProduction" xml:space="preserve">
+    <value>You are about to trace "{0}", a PRODUCTION database. While it runs, the server records every statement that takes longer than {1} ms: with a low threshold that loads the server. It stops {2}.</value>
+  </data>
+  <data name="TraceProductionTitle" xml:space="preserve">
+    <value>Trace in production</value>
+  </data>
+  <data name="TraceRunning" xml:space="preserve">
+    <value>Trace running on {0} since {1:HH:mm:ss} · {2:N0} events · stops at {3:HH:mm}</value>
+  </data>
+  <data name="TraceRunningNoLimit" xml:space="preserve">
+    <value>Trace running on {0} since {1:HH:mm:ss} · {2:N0} events</value>
+  </data>
+  <data name="TraceSaved" xml:space="preserve">
+    <value>Log saved to {0} ({1:N0} lines). It has SQL with data: keep it somewhere safe.</value>
+  </data>
+  <data name="TraceSaveLog" xml:space="preserve">
+    <value>Save log…</value>
+  </data>
+  <data name="TraceStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="TraceStartFailed" xml:space="preserve">
+    <value>The trace could not be started: {0}</value>
+  </data>
+  <data name="TraceStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="TraceStopped" xml:space="preserve">
+    <value>Trace stopped · {0:N0} events.</value>
+  </data>
+  <data name="TraceStopsAfter" xml:space="preserve">
+    <value>by itself after {0} minutes</value>
+  </data>
+  <data name="TraceStopsManual" xml:space="preserve">
+    <value>when you stop it</value>
+  </data>
+  <data name="TraceTabTitle" xml:space="preserve">
+    <value>Trace</value>
+  </data>
+  <data name="TraceThreshold" xml:space="preserve">
+    <value>From {0} ms</value>
+  </data>
+  <data name="TraceThresholdAll" xml:space="preserve">
+    <value>Every statement</value>
+  </data>
+  <data name="TraceThresholdTip" xml:space="preserve">
+    <value>Only the statements that take at least this long. In production, better not go below 100 ms.</value>
+  </data>
+  <data name="TraceTriggers" xml:space="preserve">
+    <value>Triggers</value>
+  </data>
+  <data name="TraceUnify" xml:space="preserve">
+    <value>Group the ones that only differ in values</value>
+  </data>
+  <data name="TraceWarnFailed" xml:space="preserve">
+    <value>failed</value>
+  </data>
+  <data name="TraceWarnFullScan" xml:space="preserve">
+    <value>full scan of {0}</value>
+  </data>
+  <data name="TreeGroupMaintenance" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="TreeMonitor" xml:space="preserve">
+    <value>Monitoring (connections and transactions)</value>
+  </data>
+  <data name="TreePermissions" xml:space="preserve">
+    <value>Permissions…</value>
+  </data>
+  <data name="TreeSecurity" xml:space="preserve">
+    <value>Users and permissions…</value>
+  </data>
+  <data name="TreeServerDetails" xml:space="preserve">
+    <value>Server details…</value>
+  </data>
+  <data name="TreeStatistics" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="TreeTrace" xml:space="preserve">
+    <value>Trace (live statements)</value>
+  </data>
+</root>

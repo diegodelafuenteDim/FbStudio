@@ -2,11 +2,13 @@ using System.Collections;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using Avalonia.Controls;
-using FbStudio.App.Resources;
-using FbStudio.App.ViewModels;
-using FbStudio.App.Views;
-using FbStudio.Firebird.Tests;
-using FbStudio.Workspace;
+using DbStudio.Firebird.Tests;
+using DbStudio.Firebird.Ui.Resources;
+using DbStudio.Ui;
+using DbStudio.Ui.Resources;
+using DbStudio.Ui.ViewModels;
+using DbStudio.Ui.Views;
+using DbStudio.Workspace;
 
 namespace FbStudio.App.Tests;
 
@@ -15,8 +17,10 @@ public partial class AppResourcesTests
     [GeneratedRegex(@"\{(\d+)(?:[,:][^}]*)?\}")]
     private static partial Regex Placeholder();
 
-    private static Dictionary<string, string> Read(CultureInfo culture) =>
-        Strings.ResourceManager.GetResourceSet(culture, createIfNotExists: true, tryParents: false)!
+    private static Dictionary<string, string> Read(CultureInfo culture) => Read(Strings.ResourceManager, culture);
+
+    private static Dictionary<string, string> Read(System.Resources.ResourceManager manager, CultureInfo culture) =>
+        manager.GetResourceSet(culture, createIfNotExists: true, tryParents: false)!
             .Cast<DictionaryEntry>().ToDictionary(e => (string)e.Key, e => (string)e.Value!);
 
     private static IEnumerable<int> Placeholders(string text) =>
@@ -25,16 +29,37 @@ public partial class AppResourcesTests
     [Fact]
     public void Los_textos_de_la_interfaz_estan_en_espanol_e_ingles_con_los_mismos_parametros()
     {
-        var es = Read(CultureInfo.InvariantCulture);
-        var en = Read(CultureInfo.GetCultureInfo("en"));
-        Assert.True(es.Count > 300, $"solo {es.Count} textos");
-        Assert.Empty(es.Keys.Except(en.Keys));
-        Assert.Empty(en.Keys.Except(es.Keys));
-        foreach (var (key, text) in es)
+        // Los comunes (Strings, de Ui) y los de las pantallas de Firebird (FirebirdStrings, de Firebird.Ui).
+        var managers = new[] { Strings.ResourceManager, FirebirdStrings.ResourceManager };
+        var neutral = managers.Select(m => Read(m, CultureInfo.InvariantCulture)).ToList();
+        Assert.True(neutral.Sum(t => t.Count) > 300, $"solo {neutral.Sum(t => t.Count)} textos");
+        Assert.Empty(neutral[0].Keys.Intersect(neutral[1].Keys));           // cada clave en un solo archivo
+        foreach (var manager in managers)
         {
-            Assert.False(string.IsNullOrWhiteSpace(en[key]), $"{key}: traducción vacía");
-            Assert.True(Placeholders(text).SequenceEqual(Placeholders(en[key])), $"{key}: los {{n}} no coinciden entre «{text}» y «{en[key]}»");
+            var es = Read(manager, CultureInfo.InvariantCulture);
+            var en = Read(manager, CultureInfo.GetCultureInfo("en"));
+            Assert.NotEmpty(es);
+            Assert.Empty(es.Keys.Except(en.Keys));
+            Assert.Empty(en.Keys.Except(es.Keys));
+            foreach (var (key, text) in es)
+            {
+                Assert.False(string.IsNullOrWhiteSpace(en[key]), $"{key}: traducción vacía");
+                Assert.True(Placeholders(text).SequenceEqual(Placeholders(en[key])), $"{key}: los {{n}} no coinciden entre «{text}» y «{en[key]}»");
+            }
         }
+    }
+
+    [Fact]
+    public void Los_ejemplos_con_nombres_quedan_como_siempre_en_FbStudio()
+    {
+        // Paso 4.3, punto 9: los nombres del ejemplo salen del dialecto; en Firebird, en mayúsculas como antes.
+        var fb = DbStudio.Firebird.Sql.FirebirdDialect.Instance;
+        string Where(CultureInfo c) =>
+            string.Format(Strings.ResourceManager.GetString("DataWherePlaceholder", c)!, DbStudio.Core.Sql.SqlExample.WithStoredNames(fb, Strings.ResourceManager.GetString("DataWhereExample", c)!));
+        Assert.Equal("WHERE adicional (SQL), p. ej.: FECHA >= '2026-10-01' AND ESTADO = 1 · Enter aplica", Where(CultureInfo.InvariantCulture));
+        Assert.Equal("Additional WHERE (SQL), e.g.: CREATED >= '2026-10-01' AND STATUS = 1 · Enter applies", Where(CultureInfo.GetCultureInfo("en")));
+        Assert.Equal("TABLA", DbStudio.Core.Sql.SqlExample.WithStoredNames(fb, Strings.ExportInsertDefaultTable));
+        Assert.Equal("TABLE_NAME", DbStudio.Core.Sql.SqlExample.WithStoredNames(fb, Strings.ResourceManager.GetString("ExportInsertDefaultTable", CultureInfo.GetCultureInfo("en"))!));
     }
 
     [Fact]
@@ -59,6 +84,14 @@ public partial class AppResourcesTests
             }
         }
     }
+
+    [Fact]
+    public void FbStudio_lee_los_textos_comunes_sin_cambiarles_el_administrador()
+    {
+        // Paso 4.3, punto 10: ProductTexts no toca nada cuando el producto es FbStudio y no trae textos propios.
+        Assert.Equal(typeof(System.Resources.ResourceManager), Strings.ResourceManager.GetType());
+        Assert.Equal(typeof(System.Resources.ResourceManager), DbStudio.Core.Resources.CoreStrings.ResourceManager.GetType());
+    }
 }
 
 /// <summary>La ventana armada en inglés (Opciones → Idioma: English, al volver a abrir).</summary>
@@ -68,7 +101,7 @@ public sealed class LanguageTests(FirebirdFixture fb, HeadlessFixture ui) : IDis
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "fbstudio-lang-" + Guid.NewGuid().ToString("N"));
 
     [Fact]
-    public Task Con_ingles_la_ventana_y_los_mensajes_salen_en_ingles() => ui.Session.Dispatch(() =>
+    public Task Con_ingles_la_ventana_y_los_mensajes_salen_en_ingles() => ui.Session.DispatchAsync(() =>
     {
         var original = CultureInfo.CurrentUICulture;
         try

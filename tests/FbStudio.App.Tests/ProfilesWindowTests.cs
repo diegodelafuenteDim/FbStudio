@@ -1,5 +1,6 @@
-using FbStudio.App.Views;
-using FbStudio.Core.Profiles;
+using DbStudio.Core.Profiles;
+using DbStudio.Ui;
+using DbStudio.Ui.Views;
 
 namespace FbStudio.App.Tests;
 
