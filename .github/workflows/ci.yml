@@ -68,7 +68,7 @@ jobs:
 
   macos:
     name: macOS (core, workspace and MCP)
-    runs-on: macos-latest
+    runs-on: macos-15-intel          # GitHub is short of Apple Silicon Macs (macos-latest): jobs were dropped
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -125,7 +125,7 @@ jobs:
     name: Packages for macOS (signed on a Mac)
     needs: [linux, windows]          # asks for one Mac, not two (the macOS tests run on their own)
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
-    runs-on: macos-latest
+    runs-on: macos-15-intel          # it builds and signs both packages, and opens the Intel one
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -137,30 +137,8 @@ jobs:
       - run: tools/publish/publish.sh
         env:
           TARGETS: mac
-      - name: Smoke test (the Apple Silicon package, unzipped and opened as a user would, keeps running)
-        run: |
-          tmp="$(mktemp -d)"
-          ditto -x -k artifacts/FbStudio-*-osx-arm64.zip "$tmp"
-          exe="$tmp/FbStudio.app/Contents/MacOS/FbStudio"
-          file -b "$exe"
-          open "$tmp/FbStudio.app"                     # like a double click (through LaunchServices)
-          sleep 20
-          # By name, not by path: macOS may show /var/folders/… as /private/var/folders/….
-          if pgrep -f "FbStudio.app/Contents/MacOS/FbStudio" > /dev/null; then
-            echo "FbStudio is still running after 20 s"
-            pkill -f "FbStudio.app/Contents/MacOS/FbStudio"
-          else
-            echo "FbStudio did not stay open; running it directly to see why:"
-            "$exe" > "$tmp/run.log" 2>&1 & pid=$!
-            sleep 10; kill "$pid" 2>/dev/null || true
-            cat "$tmp/run.log"
-            exit 1
-          fi
-      - name: The packaged app answers as an MCP server
-        run: |
-          tmp="$(mktemp -d)"
-          ditto -x -k artifacts/FbStudio-*-osx-arm64.zip "$tmp"
-          tools/mcp-smoke.sh "$tmp/FbStudio.app/Contents/MacOS/FbStudio"
+      - name: Smoke test (the Intel package, unzipped and opened as a user would)
+        run: bash tools/publish/mac-smoke.sh artifacts/FbStudio-*-osx-x64.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: FbStudio-packages-macos
@@ -168,6 +146,24 @@ jobs:
             artifacts/*.zip
             artifacts/SHA256SUMS*
           retention-days: 7
+
+  # The Apple Silicon package, opened on its own kind of Mac. The release does not wait for it, because GitHub may
+  # take hours to find a machine: if it is dropped, run it again (Re-run failed jobs).
+  apple-silicon:
+    name: Apple Silicon package opens (the release does not wait for it)
+    needs: packages-mac
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: FbStudio-packages-macos
+          path: artifacts
+      - run: bash tools/publish/mac-smoke.sh artifacts/FbStudio-*-osx-arm64.zip
 
   # For a version tag (v0.2.0): a GitHub Release with the packages, the .deb also as fbstudio_amd64.deb (for
   # .../releases/latest/download/fbstudio_amd64.deb) and SHA256SUMS.txt. Run by hand, it only prepares and shows them.
