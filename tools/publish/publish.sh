@@ -115,6 +115,9 @@ if wants mac; then
       # to be signed too. Gatekeeper still asks the first time (there is no Apple signature), but it runs.
       while IFS= read -r -d '' f; do
         if file -b "$f" | grep -q Mach-O; then
+          # The old signature goes first: codesign reads it while replacing it, and the one libclrgc.dylib brings from
+          # .NET 10.0.16 has two times 182 seconds apart, which stops it. A file without a signature has nothing to remove.
+          codesign --remove-signature "$f" 2> /dev/null || true
           codesign --force --sign - "$f"
           codesign --verify "$f"
         fi
