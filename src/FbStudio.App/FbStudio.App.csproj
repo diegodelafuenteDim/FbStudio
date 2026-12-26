@@ -21,6 +21,7 @@
   <ItemGroup>
     <PackageReference Include="Avalonia" />
     <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Skia" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DbStudio.Core\DbStudio.Core.csproj" />
